@@ -1,23 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
+
+import bodyHtml from "../fatbolts/body.html?raw";
+import fatboltsCss from "../fatbolts/fatbolts.css?url";
+import storeScript from "../fatbolts/store-script.txt?raw";
+
+const TITLE = "Fatbolts – Hardware, Tools & Building Supplies";
+const DESCRIPTION =
+  "Tools, fittings and building supplies for contractors, workshops and weekend fixers. Genuine brands, bulk pricing and fast delivery across India.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "stylesheet", href: fatboltsCss }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const PAGE_MARKUP = { __html: bodyHtml };
+
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    // The store script wires up the markup once; a second run would double every handler.
+    if (!el || el.dataset["ready"] === "1") return;
+    el.dataset["ready"] = "1";
+    const script = document.createElement("script");
+    script.textContent = storeScript;
+    document.body.appendChild(script);
+  }, []);
+
+  return <div ref={root} dangerouslySetInnerHTML={PAGE_MARKUP} />;
 }

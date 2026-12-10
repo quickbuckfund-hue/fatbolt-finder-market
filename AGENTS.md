@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Fatbolts page
+
+- The store is a verbatim import of the user's uploaded HTML, kept in `src/fatbolts/`: `body.html` (markup), `fatbolts.css` (styles) and `store-script.txt` (its original plain-JS behaviour, injected once by `src/routes/index.tsx`). Why: the user asked for the page as uploaded; edit these files in place, or port a part to React fully before changing how it works.
+- `src/styles.css` loads Tailwind without preflight. Why: the imported page is styled against browser defaults and preflight changes its look.
