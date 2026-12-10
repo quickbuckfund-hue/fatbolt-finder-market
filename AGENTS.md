@@ -50,3 +50,4 @@ Common findings:
 
 - The store is a verbatim import of the user's uploaded HTML, kept in `src/fatbolts/`: `body.html` (markup), `fatbolts.css` (styles) and `store-script.txt` (its original plain-JS behaviour, injected once by `src/routes/index.tsx`). Why: the user asked for the page as uploaded; edit these files in place, or port a part to React fully before changing how it works.
 - `src/styles.css` loads Tailwind without preflight. Why: the imported page is styled against browser defaults and preflight changes its look.
+- Phone and tablet fixes live in the "Responsive additions" block at the end of `src/fatbolts/fatbolts.css`, every rule inside a `max-width` query of 1100px or less. Why: desktop must stay identical to the uploaded design; add new mobile fixes there, not by editing the original rules.

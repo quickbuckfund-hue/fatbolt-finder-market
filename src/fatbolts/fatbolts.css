@@ -478,3 +478,104 @@ body.pvlbo{overflow:hidden}
  .fact2{flex-direction:column;gap:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+/* ===== Responsive additions =====
+   Every rule below sits inside a max-width query (1100px or less), so widths above that render exactly as before. */
+
+/* The search bar may shrink instead of forcing the header wider than the screen. */
+@media (max-width:1100px){
+ .search-top{min-width:0}
+ .search-top input[type=search]{width:0}
+}
+
+/* Small tablets: logo and icons on one row, search on its own full row, menu bar on one line. */
+@media (min-width:761px) and (max-width:900px){
+ .nav{gap:12px}
+ .search-top{order:3;flex:1 1 100%;max-width:none}
+ .menu>a{padding:12px 7px}
+ .menu>a::after{left:7px;right:7px}
+ .mright a{padding:12px 5px}
+ .mbtn{margin-left:6px}
+ .menu{flex-wrap:nowrap}
+ .menu>a,.mright a,.mbtn{white-space:nowrap}
+}
+
+/* Stacked layouts: let single columns shrink below their content's natural width. */
+@media (max-width:860px){
+ .two,.three,.pd,.cart-grid{grid-template-columns:minmax(0,1fr)}
+ .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .crow{grid-template-columns:48px minmax(0,1fr) auto}
+ .crow .qty{grid-column:1/3;justify-self:start}
+ .crow>b{grid-column:3;justify-self:end}
+ .crow>div:not(.cimg):not(.qty){min-width:0;overflow-wrap:anywhere}
+ .sum{grid-template-columns:minmax(0,1fr)}
+ .cpn input{width:0}
+}
+
+/* Phones and small tablets: comfortable touch targets and no zoom-on-focus in form fields. */
+@media (max-width:760px){
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+ .wish{width:44px;height:44px;top:6px;right:6px}
+ .prod .btn,.btn{min-height:44px}
+ .qty button{width:44px;height:44px}
+ .crow .x{min-width:44px;min-height:44px}
+ .chip{padding:10px 14px}
+ .seg button{min-height:44px}
+ .mm button{padding:11px 8px}
+ .fbtn{min-width:44px;justify-content:center}
+ #sort2{min-height:44px}
+ .dots button{position:relative}
+ .dots button::after{content:"";position:absolute;inset:-16px -4px}
+ footer ul{gap:0}
+ footer li a,footer li .link{display:inline-block;padding:10px 0}
+ .crumbs{margin-bottom:2px}
+ .crumbs a{display:inline-block;padding:11px 0}
+ .linkbtn{padding:10px 0}
+ .pw button{min-height:44px}
+ details>summary{padding:10px 0;margin:-10px 0}
+ .news input{width:0}
+ .fp,.sug,.cm{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);overflow-y:auto}
+ .tbl{display:block;overflow-x:auto}
+ .sug{grid-template-columns:minmax(0,1fr)}
+ .sgi{padding-top:12px;padding-bottom:12px}
+ .menubar.open{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+}
+
+@media (max-width:540px){
+ .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pgrid,.brands{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cat span{overflow-wrap:anywhere}
+ .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:22px}
+ .fnews{padding:20px}
+ .fnews .news{flex:1 1 100%;max-width:none}
+}
+
+/* Phones: logo and icons share one row; the search button shows its icon only. */
+@media (max-width:480px){
+ .nav{gap:6px;row-gap:8px}
+ .icons{gap:0}
+ .logo{gap:8px}
+ .logo svg{width:36px;height:36px}
+ .logo::before{width:36px;height:36px;margin-top:-18px}
+ .logo span{font-size:24px}
+ .logo small{font-size:9px;letter-spacing:.1em}
+ .search-top #go{font-size:0;gap:0;padding:0 13px}
+ .search-top #go svg{width:20px;height:20px}
+ .catbtn{max-width:112px}
+ #pvbar .in{gap:10px}
+ #pvbar .btn{flex:none;padding:12px 18px}
+}
+
+/* Narrowest phones (320px class). */
+@media (max-width:360px){
+ .wrap{padding-left:16px;padding-right:16px}
+ .icon-btn,.icon-btn.lab{width:40px;height:40px}
+ .logo{gap:6px}
+ .logo svg{width:32px;height:32px}
+ .logo::before{width:32px;height:32px;margin-top:-16px}
+ .logo span{font-size:20px}
+ .logo small{font-size:8px}
+ .catbtn{max-width:100px;padding:0 6px 0 12px}
+ .four{grid-template-columns:minmax(0,1fr)}
+ .seg button{padding-left:14px;padding-right:14px}
+}
