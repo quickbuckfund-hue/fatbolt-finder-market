@@ -26,7 +26,49 @@ var P=[
 ["Leather Work Gloves","Safety Gear","Gloves","Stanley",349,449,4.4,520,1,24],
 ["Steel-toe Safety Boots","Safety Gear","Boots","Stanley",1599,1999,4.5,330,1,25],
 ["Laser Distance Measure 40m","Measuring","Laser Measures","Bosch",2799,3499,4.6,733,1,10],
-["Steel Tape 5m","Measuring","Tapes","Stanley",199,259,4.7,1890,1,26]
+["Steel Tape 5m","Measuring","Tapes","Stanley",199,259,4.7,1890,1,26],
+["Plunge Router 1200W","Power Tools","Routers","Makita",6499,7999,4.6,188,1,22],
+["Orbital Sander 240W","Power Tools","Sanders","Makita",3799,4499,4.5,276,1,18],
+["Circular Saw 185mm","Power Tools","Saws","Bosch",5499,6799,4.6,341,1,20],
+["Mini Angle Grinder 4 inch","Power Tools","Grinders","Makita",2199,2699,4.3,905,1,9],
+["Claw Hammer 450g","Hand Tools","Hammers","Stanley",449,599,4.6,2210,1,4],
+["Screwdriver Set 8-piece","Hand Tools","Screwdrivers","Taparia",399,549,4.5,3120,1,6],
+["Combination Pliers 8 inch","Hand Tools","Pliers","Taparia",279,349,4.6,2874,1,2],
+["Wood Chisel Set 4-piece","Hand Tools","Chisels","Stanley",699,899,4.4,611,1,14],
+["Flat Bastard File 10 inch","Hand Tools","Files","Taparia",229,299,4.2,437,1,11],
+["Adjustable Hacksaw Frame 12 inch","Hand Tools","Hacksaws","Stanley",349,449,4.3,520,1,8],
+["Mechanic Tool Kit 86-piece","Hand Tools","Tool Kits","Bosch",4299,5499,4.7,860,1,25],
+["Brass Ball Valve 1/2 inch","Plumbing","Valves","Taparia",329,429,4.4,712,1,12],
+["CPVC Pipe 1 inch 3m","Plumbing","Pipes & Fittings","Stanley",289,349,4.2,390,1,10],
+["Brass Bib Tap Chrome","Plumbing","Taps","Taparia",499,649,4.5,988,1,15],
+["Silicone Sealant 280ml","Plumbing","Sealants","Asian Paints",219,279,4.3,1560,1,17],
+["Modular Switch 6A (pack of 5)","Electrical","Switches","Havells",349,449,4.5,2400,1,3],
+["Copper Wire 1.5 sq mm 90m","Electrical","Wires & Cables","Havells",2199,2599,4.7,1830,1,5],
+["LED Bulb 12W (pack of 4)","Electrical","Lighting","Havells",449,599,4.6,5120,1,1],
+["MCB 32A Double Pole","Electrical","MCBs & Fuses","Havells",699,849,4.6,1405,1,16],
+["Modular Socket 16A","Electrical","Sockets","Havells",189,239,4.4,2260,1,19],
+["Ceiling Fan 1200mm","Electrical","Fans","Havells",2799,3399,4.5,3340,1,21],
+["PVC Conduit Pipe 20mm 3m","Electrical","Conduits","Havells",99,129,4.1,745,0,26],
+["Hex Bolt and Nut Set M10 (50 pcs)","Fasteners & Fittings","Bolts & Nuts","Stanley",599,749,4.5,1198,1,13],
+["Wood Screw Assortment 200 pcs","Fasteners & Fittings","Screws","Taparia",349,449,4.4,2056,1,23],
+["Wall Anchor Kit 100 pcs","Fasteners & Fittings","Anchors","Bosch",399,499,4.5,934,1,24],
+["Premium Interior Emulsion 4L","Paints & Adhesives","Interior Paint","Asian Paints",1899,2299,4.7,2788,1,30],
+["Weatherproof Exterior Emulsion 10L","Paints & Adhesives","Exterior Paint","Asian Paints",4599,5499,4.6,1346,1,27],
+["All-purpose Adhesive 200ml","Paints & Adhesives","Adhesives","Asian Paints",149,189,4.4,3902,1,28],
+["Wall Primer 4L","Paints & Adhesives","Primers","Asian Paints",1099,1349,4.5,1672,1,29],
+["Paint Brush Set 5-piece","Paints & Adhesives","Brushes","Asian Paints",299,399,4.3,803,1,12],
+["Paint Roller 9 inch with Tray","Paints & Adhesives","Rollers","Asian Paints",349,449,4.4,1126,1,31],
+["Industrial Safety Helmet","Safety Gear","Helmets","Stanley",399,549,4.5,1740,1,3],
+["Leather Work Gloves","Safety Gear","Gloves","Stanley",249,329,4.3,2310,1,5],
+["Anti-fog Safety Goggles","Safety Gear","Goggles","Bosch",299,399,4.6,1980,1,7],
+["Steel Toe Safety Boots","Safety Gear","Boots","Stanley",1799,2299,4.5,1420,1,9],
+["N95 Respirator Mask (pack of 10)","Safety Gear","Masks","Bosch",499,649,4.4,3105,1,10],
+["Full-body Safety Harness","Safety Gear","Harnesses","Stanley",1599,1999,4.6,382,1,16],
+["Noise-reducing Ear Muffs","Safety Gear","Ear Protection","Bosch",549,699,4.5,640,1,18],
+["Hi-vis Reflective Vest","Safety Gear","Vests","Stanley",199,279,4.4,2790,1,20],
+["Gel Knee Pads","Safety Gear","Knee Pads","Bosch",349,449,4.3,718,1,22],
+["Steel Measuring Tape 5m","Measuring","Tapes","Stanley",279,349,4.6,4410,1,2],
+["Laser Distance Meter 40m","Measuring","Laser Measures","Bosch",3299,3999,4.7,1263,1,26]
 ].map(function(a){return{name:a[0],cat:a[1],sub:a[2],brand:a[3],price:a[4],mrp:a[5],rate:a[6],rev:a[7],stock:a[8],nw:a[9]}});
 var $=function(s){return document.querySelector(s)},CAT="",SUB="",cart={},wl={},user=null,coupon="";
 function inr(n){return"₹"+n.toLocaleString("en-IN")}
@@ -170,7 +212,7 @@ function storeList(q){q=(q||"").toLowerCase();var L=STORES.filter(function(s){re
 var PG={};
 PG["404"]=function(n){return pgh("Page not found")+empty2("We couldn’t find “"+esc(n)+"”","Try the shop or head back to the home page.")};
 PG["About Page"]=function(){return pgh("About Fatbolts","Hardware for people who build, fix and repair, supplied straight from the brands.")+
- '<div class="two">'+box("Our story","<p>Fatbolts began in 2014 as a single counter in an Indore workshop. Contractors kept asking for the same thing: the right fastener, the right tool, and a bill they could trust.</p><p>Today we ship genuine hardware to builders, workshops and homes in 28 states and territories, and still pack every order from our own warehouse.</p>")+
+ '<div class="two">'+box("Our story","<p>Fatbolgs began in 2014 as a single counter in an Indore workshop. Contractors kept asking for the same thing: the right fastener, the right tool, and a bill they could trust.</p><p>Today we ship genuine hardware to builders, workshops and homes in 28 states and territories, and still pack every order from our own warehouse.</p>".replace("Fatbolgs","Fatbolts"))+
  '<div style="display:grid;gap:18px">'+'<div class="card box"><div class="big">12,000+</div><p>products in stock</p></div><div class="card box"><div class="big">350+</div><p>brand partners</p></div></div></div>'+
  '<h2 class="h2s">What we stand for</h2><div class="three">'+box("Genuine only","<p>We buy direct from brands and distributors. No grey-market stock, ever.</p>")+box("Fair trade pricing","<p>Clear bulk tiers and GST invoices, so contractors can plan their margins.</p>")+box("Support that stays","<p>Warranty claims and returns are handled by our own team, not passed around.</p>")+'</div>'+
  '<h2 class="h2s">Milestones</h2><div class="card box"><ul class="tl">'+[["2014","First store opens in Indore"],["2017","Online store launches"],["2021","Central warehouse opens at Pithampur"],["2024","Six stores and 350 brand partners"]].map(function(m){return'<li class="done"><div><b>'+m[0]+'</b><br>'+m[1]+'</div></li>'}).join("")+'</ul></div>'+
@@ -362,3 +404,127 @@ function auto(){clearInterval(sti);sti=setInterval(function(){slide(si+1)},6000)
 dt.forEach(function(d,i){d.onclick=function(){slide(i);auto()}});auto();
 function countUp(el){var n=+el.dataset.n,s=el.dataset.s||"",t0=null;function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 if("IntersectionObserver" in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target)}})},{threshold:.6});document.querySelectorAll("[data-n]").forEach(function(el){co.observe(el)})}
+;
+(function(){
+var K="fb_set",D={theme:"system",size:"2",hc:false,cmp:false,lang:"en",cur:"INR",anim:true,rm:false,auto:true,sticky:true,n1:true,n2:true,n3:false},S=Object.assign({},D),R=document.documentElement,q=function(s){return document.querySelector(s)};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+var ACC={orange:"#ff6a13",blue:"#4da3ff",green:"#3ddc84",red:"#ff5a4a",purple:"#b18cff"},CUR={INR:[1,"en-IN"],USD:[.012,"en-US"],EUR:[.011,"de-DE"],GBP:[.0095,"en-GB"],AED:[.044,"en-AE"]},
+HI={"Home":"होम","Shop":"दुकान","Deals":"ऑफ़र","Bulk & trade":"थोक व्यापार","About":"हमारे बारे में","Contact":"संपर्क","Store location":"स्टोर स्थान","Track order":"ऑर्डर ट्रैक करें","Menu":"मेनू","Sign in":"साइन इन","Wishlist":"विशलिस्ट","Cart":"कार्ट","Hello":"नमस्ते","My":"मेरी","Search":"खोजें","Filters":"फ़िल्टर","All categories":"सभी श्रेणियाँ","Shop now":"अभी खरीदें","Browse categories":"श्रेणियाँ देखें","Shop by category":"श्रेणी के अनुसार खरीदें","Best sellers":"सबसे ज़्यादा बिकने वाले","View all products":"सभी उत्पाद देखें","Add to cart":"कार्ट में डालें","Brands we stock":"हमारे ब्रांड","Read our story":"हमारी कहानी पढ़ें","Genuine products":"असली उत्पाद","Bulk pricing":"थोक मूल्य","Fast delivery":"तेज़ डिलीवरी","Warranty support":"वारंटी सहायता","Built tough.":"मज़बूत बने।","Fastened right.":"सही कसे।","Get trade offers first":"पहले ट्रेड ऑफ़र पाएँ","Join":"जुड़ें","Help":"सहायता","Company":"कंपनी","Follow us on":"हमें फ़ॉलो करें","Free delivery above ₹2,999":"₹2,999 से ऊपर मुफ़्त डिलीवरी","Easy 7-day returns":"7 दिन में आसान रिटर्न","GST invoice on every order":"हर ऑर्डर पर GST बिल","Settings":"सेटिंग्स","Offers":"ऑफ़र","Discover":"खोजें","My account":"मेरा खाता","Returns":"रिटर्न","Warranty":"वारंटी","Shipping":"शिपिंग","FAQs":"सामान्य प्रश्न","Careers":"करियर","Contact us":"संपर्क करें","About us":"हमारे बारे में","Hardware you can lean on.":"हार्डवेयर जिस पर भरोसा करें।","Brands":"ब्रांड","Coupons":"कूपन","Cart":"कार्ट"};
+var key="home",AC,W=new WeakMap(),dirty=false,mo,tm,px=innerWidth/2,py=innerHeight/2;
+function sel(k,l,o){return'<label>'+l+'<select data-set="'+k+'">'+o.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select></label>'}
+function chk(k,l){return'<label>'+l+'<input type="checkbox" data-set="'+k+'"></label>'}
+var G={"Appearance":[sel("theme","Theme",[["system","System"],["light","Light"],["dark","Dark"]]),'<label>Text size<input type="range" min="1" max="3" step="1" data-set="size"></label>',chk("hc","High contrast"),chk("cmp","Compact layout")],
+"Language and currency":[sel("lang","Language",[["en","English"],["hi","हिन्दी"]]),sel("cur","Currency",[["INR","Indian rupee (₹)"],["USD","US dollar ($)"],["EUR","Euro (€)"],["GBP","British pound (£)"],["AED","UAE dirham"]])],
+"Motion and fun":[chk("anim","Product hover animations"),chk("rm","Reduce motion"),chk("auto","Auto-play banner")],
+"Layout":[chk("sticky","Sticky header")],
+"Notifications":[chk("n1","Order updates"),chk("n2","Festive offers and coupons"),chk("n3","Back in stock alerts")]};
+function tf(o){var t=o.trim(),h=S.lang==="hi"&&HI[t],s=h?o.replace(t,h):o;if(S.cur!=="INR"){var c=CUR[S.cur],d=S.cur==="AED"?0:2;s=s.replace(/₹\s?([\d,]+(?:\.\d+)?)/g,function(m,n){return new Intl.NumberFormat(c[1],{style:"currency",currency:S.cur,maximumFractionDigits:d}).format(parseFloat(n.replace(/,/g,""))*c[0])})}return s}
+function tx(){var need=S.lang!=="en"||S.cur!=="INR";if(!need&&!dirty)return;dirty=need;mo.disconnect();var w=document.createTreeWalker(document.body,4),n,p,r,v;while(n=w.nextNode()){p=n.parentNode;if(/^(SCRIPT|STYLE)$/.test(p.nodeName))continue;r=W.get(n);if(!r||n.nodeValue!==r.r){r={o:n.nodeValue,r:n.nodeValue};W.set(n,r)}v=tf(r.o);if(v!==n.nodeValue){n.nodeValue=v;r.r=v}}ob()}
+function ob(){mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+mo=new MutationObserver(function(ms){if(ms.some(function(m){var e=m.target.nodeType===1?m.target:m.target.parentElement;return e&&!e.closest("#emo")})){clearTimeout(tm);tm=setTimeout(function(){tx();skin()},50)}});
+function sync(){document.querySelectorAll("[data-set]").forEach(function(e){var v=S[e.dataset.set];if(e.type==="checkbox")e.checked=!!v;else e.value=v})}
+function ap(){if(S.theme==="system")R.removeAttribute("data-theme");else R.setAttribute("data-theme",S.theme);try{theme=S.theme}catch(e){}
+document.body.style.zoom={1:.9,2:1,3:1.12}[S.size];R.lang=S.lang==="hi"?"hi":"en";
+var F={rm:S.rm,noanim:!S.anim,hc:S.hc,cmp:S.cmp,nsticky:!S.sticky};for(var k in F)R.classList.toggle(k,F[k]);
+try{if(S.auto&&!S.rm)auto();else clearInterval(sti)}catch(e){}ti();sync();tx()}
+function set(k,v,loud){S[k]=v;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}ap();if(loud)toast("Setting updated")}
+document.addEventListener("change",function(e){var k=e.target.dataset&&e.target.dataset.set;if(k)set(k,e.target.type==="checkbox"?e.target.checked:e.target.value,1)});
+document.addEventListener("input",function(e){var t=e.target;if(t.type==="range"&&t.dataset.set)set(t.dataset.set,t.value)});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-reset]");if(t){Object.assign(S,D);set("theme","system");toast("Settings reset")}});
+function pk(n){var t=n.split(":")[0].toLowerCase(),M=[[/deal|festive|coupon/,"offers"],[/bulk/,"trade"],[/store|contact/,"visit"],[/track/,"orders"],[/return|warrant|faq|ship|help|privacy|terms/,"help"],[/about|career/,"company"],[/cart/,"cart"],[/wish/,"wishlist"],[/account/,"account"],[/setting/,"settings"],[/product/,"product"],[/categor/,"shop"]];for(var i=0;i<M.length;i++)if(M[i][0].test(t))return M[i][1];return"shop"}
+function deco(){document.querySelectorAll("#vPage :is(.two,.three,.four,.pgrid)>*").forEach(function(e,i){e.style.setProperty("--n",i%6)});sync()}
+var _p=paint;paint=function(n){_p(n);key=pk(n);document.body.dataset.pg=key;deco()};
+var _v=view;view=function(v){_v(v);if(v!=="page"){key=v==="shop"?"shop":"home";document.body.dataset.pg=key}};
+var _a=addCart;addCart=function(n,c){_a(n,c);};
+var _c=act;act=function(a,g,e){_c(a,g,e);};
+PG["Settings Page"]=function(){return pgh("Settings","Changes apply instantly and are remembered on this device.")+'<div class="two">'+Object.keys(G).map(function(k){return box(k,'<div class="mmset">'+G[k].join("")+'</div>')}).join("")+box("Your data",'<p>Settings are stored only in this browser.</p><button class="btn ghost" style="color:var(--ink)" data-reset>Reset to defaults</button>')+'</div>'};
+var m=q(".mmset");if(m)m.innerHTML=Object.keys(G).map(function(k){return G[k].join("")}).join("")+'<button class="linkbtn" data-reset>Reset all settings</button>';
+var SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',MOON='<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>',tb=document.createElement("button"),mq=matchMedia("(prefers-color-scheme:dark)");
+function dk(){return S.theme==="dark"||(S.theme==="system"&&mq.matches)}
+function ti(){tb.innerHTML=dk()?SUN:MOON;tb.title=dk()?"Switch to light mode":"Switch to dark mode"}
+tb.className="icon-btn";tb.id="thm";tb.setAttribute("aria-label","Toggle dark or light mode");tb.onclick=function(){set("theme",dk()?"light":"dark")};q(".icons").insertBefore(tb,q("#burger"));mq.addEventListener("change",ti);
+document.body.dataset.pg="home";var SY={
+"drills":'<path d="M3 8h11a3 3 0 013 3v1H8l-1 6H4l1-6H3z"/><path class="k k-dash" stroke-dasharray="1.2 1.2" d="M17 11.5h5"/>',
+"grinders":'<path d="M2 8l9 3-1 3-9-3z"/><g class="k k-spin"><circle cx="16" cy="14" r="5"/><path d="M16 9v10M11 14h10"/></g>',
+"saws":'<g class="k k-spin"><circle cx="12" cy="12" r="6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g><circle cx="12" cy="12" r="1.5"/>',
+"sanders":'<path d="M8 12V8a4 4 0 018 0v4"/><g class="k k-slide"><rect x="3" y="12" width="18" height="6" rx="2"/><path d="M7 15h.01M12 15h.01M17 15h.01"/></g>',
+"routers":'<circle cx="12" cy="9" r="5"/><g class="k k-spin"><path d="M9 9h6M12 6v6"/></g><path d="M8 17h8l-1 4H9z"/>',
+"hammers":'<g class="k k-swing" style="transform-origin:6px 20px"><path d="M6 20L15 8"/><path d="M11 4l6 4-2 3-6-4z"/></g>',
+"spanners-sockets":'<g class="k k-swing" style="transform-origin:12px 20px"><path d="M12 20V10"/><path d="M8 4a4 4 0 004 6 4 4 0 004-6l-2 2h-4z"/></g>',
+"screwdrivers":'<rect x="3" y="9" width="7" height="6" rx="2"/><path d="M10 12h8l3 2"/><path class="k k-dash" stroke-dasharray="1.5 1.5" d="M10 12h8"/>',
+"pliers":'<g class="k k-swing" style="transform-origin:12px 12px"><path d="M12 12L7 3M12 12l-3 9"/></g><g class="k k-swing r" style="transform-origin:12px 12px"><path d="M12 12l5-9M12 12l3 9"/></g>',
+"chisels":'<path d="M5 3h4v6H5z"/><g class="k k-bob"><path d="M7 9v10"/><path d="M5 19h4l-2 3z"/></g><path class="k k-drip" d="M13 18h.01M17 19h.01"/>',
+"files":'<g class="k k-slide"><path d="M3 18L18 5l3 3L8 21z"/><path d="M8 15l3 3M11 12l3 3"/></g>',
+"hacksaws":'<path d="M4 4v10M4 4h16M20 4v8"/><g class="k k-slide"><path d="M4 14h16M6 14l1 2 1-2 1 2 1-2 1 2 1-2 1 2 1-2"/></g>',
+"tool-kits":'<rect x="3" y="10" width="18" height="10" rx="2"/><g class="k k-swing" style="transform-origin:3px 10px"><path d="M3 10V7h18v3"/></g><path d="M10 14h4"/>',
+"valves":'<path d="M3 17h18M3 14v6M21 14v6M12 17v-3"/><g class="k k-spin"><circle cx="12" cy="8" r="4"/><path d="M8 8h8M12 4v8"/></g>',
+"pipes-fittings":'<path d="M3 7h11a4 4 0 014 4v10M3 14h5a2 2 0 012 2v5"/><path class="k k-dash" stroke-dasharray="1.5 2" d="M4 10.5h9a2 2 0 012 2V21"/>',
+"taps":'<path d="M4 8h9a3 3 0 013 3v1M7 8V5h4M4 8v3h4M16 12v2"/><path class="k k-drip" d="M16 17c-1.5 2-1.5 3 0 3.5s1.5-1.5 0-3.5z"/>',
+"sealants":'<rect x="3" y="8" width="12" height="7" rx="1"/><path d="M15 10l4 1v2l-4 1M3 11.5h12"/><path class="k k-drip" d="M20 15v3"/>',
+"switches":'<rect x="5" y="3" width="14" height="18" rx="3"/><rect x="9.5" y="7" width="5" height="10" rx="2.5"/><circle class="k k-bob" cx="12" cy="10" r="1.6"/>',
+"wires-cables":'<path d="M2 8c4-4 6 4 10 0s6-4 10 0"/><path class="k k-dash" stroke-dasharray="1 3" d="M2 16c4-4 6 4 10 0s6-4 10 0"/>',
+"lighting":'<path d="M9 17h6M10 20h4M12 5a5 5 0 00-3 9c.4.4.5.8.5 1.1h5c0-.3.1-.7.5-1.1A5 5 0 0012 5z"/><g class="k k-blink"><path d="M2 8h2M20 8h2M4 2l1.5 1.5M20 2l-1.5 1.5M12 1v1"/></g>',
+"mcbs-fuses":'<rect x="6" y="3" width="12" height="18" rx="2"/><g class="k k-pulse"><path d="M12 7v5M10 15h4"/></g><path class="k k-blink" d="M10 18h4"/>',
+"sockets":'<rect x="4" y="4" width="16" height="16" rx="4"/><g class="k k-pulse"><path d="M9 10v2M15 10v2"/></g><path d="M10 16h4"/>',
+"fans":'<g class="k k-spin"><path d="M12 12c0-5 2-8 5-8 2 0 2 3 0 5s-5 3-5 3zM12 12c5 0 8 2 8 5 0 2-3 2-5 0s-3-5-3-5zM12 12c0 5-2 8-5 8-2 0-2-3 0-5s5-3 5-3zM12 12c-5 0-8-2-8-5 0-2 3-2 5 0s3 5 3 5z"/></g><circle cx="12" cy="12" r="1.5"/>',
+"conduits":'<rect x="3" y="8" width="16" height="8" rx="4"/><path class="k k-dash" stroke-dasharray="1.5 2" d="M7 12h14"/>',
+"bolts-nuts":'<path d="M4 7l3-1.7L10 7v3.5L7 12.2 4 10.5z"/><path d="M7 12.2V21"/><path class="k k-dash" stroke-dasharray="1 1.5" d="M7 14v7"/><g class="k k-spin"><path d="M15 5l3.5 2v4L15 13l-3.5-2V7z"/><circle cx="15" cy="9" r="1.6"/></g>',
+"screws":'<g class="k k-bob"><circle cx="12" cy="6" r="4"/><path d="M10 6h4M12 10v11M9.5 13l5 1.4M9.5 16.5l5 1.4M10.5 20l3 .8"/></g>',
+"anchors":'<rect x="3" y="3" width="6" height="18"/><path d="M9 12h12"/><g class="k k-pulse"><path d="M12 9l3 3-3 3M16 9l3 3-3 3"/></g>',
+"interior-paint":'<path d="M5 8h14v12a1 1 0 01-1 1H6a1 1 0 01-1-1zM4 8h16M12 8V4"/><path class="k k-drip" d="M9 3c-1 1.5-1 2.5 0 3s1-1.5 0-3z"/>',
+"exterior-paint":'<path d="M3 11l9-7 9 7M5 10v10h14V10"/><g class="k k-slide"><path d="M8 15h8"/></g>',
+"adhesives":'<path d="M8 3h8v9l-2 3h-4l-2-3zM12 15v3"/><path class="k k-drip" d="M12 19c-1.2 1.4-1.2 2.2 0 2.6s1.2-1.2 0-2.6z"/>',
+"primers":'<rect x="8" y="9" width="8" height="12" rx="2"/><path d="M10 9V6h4v3"/><g class="k k-blink"><path d="M3 5h3M3 8h3M4 11h2"/></g>',
+"brushes":'<g class="k k-slide"><path d="M14 3l6 6-9 4-3-3zM8 10L3 21"/></g>',
+"rollers":'<g class="k k-slide"><rect x="3" y="4" width="14" height="5" rx="1.5"/><path d="M17 6.5h3v5H11v4"/><rect x="9.5" y="15" width="3" height="6" rx="1"/></g>',
+"helmets":'<path d="M4 16a8 8 0 0116 0zM2 16h20v3H2zM12 8V5"/><g class="k k-blink"><path d="M19 3l.8 1.7 1.7.8-1.7.8L19 8l-.8-1.7-1.7-.8 1.7-.8z"/></g>',
+"gloves":'<g class="k k-swing" style="transform-origin:12px 21px"><path d="M7 21V10a1.5 1.5 0 013 0V6a1.5 1.5 0 013 0v4a1.5 1.5 0 013 0v1a1.5 1.5 0 013 0v5l-2 5z"/></g>',
+"goggles":'<path d="M2 9h20v6a3 3 0 01-3 3h-3a3 3 0 01-2-1l-1-1h-2l-1 1a3 3 0 01-2 1H5a3 3 0 01-3-3z"/><path class="k k-blink" d="M5 11l3 3"/>',
+"boots":'<g class="k k-bob"><path d="M7 3h6v8l6 3v5H4V3zM4 16h15"/></g>',
+"masks":'<path d="M3 9c5-3 13-3 18 0v3c0 5-4 8-9 8s-9-3-9-8z"/><g class="k k-pulse"><circle cx="12" cy="14" r="2.5"/></g>',
+"harnesses":'<g class="k k-swing" style="transform-origin:12px 3px"><path d="M12 3v4M8 7h8M8 7l-2 14M16 7l2 14M9 14h6"/></g>',
+"ear-protection":'<path d="M4 14v-2a8 8 0 0116 0v2"/><g class="k k-pulse"><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></g>',
+"vests":'<path d="M8 3l4 4 4-4 3 3-2 4v11H7V10L5 6z"/><g class="k k-blink"><path d="M9 14h6M9 18h6"/></g>',
+"knee-pads":'<path d="M8 3v9M16 3v9"/><g class="k k-swing" style="transform-origin:12px 12px"><path d="M7 12h10v6a5 5 0 01-10 0z"/></g>',
+"tapes":'<rect x="3" y="5" width="12" height="12" rx="3"/><circle cx="9" cy="11" r="2"/><g class="k k-slide"><path d="M15 14h6v2h-6M17 14v2M19 14v1.2"/></g>',
+"laser-measures":'<rect x="3" y="8" width="8" height="8" rx="2"/><path class="k k-dash" stroke-dasharray="1.5 1.5" d="M11 12h10"/><path class="k k-blink" d="M21 9v6"/>'};
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+(function(){var d='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>';for(var k in SY)d+='<symbol id="s-'+k+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+SY[k]+'</symbol>';document.body.insertAdjacentHTML("beforeend",d+'</defs></svg>')})();
+function skin(){mo.disconnect();function sw(u,p){if(!p)return;var h=u.getAttribute("href"),s=slug(p.sub);if(SY[s]&&/^#i-/.test(h))u.setAttribute("href","#s-"+s)}
+document.querySelectorAll('.ph[data-page^="Product Page: "]').forEach(function(h){var p=byName(h.dataset.page.slice(14));h.querySelectorAll("use").forEach(function(u){sw(u,p)})});
+if(/^Product Page/.test(curPage)){var p=byName(curPage.split(": ").slice(1).join(": "));document.querySelectorAll("#vPage .pv use,#vPage .pd-img use,#pvlb use").forEach(function(u){sw(u,p)})}fxs();ob()}
+skin();
+var HL={"Power Tools":["Overload and heat protection","Ergonomic soft-grip handle","Carry case and accessories included"],"Hand Tools":["Forged, heat-treated steel","Anti-slip comfort grip","Rust-resistant finish"],"Plumbing":["Leak-tested before dispatch","Corrosion-resistant material","Fits standard Indian fittings"],"Electrical":["ISI-marked and flame retardant","Rated for continuous load","Brand warranty included"],"Fasteners & Fittings":["Zinc-plated for rust protection","Consistent thread tolerance","Bulk packs available"],"Paints & Adhesives":["Low-odour, quick-drying formula","High coverage, smooth finish","Washable and stain resistant"],"Safety Gear":["Meets IS safety standards","Adjustable for all-day comfort","Durable, high-visibility build"],"Measuring":["Accurate to the millimetre","Easy-read markings","Shock-resistant body"]};
+var qm=document.createElement("div");qm.id="qm";qm.hidden=true;document.body.appendChild(qm);
+function hl(p){return"<ul>"+HL[p.cat].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"}
+function pinBox(){return'<div class="pin"><label>Delivery to PIN code<span><input inputmode="numeric" maxlength="6" placeholder="e.g. 452001"><button class="btn ghost" data-pin>Check</button></span></label><p class="pr" aria-live="polite"></p></div>'}
+function cp(){return byName(curPage.split(": ").slice(1).join(": "))}
+function qc(){qm.hidden=true;document.body.classList.remove("qo")}
+function qv(n){var p=byName(n);if(!p)return;var off=Math.round((1-p.price/p.mrp)*100);qm.dataset.n=p.name;qm.innerHTML='<div class="qb" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><button class="qx" data-qx aria-label="Close">×</button><div class="qi"><svg><use href="#s-'+slug(p.sub)+'"/></svg></div><div class="qt"><span class="pv-brand">'+p.brand+' · '+esc(p.sub)+'</span><h2>'+esc(p.name)+'</h2><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div><p class="qs">'+(p.stock?'<span class="ok">In stock</span> · only '+(4+p.rev%9)+' left at this price':'<span class="err">Out of stock</span> · back in 2 weeks')+(off>=1?' · you save '+off+'%':'')+'</p>'+hl(p)+'<div class="qrow"><div class="qty"><button data-qd="-1" aria-label="Decrease">−</button><span id="qn">1</span><button data-qd="1" aria-label="Increase">+</button></div><button class="btn" data-qadd'+(p.stock?'':' disabled')+'>Add to cart</button><button class="btn ghost" data-qfull>Full details</button></div>'+pinBox()+'</div></div>';qm.hidden=false;document.body.classList.add("qo");var x=qm.querySelector(".qx");x&&x.focus()}
+document.addEventListener("click",function(e){var t=e.target.closest?e.target:e.target.parentElement,b;
+if(b=t.closest("[data-qv]")){e.stopPropagation();e.preventDefault();qv(b.dataset.qv);return}
+if(t===qm||t.closest("[data-qx]")){qc();return}
+if(b=t.closest("[data-qd]")){var n=q("#qn");n.textContent=Math.max(1,Math.min(99,+n.textContent+ +b.dataset.qd));return}
+if(t.closest("[data-qadd]")){addCart(qm.dataset.n,+q("#qn").textContent);qc();return}
+if(t.closest("[data-qfull]")){var nm=qm.dataset.n;qc();showPage("Product Page: "+nm);return}
+if(b=t.closest("[data-pin]")){var bx=b.closest(".pin"),v=bx.querySelector("input").value.trim(),o=bx.querySelector(".pr"),p=byName(qm.hidden?cp().name:qm.dataset.n);
+if(!/^[1-9]\d{5}$/.test(v)){o.className="pr err";o.textContent="Enter a valid 6-digit PIN code.";return}
+var near=/^4[5-8]/.test(v),d=near?1+(+v.slice(-1)%2):3+(+v.slice(-2)%4),dt=new Date(Date.now()+d*864e5).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+o.className="pr ok";o.textContent="Delivery by "+dt+(near?" · local dispatch":"")+" · "+(p&&p.price>=2999?"Free delivery":"Delivery fee ₹99")}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!qm.hidden)qc()});
+function bq(){var i=q("#mq"),p=cp();if(!i||!p)return;var n=Math.max(1,Math.min(500,+i.value||1)),d=n>=50?12:n>=25?8:n>=10?5:0,u=Math.round(p.price*(1-d/100)),f=function(x){return"₹"+x.toLocaleString("en-IN")};q("#mqo").innerHTML=(d?'<b class="ok">'+d+'% bulk discount</b> · ':"No bulk discount yet (from 10 units) · ")+f(u)+" each · total <b>"+f(u*n)+"</b>"+(d?" · you save "+f((p.price-u)*n):"")}
+document.addEventListener("input",function(e){if(e.target.id==="mq")bq()});
+function pdx(){var p=cp(),s=q("#vPage .pv-side");if(!p||!s||s.querySelector(".pdx"))return;var r=p.rate,f=Math.round(50+(r-4)*40),a=100-f,w=[f,Math.round(a*.5),Math.round(a*.25),Math.round(a*.15)];w.push(100-w[0]-w[1]-w[2]-w[3]);
+s.insertAdjacentHTML("beforeend",'<div class="card pv-box pdx"><h2>Highlights and delivery</h2>'+hl(p)+pinBox()+'<h3 class="pdh">Buy more, save more</h3><label class="mq">Quantity<input type="number" id="mq" min="1" max="500" value="10"></label><p id="mqo"></p><h3 class="pdh">Customer ratings</h3>'+w.map(function(x,i){return'<div class="rb"><span>'+(5-i)+'★</span><u><i style="width:'+x+'%;animation-delay:'+i*.12+'s"></i></u><span>'+x+'%</span></div>'}).join("")+"</div>");bq()}
+var _p2=paint;paint=function(n){_p2(n);if(/^Product Page/.test(n))pdx()};
+var up=document.createElement("button");up.id="up";up.setAttribute("aria-label","Back to top");up.textContent="↑";document.body.appendChild(up);up.onclick=function(){scrollTo({top:0,behavior:S.rm?"auto":"smooth"})};
+addEventListener("scroll",function(){up.classList.toggle("on",scrollY>700)},{passive:true});
+document.addEventListener("mousemove",function(e){var t=e.target.closest?e.target:e.target.parentElement,c=t.closest(".prod"),h=t.closest(".hero");if(c&&matchMedia("(hover:hover)").matches){var r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*10+"deg")}if(h){h.style.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(2));h.style.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(2))}});
+document.addEventListener("mouseout",function(e){var c=e.target.closest&&e.target.closest(".prod");if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty("--rx");c.style.removeProperty("--ry")}});
+var OR=[["drills","saws","grinders"],["tool-kits","bolts-nuts","tapes"],["routers","sanders","laser-measures"]];
+function art(i){var a=q(".hero-art");if(!a)return;var o=a.querySelector(".orb");if(!o){a.insertAdjacentHTML("afterbegin",'<div class="orb" aria-hidden="true"><svg class="o1"><use/></svg><svg class="o2"><use/></svg><svg class="o3"><use/></svg></div>');o=a.querySelector(".orb")}o.querySelectorAll("use").forEach(function(u,k){u.setAttribute("href","#s-"+OR[i%3][k])});o.classList.remove("sw");void o.offsetWidth;o.classList.add("sw")}
+var _sl=slide;slide=function(i){_sl(i);art(si)};art(0);
+function fxs(){document.querySelectorAll(".hero,.pg-hero,.fnews,.cta,.story").forEach(function(e){if(!e.querySelector(":scope>.fx"))e.insertAdjacentHTML("afterbegin",'<i class="fx" aria-hidden="true"></i>')});document.querySelectorAll('.ph[data-page^="Product Page: "]').forEach(function(h){if(!h.querySelector(".qv"))h.insertAdjacentHTML("beforeend",'<button class="qv" data-qv="'+esc(h.dataset.page.slice(14))+'">Quick view</button>')})}
+fxs();
+ap();
+})();

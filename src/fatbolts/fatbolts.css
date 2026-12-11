@@ -64,6 +64,7 @@ header.top{position:sticky;top:0;z-index:30;background:var(--dark);color:var(--o
 .catbtn svg,.fbtn svg,.search-top #go svg{width:18px;height:18px}
 .search-top input[type=search]{flex:1;min-width:0;background:transparent;color:#0f1b33;border:0;padding:11px 12px}
 .search-top input:focus{outline:none}
+.search-top input::-moz-placeholder{color:#6b7a99}
 .search-top input::placeholder{color:#6b7a99}
 .fcount{background:var(--accent);color:var(--ai);border-radius:10px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 5px}
 .search-top #go{background:var(--accent);color:var(--ai);border:0;border-radius:999px;padding:0 24px;font-weight:700;display:flex;align-items:center;gap:6px;transition:background .2s,transform .2s}
@@ -336,8 +337,7 @@ details[open]{border-color:var(--accent)}summary{cursor:pointer;font-weight:600}
 .form .arow label{display:flex;flex-direction:row;align-items:center;gap:8px}
 .form .arow input{width:auto;padding:0;accent-color:var(--accent)}
 .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:14px 0 10px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-@media (max-width:860px){.auth{grid-template-columns:1fr}.auth-l,.auth-r{padding:28px}.auth-l ul{display:none}}
-@media (max-width:860px){.two,.three,.four,.pd,.cart-grid{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.crow{grid-template-columns:48px 1fr auto}.crow .x{grid-column:3;grid-row:1}.coupon{grid-template-columns:1fr}}
+@media (max-width:860px){.auth{grid-template-columns:1fr}.auth-l,.auth-r{padding:28px}.auth-l ul{display:none}.two,.three,.four,.pd,.cart-grid{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.crow{grid-template-columns:48px 1fr auto}.crow .x{grid-column:3;grid-row:1}.coupon{grid-template-columns:1fr}}
 /* search suggestions */
 .sug{left:0;right:0;top:calc(100% + 8px);grid-template-columns:1fr;padding:6px;overflow:hidden}
 .sgh{font:600 12px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 12px 4px}
@@ -477,105 +477,295 @@ body.pvlbo{overflow:hidden}
  .cm-g{grid-template-columns:1fr}
  .fact2{flex-direction:column;gap:0}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
-
-/* ===== Responsive additions =====
-   Every rule below sits inside a max-width query (1100px or less), so widths above that render exactly as before. */
-
-/* The search bar may shrink instead of forcing the header wider than the screen. */
-@media (max-width:1100px){
- .search-top{min-width:0}
- .search-top input[type=search]{width:0}
+/* ===== mobile fit ===== */
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.nav>*,.search-top,.fnews .news,.cat,.prod,.pb,.fgrid>*,.story>*,.pd>*,.pv>*{min-width:0}
+.search-top input[type=search]{width:0;text-overflow:ellipsis}
+.news input{width:100%}
+.cat span{overflow-wrap:anywhere}
+footer p,footer .reg span,.cinfo div{overflow-wrap:anywhere}
+.tbl{max-width:100%}
+.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-16px -5px}
+@media (max-width:1000px){
+ .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .brands{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-/* Small tablets: logo and icons on one row, search on its own full row, menu bar on one line. */
-@media (min-width:761px) and (max-width:900px){
- .nav{gap:12px}
- .search-top{order:3;flex:1 1 100%;max-width:none}
- .menu>a{padding:12px 7px}
- .menu>a::after{left:7px;right:7px}
- .mright a{padding:12px 5px}
- .mbtn{margin-left:6px}
- .menu{flex-wrap:nowrap}
- .menu>a,.mright a,.mbtn{white-space:nowrap}
-}
-
-/* Stacked layouts: let single columns shrink below their content's natural width. */
-@media (max-width:860px){
- .two,.three,.pd,.cart-grid{grid-template-columns:minmax(0,1fr)}
- .four{grid-template-columns:repeat(2,minmax(0,1fr))}
- .crow{grid-template-columns:48px minmax(0,1fr) auto}
- .crow .qty{grid-column:1/3;justify-self:start}
- .crow>b{grid-column:3;justify-self:end}
- .crow>div:not(.cimg):not(.qty){min-width:0;overflow-wrap:anywhere}
- .sum{grid-template-columns:minmax(0,1fr)}
- .cpn input{width:0}
-}
-
-/* Phones and small tablets: comfortable touch targets and no zoom-on-focus in form fields. */
 @media (max-width:760px){
- input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
- .wish{width:44px;height:44px;top:6px;right:6px}
- .prod .btn,.btn{min-height:44px}
- .qty button{width:44px;height:44px}
- .crow .x{min-width:44px;min-height:44px}
- .chip{padding:10px 14px}
- .seg button{min-height:44px}
- .mm button{padding:11px 8px}
- .fbtn{min-width:44px;justify-content:center}
- #sort2{min-height:44px}
- .dots button{position:relative}
- .dots button::after{content:"";position:absolute;inset:-16px -4px}
- footer ul{gap:0}
- footer li a,footer li .link{display:inline-block;padding:10px 0}
- .crumbs{margin-bottom:2px}
- .crumbs a{display:inline-block;padding:11px 0}
- .linkbtn{padding:10px 0}
- .pw button{min-height:44px}
- details>summary{padding:10px 0;margin:-10px 0}
- .news input{width:0}
- .fp,.sug,.cm{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);overflow-y:auto}
- .tbl{display:block;overflow-x:auto}
- .sug{grid-template-columns:minmax(0,1fr)}
- .sgi{padding-top:12px;padding-bottom:12px}
- .menubar.open{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
-}
-
-@media (max-width:540px){
- .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
- .pgrid,.brands{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cat span{overflow-wrap:anywhere}
- .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;border-radius:22px}
- .fnews{padding:20px}
- .fnews .news{flex:1 1 100%;max-width:none}
-}
-
-/* Phones: logo and icons share one row; the search button shows its icon only. */
-@media (max-width:480px){
- .nav{gap:6px;row-gap:8px}
- .icons{gap:0}
+ .wrap{padding-left:14px;padding-right:14px}
+ .strip{font-size:13px;padding:6px 0}
+ .nav{gap:8px 6px;min-height:0;padding-top:8px;padding-bottom:10px}
  .logo{gap:8px}
  .logo svg{width:36px;height:36px}
+ .logo span{font-size:25px}.logo small{font-size:10px;letter-spacing:.1em}
  .logo::before{width:36px;height:36px;margin-top:-18px}
- .logo span{font-size:24px}
- .logo small{font-size:9px;letter-spacing:.1em}
- .search-top #go{font-size:0;gap:0;padding:0 13px}
- .search-top #go svg{width:20px;height:20px}
- .catbtn{max-width:112px}
- #pvbar .in{gap:10px}
- #pvbar .btn{flex:none;padding:12px 18px}
-}
-
-/* Narrowest phones (320px class). */
-@media (max-width:360px){
- .wrap{padding-left:16px;padding-right:16px}
+ .icons{gap:0}
  .icon-btn,.icon-btn.lab{width:40px;height:40px}
- .logo{gap:6px}
- .logo svg{width:32px;height:32px}
- .logo::before{width:32px;height:32px;margin-top:-16px}
- .logo span{font-size:20px}
- .logo small{font-size:8px}
- .catbtn{max-width:100px;padding:0 6px 0 12px}
- .four{grid-template-columns:minmax(0,1fr)}
- .seg button{padding-left:14px;padding-right:14px}
+ .search-top{order:3;flex:1 1 100%;width:100%}
+ .menu>a{padding:13px 8px}
+ .mright{width:100%}
+ .mright a{flex:1;padding:12px 8px}
+ .mbtn{margin:6px 0}
+ .hero .wrap{padding-top:36px;padding-bottom:88px}
+ .hero h1{font-size:clamp(36px,11.5vw,60px)}
+ .hero p{font-size:17px;margin:14px 0 22px}
+ .hero .offer{font-size:15px}
+ .hero .btn{margin:0 8px 10px 0;padding:12px 22px}
+ .hero .btn.ghost{margin-left:0!important}
+ .dots{margin-top:14px}
+ .trust{margin-top:-48px}
+ section{padding:32px 0}
+ .story{padding:24px;gap:22px}
+ .fact2 b{min-width:0;font-size:28px}
+ .fnews{flex-direction:column;align-items:stretch;padding:20px;margin-bottom:32px}
+ .fnews .news{max-width:none;width:100%}
+ footer{padding-top:44px}
+ .copy{flex-direction:column}
+ .cinfo div{grid-template-columns:84px minmax(0,1fr)}
+ /* shop: sidebar becomes a swipeable category row */
+ .side{display:flex!important;position:static;overflow-x:auto;gap:6px;padding:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .side::-webkit-scrollbar{display:none}
+ .side h3{display:none}
+ .side>*{flex:none}
+ .sd{width:auto;gap:8px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+ .sd.on{border-color:var(--accent)}
+ .sdsub{display:flex;gap:6px;margin:0;padding:0;border:0;flex:none}
+ .sdsub button{white-space:nowrap;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+ .shop-body{gap:14px}
+ .shop-head{align-items:stretch}
+ .sortl{width:100%}.sortl select{flex:1;min-width:0}
+ .wish{width:40px;height:40px}
+ /* product view */
+ .pv-nav{width:40px;height:40px}.pv-nav.l{left:8px}.pv-nav.r{right:8px}
+ .pv-th{flex-basis:24%}
+ .pv-spec th{width:40%}.pv-spec th,.pv-spec td{overflow-wrap:anywhere}
+ .pv-box h2{font-size:24px}
+ .tbl{display:block;overflow-x:auto}
+ .form .arow{flex-wrap:wrap}
+ .auth{min-height:0}
+ .toast{width:-moz-max-content;width:max-content;max-width:calc(100vw - 32px);text-align:center;white-space:normal}
 }
+@media (max-width:540px){
+ .cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .cat{padding:6px;gap:8px}.cat svg{width:30px;height:30px}.cat span{font-size:15px}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .pb{padding:10px}.pb h3{font-size:16px}.price{font-size:20px}
+ .brands{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ .search-top #go{font-size:0;gap:0;padding:0 14px}
+ .search-top input[type=search]{padding:11px 8px}
+ .pv-imb{aspect-ratio:4/3}
+ .pv-panel,.pv-box{padding:18px}
+ .pv-now{font-size:32px}
+ .pv-chip{flex:1 1 calc(50% - 5px)}
+ #pvbar .in{gap:10px}
+ #pvbar .btn{padding:10px 18px;white-space:nowrap}
+ .pg-hero{flex-direction:column;align-items:flex-start}
+ .big{font-size:34px}
+ .auth-l,.auth-r{padding:22px 18px}
+ .cta{padding:18px}
+ .box{padding:18px}
+}
+@media (max-width:350px){
+ .logo svg{width:30px;height:30px}.logo span{font-size:21px}.logo small{display:none}
+ .icon-btn,.icon-btn.lab{width:36px}
+ .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+/* ===== v2: per-page designs, emotes, settings ===== */
+.pg-hero{position:relative}
+[data-pg=offers] .pg-hero{background-image:repeating-linear-gradient(-45deg,rgba(255,106,19,.24) 0 14px,transparent 14px 28px)}
+[data-pg=offers] .box,[data-pg=offers] .coupon{border-top:0;border-left:5px dashed var(--accent);border-radius:4px var(--r) var(--r) 4px}
+[data-pg=trade] .pg-hero{background-image:linear-gradient(rgba(255,255,255,.1) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.1) 2px,transparent 2px);background-size:24px 24px;border-radius:4px}
+[data-pg=trade] .box{border-radius:0;border-top:0;border-left:6px solid var(--accent)}
+[data-pg=visit] .pg-hero{background-image:radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2px);background-size:22px 22px;border-radius:40px}
+[data-pg=visit] .box,[data-pg=visit] .store{border-radius:26px}
+[data-pg=orders] .pg-hero::before{content:"";position:absolute;left:0;right:0;bottom:10px;height:4px;background:repeating-linear-gradient(90deg,var(--accent) 0 24px,transparent 24px 48px);animation:road .8s linear infinite}
+[data-pg=help] .pg-hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:8px solid var(--accent)}
+[data-pg=help] .pg-hero p{color:var(--muted)}[data-pg=help] .pg-hero::after{display:none}
+[data-pg=company] .pg-hero{clip-path:polygon(0 0,100% 0,100% 84%,0 100%);padding-bottom:58px;border-radius:0}
+[data-pg=cart] .pg-hero{border-bottom:6px dotted var(--accent)}
+[data-pg=cart] .sum{border:2px dashed var(--accent)}
+[data-pg=wishlist] .pg-hero{background-image:radial-gradient(circle at 85% 20%,rgba(229,51,27,.4),transparent 45%)}
+[data-pg=account] .pg-hero{border-radius:64px 14px 64px 14px}
+[data-pg=settings] .pg-hero::after{animation:spin 18s linear infinite}
+[data-pg=shop] .prod{border-left:4px solid var(--accent)}
+[data-pg=home] .hero-art .float{animation-duration:3.5s}
+@keyframes bounce{50%{transform:translateY(-16px)}}
+@keyframes beat{15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.2)}}
+@keyframes road{to{background-position:48px 0}}
+@keyframes drive{from{transform:translateX(90px)}to{transform:translateX(calc(-1*min(92vw,1100px)))}}
+#vPage :is(.two,.three,.four,.pgrid)>*{animation:pop .5s calc(var(--n,0)*80ms) both}
+.hero .btn:first-of-type{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(255,106,19,.22)}}
+.icon-btn:hover svg{animation:wig .5s}
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.hc{--line:#6b7da6;--muted:var(--ink)}
+html.hc :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html.cmp section{padding:28px 0}html.cmp .pb{padding:8px}html.cmp .pgrid{gap:8px}html.cmp #vPage .wrap{padding-top:12px}
+html.nsticky .top{position:static}html.nostrip .strip{display:none}
+
+
+/* product image hover animations (stop when the pointer leaves) */
+.bit{animation:a-flute .25s linear infinite;animation-play-state:var(--play,paused)}
+@keyframes a-flute{to{stroke-dashoffset:-2.1}}
+@keyframes a-jit{25%{transform:translate(1.5px,-1px)}75%{transform:translate(-1.5px,1px)}}
+@keyframes a-turn{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes a-squash{0%,100%{transform:scale(1.12,.9)}50%{transform:scale(.92,1.1)}}
+@keyframes a-plug{0%,100%{transform:translateY(-8px)}50%{transform:translateY(0)}}
+@keyframes a-sweep{0%,100%{transform:translateX(-6px) rotate(-8deg)}50%{transform:translateX(6px) rotate(8deg)}}
+@keyframes a-tilt{0%,100%{transform:rotate(-12deg) translateY(-3px)}50%{transform:rotate(12deg)}}
+@keyframes a-ext{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.2)}}
+html:not(.noanim) .prod:hover .ph>svg{--play:running;transform-box:fill-box;transform-origin:50% 50%}
+html:not(.noanim) .pd-img:hover svg{--play:running;transform-box:fill-box;transform-origin:50% 50%}
+html:not(.noanim) .pv-im:hover use{--play:running;transform-box:fill-box;transform-origin:50% 50%}
+html:not(.noanim) .crow:hover .cimg svg{--play:running;transform-box:fill-box;transform-origin:50% 50%}
+html:not(.noanim) .cat:hover>svg{--play:running;transform-box:fill-box;transform-origin:50% 50%}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-drill"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-drill"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-drill"]),html:not(.noanim) .pd-img:hover svg[href="#i-drill"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-drill"]),html:not(.noanim) .pv-im:hover use[href="#i-drill"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-drill"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-drill"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-drill"]),html:not(.noanim) .cat:hover>svg[href="#i-drill"]{animation:a-jit .12s linear infinite}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-wrench"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-wrench"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-wrench"]),html:not(.noanim) .pd-img:hover svg[href="#i-wrench"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-wrench"]),html:not(.noanim) .pv-im:hover use[href="#i-wrench"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-wrench"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-wrench"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-wrench"]),html:not(.noanim) .cat:hover>svg[href="#i-wrench"]{animation:a-turn 1s ease-in-out infinite}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-pipe"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-pipe"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-pipe"]),html:not(.noanim) .pd-img:hover svg[href="#i-pipe"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-pipe"]),html:not(.noanim) .pv-im:hover use[href="#i-pipe"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-pipe"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-pipe"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-pipe"]),html:not(.noanim) .cat:hover>svg[href="#i-pipe"]{animation:a-squash .8s ease-in-out infinite}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-plug"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-plug"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-plug"]),html:not(.noanim) .pd-img:hover svg[href="#i-plug"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-plug"]),html:not(.noanim) .pv-im:hover use[href="#i-plug"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-plug"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-plug"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-plug"]),html:not(.noanim) .cat:hover>svg[href="#i-plug"]{animation:a-plug 1s ease-in-out infinite}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-nut"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-nut"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-nut"]),html:not(.noanim) .pd-img:hover svg[href="#i-nut"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-nut"]),html:not(.noanim) .pv-im:hover use[href="#i-nut"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-nut"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-nut"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-nut"]),html:not(.noanim) .cat:hover>svg[href="#i-nut"]{animation:spin 1.6s linear infinite}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-paint"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-paint"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-paint"]),html:not(.noanim) .pd-img:hover svg[href="#i-paint"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-paint"]),html:not(.noanim) .pv-im:hover use[href="#i-paint"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-paint"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-paint"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-paint"]),html:not(.noanim) .cat:hover>svg[href="#i-paint"]{animation:a-sweep 1s ease-in-out infinite}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-hat"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-hat"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-hat"]),html:not(.noanim) .pd-img:hover svg[href="#i-hat"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-hat"]),html:not(.noanim) .pv-im:hover use[href="#i-hat"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-hat"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-hat"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-hat"]),html:not(.noanim) .cat:hover>svg[href="#i-hat"]{animation:a-tilt 1s ease-in-out infinite}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-tape"]),html:not(.noanim) .prod:hover .ph>svg[href="#i-tape"],html:not(.noanim) .pd-img:hover svg:has(use[href="#i-tape"]),html:not(.noanim) .pd-img:hover svg[href="#i-tape"],html:not(.noanim) .pv-im:hover use:has(use[href="#i-tape"]),html:not(.noanim) .pv-im:hover use[href="#i-tape"],html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-tape"]),html:not(.noanim) .crow:hover .cimg svg[href="#i-tape"],html:not(.noanim) .cat:hover>svg:has(use[href="#i-tape"]),html:not(.noanim) .cat:hover>svg[href="#i-tape"]{animation:a-ext .9s ease-in-out infinite}
+#thm svg{width:22px;height:22px}
+@media (max-width:420px){.nav{flex-wrap:wrap;gap:8px 2px}.icons{flex:none;margin-left:auto}.icon-btn,.icon-btn.lab{width:34px;height:36px}.logo{gap:6px;flex:0 1 auto;min-width:0}.logo span{font-size:21px}.logo svg,.logo::before{width:30px;height:30px}.logo small{font-size:9px;letter-spacing:.06em}}
+@media (max-width:350px){.icon-btn,.icon-btn.lab{width:30px}.logo span{font-size:19px}.logo small{display:none}.logo svg,.logo::before{width:26px;height:26px}}
+
+/* per-product-type animated icons: each moving part runs only while hovered */
+.k{animation-duration:1s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-play-state:var(--play,paused);transform-box:fill-box;transform-origin:center}
+.k-swing{transform-box:view-box}
+.k-spin{animation-name:kf-spin;animation-duration:.8s;animation-timing-function:linear}
+.k-swing{animation-name:kf-swing}.k-bob{animation-name:kf-bob;animation-duration:.5s}.k-slide{animation-name:kf-slide;animation-duration:.7s}
+.k-blink{animation-name:kf-blink;animation-duration:.6s}.k-drip{animation-name:kf-drip;animation-duration:.9s}.k-pulse{animation-name:kf-pulse;animation-duration:.7s}
+.k-dash{animation-name:kf-dash;animation-duration:.45s;animation-timing-function:linear}.k.r{animation-direction:reverse}
+@keyframes kf-spin{to{transform:rotate(360deg)}}
+@keyframes kf-swing{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(20deg)}}
+@keyframes kf-bob{50%{transform:translateY(-2px)}}
+@keyframes kf-slide{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes kf-blink{50%{opacity:.2}}
+@keyframes kf-drip{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}100%{transform:translateY(5px);opacity:0}}
+@keyframes kf-pulse{50%{transform:scale(1.2)}}
+@keyframes kf-dash{to{stroke-dashoffset:-6}}
+html.noanim .k{animation:none}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href^="#s-"]){transform:scale(1.12)}
+.wish.on svg{animation:beat 1s ease-in-out}
+.prod .btn:active{transform:scale(.95)}
+
+/* v3: animated banners, quick view, product details */
+.hero,.fnews,.cta,.story{position:relative}.hero{overflow:hidden}.fnews,.cta,.story{overflow:hidden}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.fx::before{content:"";position:absolute;top:-10%;bottom:-10%;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-18deg);animation:kf-sweep 6s ease-in-out infinite}
+.fx::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.16) 2px,transparent 2px) 0 0/30px 30px;opacity:.5;animation:kf-dots 14s linear infinite}
+.hero .fx{background:radial-gradient(circle at 25% 35%,rgba(255,106,19,.22),transparent 38%),radial-gradient(circle at 80% 65%,rgba(77,163,255,.16),transparent 40%);background-size:140% 140%;animation:kf-drift 12s ease-in-out infinite alternate}
+.hero .wrap,.pg-tx,.pg-ic,.story>*,.fnews>*,.cta>*{position:relative;z-index:1}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),#ffc79f,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kf-shimmer 3.5s linear infinite}
+.pg-ic{animation:kf-ring 2.4s ease-out infinite}.pg-ic svg{animation:wig 3s ease-in-out infinite}
+.orb{position:absolute;inset:0;transform:translate(calc(var(--mx,0)*-26px),calc(var(--my,0)*-18px));transition:transform .3s}
+.orb svg{position:absolute;width:92px;height:92px;color:var(--accent);--play:running;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));animation:bob 4s ease-in-out infinite}
+.orb .o1{left:40%;top:0}.orb .o2{left:2%;bottom:12%;animation-delay:-1.3s}.orb .o3{right:0;top:42%;animation-delay:-2.6s}
+.orb.sw svg{animation:pop .6s both,bob 4s ease-in-out .6s infinite}
+@media (max-width:1000px){.hero-art{display:block;position:absolute;right:0;top:8px;width:52%;height:190px;opacity:.28;pointer-events:none}.hero-art svg.big,.hero-art .float{display:none}.orb svg{width:64px;height:64px}}
+@keyframes kf-sweep{0%,55%{left:-50%}100%{left:130%}}@keyframes kf-dots{to{background-position:30px 30px}}@keyframes kf-drift{to{background-position:100% 100%}}
+@keyframes kf-shimmer{to{background-position:-200% 0}}@keyframes kf-ring{0%{box-shadow:0 0 0 0 rgba(255,106,19,.55)}80%,100%{box-shadow:0 0 0 18px rgba(255,106,19,0)}}@keyframes kf-grow{from{transform:scaleX(0)}}
+.qv{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);opacity:0;background:var(--dark);color:var(--on-dark);border:0;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px;transition:.25s;z-index:2}
+.prod:hover .qv,.qv:focus-visible{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.qv{opacity:1;transform:translate(-50%,0);padding:5px 12px;font-size:13px}}
+@media (hover:hover){.prod:hover{transform:perspective(800px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+#qm{position:fixed;inset:0;z-index:80;background:rgba(4,11,28,.62);display:grid;place-items:center;padding:14px;animation:pop .2s both}#qm[hidden]{display:none}body.qo{overflow:hidden}
+.qb{position:relative;background:var(--surface);color:var(--ink);border-radius:var(--r);max-width:780px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);box-shadow:var(--sh);animation:pop .3s both}
+.qi{background:var(--ph);display:grid;place-items:center;color:var(--accent);--play:running;min-height:230px}.qi svg{width:72%;height:72%;max-width:230px}
+.qt{padding:24px;display:grid;gap:10px;align-content:start;min-width:0}.qt h2{font-size:30px}.qt ul,.pdx ul{margin:0;padding-left:20px;color:var(--muted)}.qs{margin:0;color:var(--muted)}
+.qrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.qrow .btn{padding:10px 18px}
+.qx{position:absolute;right:10px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:24px;z-index:2}
+.pin label{display:grid;gap:6px;font-size:14px;color:var(--muted)}.pin span{display:flex;gap:8px}.pin input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}.pin .btn{padding:8px 18px}.pr{margin:6px 0 0;min-height:1.2em}
+.pdh{font-size:20px;margin:18px 0 8px}.mq{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted)}.mq input{width:100px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}#mqo{margin:8px 0 0;color:var(--muted)}
+.rb{display:grid;grid-template-columns:34px 1fr 40px;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin:6px 0}.rb u{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden;text-decoration:none}.rb i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:kf-grow 1s both}
+#up{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--ai);font-size:22px;font-weight:700;box-shadow:var(--sh);z-index:45;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:.25s}#up.on{opacity:1;transform:none;pointer-events:auto}#up:hover{animation:bounce .8s ease-in-out infinite}
+@media (max-width:640px){.qb{grid-template-columns:1fr}.qi{min-height:160px}.qi svg{height:130px}.qt{padding:18px}.qt h2{font-size:26px}}
+
+/* ===== v4: polish — theme grading, press feedback, micro-interactions ===== */
+/* smooth light/dark crossfade on themed surfaces */
+body,header.top,.menubar,footer,.card,.pop,.side,.cat,.prod,.box,.store,.coupon,.search-top,.toast,.float,.qb,.sum,.trust .card,select,input,textarea{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+/* refined dark grading — same navy family, better separation and legibility */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#a9bad9;--line:#2a4375;--dark2:#12306e;--soft:#c3d0e8;--ph:#1d3464}}
+:root[data-theme="dark"]{--muted:#a9bad9;--line:#2a4375;--dark2:#12306e;--soft:#c3d0e8;--ph:#1d3464}
+:root[data-theme="light"]{--muted:#5a6781;--line:#d9e0ee}
+/* universal press feedback */
+.btn,.icon-btn,.catbtn,.fbtn,#go,.chip,.cat,.sd,.mbtn,.qx,#pvlbx,.dots button,.box,.store,.coupon,.tr,.cm-s,.sgi,.menu>a,footer .link,footer a,.linkbtn{transition:transform .18s ease,background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,opacity .2s ease}
+.btn:active,.icon-btn:active,.catbtn:active,.fbtn:active,#go:active,.chip:active,.cat:active,.sd:active,.mbtn:active,.dots button:active,.cm-s:active,.sgi:active,summary:active{transform:scale(.94)}
+.box:active,.store:active,.coupon:active{transform:scale(.985)}
+.linkbtn:active,footer .link:active,footer a:active{opacity:.6}
+/* account / wishlist / cart label micro-interactions */
+.icon-btn.lab .il{transition:transform .25s ease}
+.icon-btn.lab:hover .il{transform:translateY(-1px)}
+.icon-btn.lab:hover .il b{color:var(--accent)}
+.icon-btn.lab:active .il{transform:translateY(1px) scale(.97)}
+/* wishlist: badge pulse on change, heart swell on hover of its button */
+#wlCount:not([hidden]){animation:bumpk .5s cubic-bezier(.3,1.6,.5,1)}
+.icon-btn[aria-label="Wishlist"]:hover svg{animation:beat .9s ease-in-out}
+.icon-btn[aria-label="Wishlist"]{transition:color .25s}
+.icon-btn[aria-label="Wishlist"]:hover{color:#e5331b}
+/* cart badge nudge */
+#cartCount{transition:transform .2s}
+#cartCount.bump{animation:bumpk .45s}
+/* theme toggle spin */
+#thm svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#thm:hover svg{transform:rotate(120deg) scale(1.12)}
+#thm:active svg{transform:rotate(360deg) scale(1.2)}
+/* header icon lift */
+.icon-btn:hover svg{transform:translateY(-1px) scale(1.08)}
+.icon-btn svg{transition:transform .25s ease}
+/* search pill focus glow */
+.search-top:focus-within{transform:translateY(-1px)}
+.search-top{transition:box-shadow .25s,transform .25s}
+/* category & trust card hover accent line */
+.cat{position:relative}
+.cat::after{content:"";position:absolute;left:50%;bottom:8px;width:0;height:3px;border-radius:3px;background:var(--accent);transform:translateX(-50%);transition:width .25s ease}
+.cat:hover::after{width:38%}
+.cat:hover{color:var(--ai)}
+.cat:hover::after{background:var(--ai)}
+/* footer social icon bounce already via .soc; nav link underline slide exists */
+.chip:hover{transform:translateY(-2px)}
+/* summary chevron nudge */
+summary{transition:color .2s}
+summary:hover{color:var(--accent)}
+/* inputs focus ring unify */
+input,select,textarea{transition:border-color .2s,box-shadow .2s,background-color .35s,color .35s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+/* shape-fitting icon motion replaces the generic shake */
+@keyframes k-user{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-3px) scale(1.08)}}
+@keyframes k-cart{0%,100%{transform:rotate(0) translateX(0)}25%{transform:rotate(-8deg) translateX(-1.5px)}75%{transform:rotate(8deg) translateX(1.5px)}}
+@keyframes k-pin{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scale(1.12)}}
+@keyframes k-truck{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-3px) rotate(-2deg)}70%{transform:translateX(2px) rotate(1deg)}}
+@keyframes k-support{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}70%{transform:rotate(12deg)}}
+@keyframes k-tag{0%,100%{transform:rotate(0)}35%{transform:rotate(-10deg) scale(1.06)}70%{transform:rotate(6deg)}}
+@keyframes k-check{0%,100%{transform:scale(1)}40%{transform:scale(1.22)}}
+@keyframes k-burger{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.15)}}
+.icon-btn:hover svg{animation:k-bob2 .6s ease-in-out}
+@keyframes k-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.icon-btn:hover svg:has(use[href="#i-user"]){animation:k-user .65s ease-in-out}
+.icon-btn:hover svg:has(use[href="#i-heart"]){animation:beat .9s ease-in-out}
+.icon-btn:hover svg:has(use[href="#i-cart"]){animation:k-cart .7s ease-in-out}
+.icon-btn:hover svg:has(use[href="#i-pin"]){animation:k-pin .6s ease-in-out}
+.icon-btn:hover svg:has(use[href="#i-truck"]){animation:k-truck .7s ease-in-out}
+.icon-btn:hover svg:has(use[href="#i-support"]){animation:k-support .7s ease-in-out}
+.icon-btn:hover svg:has(use[href="#i-tag"]){animation:k-tag .7s ease-in-out}
+.icon-btn:hover svg:has(use[href="#i-check"]){animation:k-check .6s ease-in-out}
+#burger:hover svg{animation:k-burger .5s ease-in-out}
+/* trust row icons get the same treatment */
+.tr:hover svg{animation:none}
+.tr:hover svg:has(use[href="#i-check"]){animation:k-check .6s ease-in-out}
+.tr:hover svg:has(use[href="#i-tag"]){animation:k-tag .7s ease-in-out}
+.tr:hover svg:has(use[href="#i-truck"]){animation:k-truck .7s ease-in-out}
+.tr:hover svg:has(use[href="#i-support"]){animation:k-support .7s ease-in-out}
+/* page-hero icon: gentle pulse instead of endless wiggle */
+.pg-ic svg{animation:kf-pulse 3s ease-in-out infinite}
+/* drill: smooth slide instead of rapid jitter */
+@keyframes k-drill{0%,100%{transform:translateX(0)}30%{transform:translateX(3px) rotate(1deg)}70%{transform:translateX(-1px)}}
+html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-drill"]),html:not(.noanim) .pd-img:hover svg:has(use[href="#i-drill"]),html:not(.noanim) .pv-im:hover use:has(use[href="#i-drill"]),html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-drill"]),html:not(.noanim) .cat:hover>svg:has(use[href="#i-drill"]){animation:k-drill .7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
