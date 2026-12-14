@@ -490,7 +490,7 @@ document.body.dataset.pg="home";var SY={
 "laser-measures":'<rect x="3" y="8" width="8" height="8" rx="2"/><path class="k k-dash" stroke-dasharray="1.5 1.5" d="M11 12h10"/><path class="k k-blink" d="M21 9v6"/>'};
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 (function(){var d='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>';for(var k in SY)d+='<symbol id="s-'+k+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+SY[k]+'</symbol>';document.body.insertAdjacentHTML("beforeend",d+'</defs></svg>')})();
-function skin(){mo.disconnect();function sw(u,p){if(!p)return;var h=u.getAttribute("href"),s=slug(p.sub);if(SY[s]&&/^#i-/.test(h))u.setAttribute("href","#s-"+s)}
+function skin(){mo.disconnect();function sw(u,p){if(!p||u.closest("[data-wish]"))return;var h=u.getAttribute("href");if(h==="#i-heart")return;var s=slug(p.sub);if(SY[s]&&/^#i-/.test(h))u.setAttribute("href","#s-"+s)}
 document.querySelectorAll('.ph[data-page^="Product Page: "]').forEach(function(h){var p=byName(h.dataset.page.slice(14));h.querySelectorAll("use").forEach(function(u){sw(u,p)})});
 if(/^Product Page/.test(curPage)){var p=byName(curPage.split(": ").slice(1).join(": "));document.querySelectorAll("#vPage .pv use,#vPage .pd-img use,#pvlb use").forEach(function(u){sw(u,p)})}fxs();ob()}
 skin();
