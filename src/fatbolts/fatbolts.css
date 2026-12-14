@@ -769,3 +769,27 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 @keyframes k-drill{0%,100%{transform:translateX(0)}30%{transform:translateX(3px) rotate(1deg)}70%{transform:translateX(-1px)}}
 html:not(.noanim) .prod:hover .ph>svg:has(use[href="#i-drill"]),html:not(.noanim) .pd-img:hover svg:has(use[href="#i-drill"]),html:not(.noanim) .pv-im:hover use:has(use[href="#i-drill"]),html:not(.noanim) .crow:hover .cimg svg:has(use[href="#i-drill"]),html:not(.noanim) .cat:hover>svg:has(use[href="#i-drill"]){animation:k-drill .7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
+/* ===== Responsive additions (phones and tablets only; desktop stays as the source) ===== */
+@media (max-width:760px){
+ /* All categories: categories on the left, variations beside them, each list scrolling on its own */
+ .cm{left:0;right:0;width:auto;grid-template-columns:118px minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;max-height:none;height:min(460px,calc(100dvh - 170px));min-height:200px}
+ .cm-l,.cm-r{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+ .cm-l{padding:6px;border-right:1px solid var(--line)}
+ .cm-p{flex-direction:column;justify-content:center;gap:4px;min-height:58px;padding:8px 4px;font-size:12.5px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+ .cm-p i{display:none}
+ .cm-r{padding:14px 12px}
+ .cm-r h4{font-size:21px;overflow-wrap:anywhere}
+ .cm-r small{margin-bottom:10px}
+ .cm-g{grid-template-columns:minmax(0,1fr)}
+ .cm-s{min-height:44px;padding:10px 12px;overflow-wrap:anywhere}
+}
+@media (min-width:761px) and (max-width:1000px){
+ /* tablets: the search bar gets its own full row so the search field and the All categories menu fit */
+ .nav{flex-wrap:wrap;row-gap:10px;padding-bottom:12px}
+ .search-top{order:3;flex:1 1 100%;max-width:none;width:100%}
+ .cm{width:min(740px,100%)}
+}
+@media (max-width:1000px){
+ /* keep the open search menus above the navigation bar under them */
+ .nav{position:relative;z-index:2}
+}
