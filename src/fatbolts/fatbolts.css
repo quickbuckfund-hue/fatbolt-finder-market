@@ -1183,3 +1183,58 @@ input, select, textarea { max-width: 100%; }
 
 /* Light mode is the first-visit default; dark remains available as an explicit setting. */
 :root:not([data-theme="dark"]) { color-scheme: light; }
+
+
+/* ===== Follow-up: stronger square outlines and full About banner ===== */
+/* Replace the soft, curved hairline treatment with crisp, visible edges. */
+:root {
+  --line: #aebbd0;
+  --outline-strong: #7f90aa;
+  --r: 0px;
+}
+.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
+.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
+.pin input, .mq input, textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, .search-top, .btn, .news input, .pay span {
+  border-radius: 0 !important;
+}
+.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
+.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
+.pin input, .mq input, textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, .search-top {
+  border: 1.5px solid var(--outline-strong);
+}
+.prod::after { border-radius: 0; border-width: 1px; }
+.ph, .wish, .tag { border-radius: 0 !important; }
+.btn { border: 1.5px solid var(--accent); border-radius: 0 !important; }
+.search-top #go { border-radius: 0 !important; }
+
+/* The company-page clip-path was cutting the lower edge of the About banner.
+   Keep the complete rectangular banner visible on desktop and mobile. */
+[data-pg="company"] .pg-hero {
+  clip-path: none !important;
+  height: auto;
+  min-height: 150px;
+  padding: 34px 36px;
+  overflow: hidden;
+  border-radius: 0 !important;
+}
+[data-pg="company"] .pg-hero::after {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  [data-pg="company"] .pg-hero {
+    min-height: 0;
+    padding: 24px 20px;
+    gap: 14px;
+  }
+  [data-pg="company"] .pg-hero .pg-tx {
+    min-width: 0;
+    width: 100%;
+  }
+  [data-pg="company"] .pg-hero h1 {
+    overflow-wrap: anywhere;
+  }
+}
