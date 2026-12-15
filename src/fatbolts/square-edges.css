@@ -1,0 +1,6 @@
+/* Global square-corner override: neutralizes older rounded-corner rules. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
