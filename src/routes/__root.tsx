@@ -73,6 +73,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const THEME_BOOT =
+  'try{var s=JSON.parse(localStorage.getItem("fb_set")||"{}"),t=s.v?s.theme:"light",r=document.documentElement;if(t==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}';
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
@@ -103,6 +106,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
       },
     ],
+    // Light is the default look; a saved choice is applied before the first paint.
+    scripts: [{ children: THEME_BOOT }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -112,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
