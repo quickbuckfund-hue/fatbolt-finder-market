@@ -174,3 +174,40 @@ textarea,
     opacity: .10;
   }
 }
+
+/* Replace the clipped-looking About cover decoration with a complete outlined hexagon */
+.pg-hero.about-hero::before,
+.pg-hero.about-hero::after {
+  content: "";
+  position: absolute;
+  right: 46px;
+  top: 50%;
+  width: 184px;
+  height: 184px;
+  transform: translateY(-50%);
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  pointer-events: none;
+}
+.pg-hero.about-hero::before {
+  background: rgba(255, 106, 19, .28);
+  opacity: 1;
+}
+.pg-hero.about-hero::after {
+  right: 58px;
+  width: 160px;
+  height: 160px;
+  background: var(--dark);
+  opacity: 1;
+}
+@media (max-width: 640px) {
+  .pg-hero.about-hero::before {
+    right: -52px;
+    width: 150px;
+    height: 150px;
+  }
+  .pg-hero.about-hero::after {
+    right: -42px;
+    width: 130px;
+    height: 130px;
+  }
+}
