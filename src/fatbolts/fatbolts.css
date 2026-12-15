@@ -1240,21 +1240,38 @@ select, .search-top {
 }
 
 
-/* ===== Colour and text reset: preserve the original FATBOLTS palette ===== */
-/* The previous broad text-colour rules were removed. They overrode the intended
-   white text on navy page banners and dark panels. Let components inherit the
-   foreground colour defined by their own surface instead. */
+/* ===== Site-wide text legibility pass — scoped to each surface ===== */
+/* Preserve FATBOLTS navy / orange identity. Light mode is the default. */
 :root:not([data-theme="dark"]) {
   --bg: #f4f7fc;
   --surface: #ffffff;
-  --ink: #0f1b33;
-  --muted: #52627c;
-  --line: #c6d0df;
+  --ink: #101d35;
+  --muted: #4b5b74;
+  --line: #c5cfdd;
+  --outline-strong: #8798b1;
   --dark: #0d2147;
   --dark2: #15306b;
   --on-dark: #ffffff;
-  --soft: #dce5f3;
+  --soft: #dce6f5;
   --accent: #ff6a13;
+  --accent-text: #b94700;
+  --ai: #0d2147;
+  --ph: #e6ecf7;
+  color-scheme: light;
+}
+:root[data-theme="light"] {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --ink: #101d35;
+  --muted: #4b5b74;
+  --line: #c5cfdd;
+  --outline-strong: #8798b1;
+  --dark: #0d2147;
+  --dark2: #15306b;
+  --on-dark: #ffffff;
+  --soft: #dce6f5;
+  --accent: #ff6a13;
+  --accent-text: #b94700;
   --ai: #0d2147;
   --ph: #e6ecf7;
   color-scheme: light;
@@ -1262,54 +1279,180 @@ select, .search-top {
 :root[data-theme="dark"] {
   --bg: #0a1530;
   --surface: #12244a;
-  --ink: #eef2fb;
-  --muted: #b8c6df;
+  --ink: #f4f7ff;
+  --muted: #c0cce0;
   --line: #40577f;
+  --outline-strong: #7185a7;
   --dark: #07122b;
   --dark2: #10264d;
   --on-dark: #ffffff;
   --soft: #d2def1;
   --accent: #ff7a2c;
+  --accent-text: #ffb17f;
   --ai: #07122b;
   --ph: #1a2f5c;
   color-scheme: dark;
 }
-/* Keep the original contrast relationship: dark text on light cards, white text
-   on navy banners, story panels, header and footer. Do not force colours on all
-   headings, labels or paragraphs globally. */
-.pg-hero, .pg-hero h1, .pg-hero h2, .pg-hero h3, .pg-hero h4 {
+
+/* Body copy: slightly stronger weight and comfortable contrast. */
+body {
+  color: var(--ink);
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+}
+p, li, label, input, select, textarea, button, small {
+  font-weight: 500;
+}
+h1, h2, h3, h4, .pb h3, .price, .shop-head h1 {
+  font-weight: 700;
+}
+.pg-eb, .pg-hero .pg-eb {
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+/* Light surfaces: headings stay deep navy; supporting copy is readable slate. */
+.card, .cat, .prod, .brands button, .side, .pop, .cm-r, .cm-l,
+.box, .store, .coupon, .qb, .sum, .pv-panel, .auth-r {
+  color: var(--ink);
+}
+.card p, .box p, .box li, .store p, .coupon p,
+.pb .meta, .pb .meta i, .price s, .tr p,
+.crumbs, .shop-head p, .sh p, .empty, .empty2 p,
+.sortl, .fp label, .cm-r small, .side i, .sdsub button,
+.pin label, .mq, .pv-meta, .pv-eb, .pv-stock, .pv-desc,
+.pv-total, .pv-trust, .pv-spec th, .auth-r .sub,
+.form label, .form .arow, .or, .tl li {
+  color: var(--muted);
+}
+
+/* Dark panels: explicitly keep their text light, including headings and nested copy. */
+header.top, header.top .nav, header.top .nav a,
+header.top .nav button, .menubar, .menubar .menu,
+.menubar .menu a, .hero, .story, footer, .toast,
+.auth-l, #pvbar {
   color: var(--on-dark);
 }
-.pg-hero p { color: var(--soft); }
+.hero h1, .hero h2, .hero h3, .hero h4,
+.story h1, .story h2, .story h3, .story h4,
+footer h1, footer h2, footer h3, footer h4,
+.auth-l h1, .auth-l h2, .auth-l h3, .auth-l h4,
+#pvbar h1, #pvbar h2, #pvbar h3, #pvbar h4,
+.pg-hero h1, .pg-hero h2, .pg-hero h3, .pg-hero h4 {
+  color: var(--on-dark);
+}
+.hero p, .story p, .story .fact2 span,
+footer p, footer a, footer .link, footer .reg,
+footer .cinfo, footer .pay span, footer .copy,
+.logo small, .menu .help, .il small,
+.auth-l p, .auth-l li, #pvbar small, .pv-bn small,
+.pg-hero p {
+  color: var(--soft);
+}
+.pg-hero .pg-eb { color: var(--accent); }
+/* The Help page is the one light-coloured page banner; do not use white text there. */
 [data-pg="help"] .pg-hero,
 [data-pg="help"] .pg-hero h1,
 [data-pg="help"] .pg-hero h2,
 [data-pg="help"] .pg-hero h3,
 [data-pg="help"] .pg-hero h4 { color: var(--ink); }
 [data-pg="help"] .pg-hero p { color: var(--muted); }
-.auth-l, .auth-l h1, .auth-l h2, .auth-l h3, .auth-l p { color: var(--on-dark); }
-.auth-l p { color: var(--soft); }
-.tbl th { color: var(--on-dark); }
-#pvbar, #pvbar h1, #pvbar h2, #pvbar h3 { color: var(--on-dark); }
-.qv { color: var(--on-dark); }
-/* Improve quiet text without making it faint. */
-:root:not([data-theme="dark"]) .pb .meta,
-:root:not([data-theme="dark"]) .crumbs,
-:root:not([data-theme="dark"]) .shop-head p,
-:root:not([data-theme="dark"]) .sh p,
-:root:not([data-theme="dark"]) .empty,
-:root:not([data-theme="dark"]) .tr p,
-:root:not([data-theme="dark"]) .price s {
-  color: #52627c;
+[data-pg="help"] .pg-hero .pg-eb { color: var(--accent-text); }
+
+/* Orange text on pale backgrounds needs a deeper shade than the orange button fill. */
+:root:not([data-theme="dark"]) .stars,
+:root:not([data-theme="dark"]) .big,
+:root:not([data-theme="dark"]) .code,
+:root:not([data-theme="dark"]) .pv-brand,
+:root:not([data-theme="dark"]) .cm-p.on,
+:root:not([data-theme="dark"]) .cm-s:hover,
+:root:not([data-theme="dark"]) .chip:hover,
+:root:not([data-theme="dark"]) .pb h3:hover,
+:root:not([data-theme="dark"]) .pb .meta a:hover,
+:root:not([data-theme="dark"]) .sdsub button:hover,
+:root:not([data-theme="dark"]) .sdsub button.on,
+:root:not([data-theme="dark"]) .linkbtn:hover,
+:root:not([data-theme="dark"]) .crumbs a:hover,
+:root:not([data-theme="dark"]) .pv-fav.on {
+  color: var(--accent-text);
 }
-/* Inputs keep a white field and dark text in light mode, including placeholders. */
-:root:not([data-theme="dark"]) input,
-:root:not([data-theme="dark"]) select,
-:root:not([data-theme="dark"]) textarea {
+:root[data-theme="light"] .stars,
+:root[data-theme="light"] .big,
+:root[data-theme="light"] .code,
+:root[data-theme="light"] .pv-brand,
+:root[data-theme="light"] .cm-p.on,
+:root[data-theme="light"] .cm-s:hover,
+:root[data-theme="light"] .chip:hover,
+:root[data-theme="light"] .pb h3:hover,
+:root[data-theme="light"] .pb .meta a:hover,
+:root[data-theme="light"] .sdsub button:hover,
+:root[data-theme="light"] .sdsub button.on,
+:root[data-theme="light"] .linkbtn:hover,
+:root[data-theme="light"] .crumbs a:hover,
+:root[data-theme="light"] .pv-fav.on {
+  color: var(--accent-text);
+}
+:root[data-theme="dark"] .stars,
+:root[data-theme="dark"] .big,
+:root[data-theme="dark"] .code,
+:root[data-theme="dark"] .pv-brand,
+:root[data-theme="dark"] .cm-p.on,
+:root[data-theme="dark"] .cm-s:hover,
+:root[data-theme="dark"] .chip:hover,
+:root[data-theme="dark"] .pb h3:hover,
+:root[data-theme="dark"] .pb .meta a:hover,
+:root[data-theme="dark"] .sdsub button:hover,
+:root[data-theme="dark"] .sdsub button.on,
+:root[data-theme="dark"] .linkbtn:hover,
+:root[data-theme="dark"] .crumbs a:hover,
+:root[data-theme="dark"] .pv-fav.on {
+  color: var(--accent-text);
+}
+
+/* Text on orange fills remains navy; text on navy buttons remains white. */
+.btn, .tag, .badge, .fcount, .strip, .mbtn,
+.sd.on, .cat:hover, .cm-s.all, .seg button.on,
+.pv-tag, .pv-zh, #up {
+  color: var(--ai);
+}
+.fnews { color: var(--ai); }
+.fnews h3, .fnews p { color: var(--ai); }
+.fnews .btn, .cta .btn { color: #ffffff; }
+.cta { color: var(--ai); }
+.cta h3, .cta p { color: var(--ai); }
+.qv { color: var(--on-dark); }
+.pv-nav:hover, .pv-ctl button:hover { color: var(--ai); }
+
+/* Form controls and placeholders: no pale text inside white fields. */
+input, select, textarea, option {
+  color: var(--ink);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.search-top, .search-top input[type="search"] {
+  background: #ffffff;
   color: #0f1b33;
 }
-:root:not([data-theme="dark"]) input::placeholder,
-:root:not([data-theme="dark"]) textarea::placeholder {
-  color: #65738a;
+.search-top input[type="search"]::placeholder { color: #52627c; opacity: 1; }
+.catbtn, .fbtn { color: #0f1b33; }
+.fp option, .mmset option { color: #0f1b33; background: #ffffff; }
+.news input { color: #ffffff; }
+.news input::placeholder { color: #dce6f5; opacity: 1; }
+
+/* Thin-looking navigation and utility labels: improve weight without enlarging layout. */
+.menu>a, .mright a, .icon-btn.lab .il b, .sd, .sdsub button,
+.cm-p, .cm-s, .chip, .sortl, .crumbs, .pay span,
+footer a, footer .link, .cinfo div, .reg {
+  font-weight: 600;
+}
+.pg-hero h1, .shop-head h1, .pd h1, .pv-panel h1 {
+  font-weight: 800;
+}
+.prod .btn[disabled] {
+  color: var(--ink);
   opacity: 1;
+  background: var(--line);
+  border-color: var(--outline-strong);
 }
