@@ -1006,3 +1006,180 @@ h1, h2, h3, h4 {
   .hero .btn { margin: 0 6px 8px 0 !important; }
   .sh { align-items: flex-start; }
 }
+
+
+/* ===== FATBOLTS responsive visual system — December 2026 ===== */
+/* Keep the existing navy / orange identity, while making borders, type and spacing
+   more consistent across the store, account pages, overlays and mobile layouts. */
+:root {
+  --line: #c6d0df;
+  --outline-strong: #9eacc0;
+  --r: 8px;
+  --surface-raised: #ffffff;
+  color-scheme: light;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Consistent typography and readable text rhythm */
+body {
+  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .logo span, .cat span, .float b {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: -0.01em;
+}
+p, li, label, input, select, textarea, button { line-height: 1.5; }
+.wrap { width: min(100% - 40px, 1200px); }
+
+/* Visible, consistent borders across page sections and controls */
+.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
+.fp select, .sortl select, .chip, .search-top, .btn, .news input,
+.pay span, .box, .store, .coupon, .qb, .sum, .pin input, .mq input,
+textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select {
+  border-radius: var(--r);
+}
+.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
+.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
+.pin input, .mq input, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select {
+  border: 1px solid var(--outline-strong);
+}
+.card, .box, .store, .coupon, .qb, .sum, .side, .story {
+  background-color: var(--surface);
+}
+.btn, .icon-btn, .catbtn, .fbtn, .mbtn, .chip, .cm-s, .menu a,
+input, select, textarea {
+  min-height: 40px;
+}
+.btn { border-width: 1px; font-weight: 700; }
+.search-top { border: 1px solid var(--outline-strong); }
+.search-top #go { border: 1px solid var(--accent); border-radius: 6px; }
+.search-top input[type="search"] { min-height: 44px; }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:where(input, select, textarea):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255,106,19,.14);
+}
+
+/* Product cards: predictable content alignment and clean image framing */
+.pgrid { align-items: stretch; }
+.prod { min-width: 0; height: 100%; }
+.ph { overflow: hidden; border-radius: 5px; }
+.pb { min-width: 0; align-items: flex-start; }
+.pb h3 { overflow-wrap: anywhere; }
+.pb .meta, .pb p, .pb small { overflow-wrap: anywhere; }
+.prod .btn { max-width: 100%; white-space: normal; }
+.cat, .brands button { min-width: 0; overflow-wrap: anywhere; }
+.card, .box, .story, .coupon, .qb, .sum { min-width: 0; }
+
+/* Keep content from forcing horizontal scrolling on narrow screens */
+html, body { max-width: 100%; overflow-x: clip; }
+img, svg, video, canvas { max-width: 100%; }
+input, select, textarea { max-width: 100%; }
+.wrap, .nav, .menu, .shop-body, .shop-head, .shop-tools,
+.pgrid, .cats, .brands, .fgrid, .four, .two, .three {
+  min-width: 0;
+}
+.shop-body { align-items: start; }
+.shop-head, .sh { gap: 12px 18px; }
+.shop-tools { align-items: center; }
+.shop-tools select { min-width: 0; }
+
+/* Tablet layout */
+@media (max-width: 1000px) {
+  .wrap { width: min(100% - 32px, 1200px); }
+  .hero .wrap { gap: 24px; }
+  .shop-body { grid-template-columns: 190px minmax(0, 1fr); gap: 16px; }
+  .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fgrid { gap: 24px 18px; }
+}
+
+/* Phone layout: prevent overlapping controls and squeezed text */
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 28px); padding-left: 0; padding-right: 0; }
+  section { padding: 32px 0; }
+  .nav { gap: 10px; }
+  .logo span { font-size: 26px; }
+  .logo svg { width: 38px; height: 38px; }
+  .icons { margin-left: auto; gap: 2px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .search-top { width: 100%; min-width: 0; flex: 1 1 100%; }
+  .catbtn, .fbtn { padding-left: 9px; padding-right: 9px; }
+  .search-top #go { padding: 0 13px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 68px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 60px); overflow-wrap: anywhere; }
+  .hero p { max-width: 100%; font-size: 16px; }
+  .hero-art { min-height: 170px; }
+  .hero-art svg.big { width: min(54vw, 210px); }
+  .float.f1 { left: 0; top: 4%; }
+  .float.f2 { right: 0; bottom: 2%; }
+  .trust { margin-top: -28px; }
+  .trust .card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr { min-width: 0; padding: 11px 8px; gap: 8px; }
+  .tr h3 { font-size: 16px; }
+  .tr p { font-size: 12px; overflow-wrap: anywhere; }
+  .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cat { min-height: 112px; padding: 9px 5px; }
+  .cat svg { width: 30px; height: 30px; }
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .prod { min-width: 0; }
+  .ph { margin: 4px 4px 0; }
+  .pb { padding: 9px; gap: 5px; }
+  .pb h3 { font-size: 15px; min-height: 0; line-height: 1.25; }
+  .pb .btn, .prod .btn { width: 100%; padding: 9px 8px; font-size: 13px; }
+  .tag { top: 7px; left: 7px; font-size: 11px; }
+  .wish { width: 32px; height: 32px; top: 6px; right: 6px; }
+  .story { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-body { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; width: 100%; }
+  .shop-head { align-items: flex-start; flex-direction: column; }
+  .shop-tools { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .shop-tools > * { min-width: 0; max-width: 100%; }
+  .shop-tools select { flex: 1 1 130px; }
+  .sh { align-items: flex-start; }
+  .sh h2 { font-size: clamp(25px, 7vw, 32px); }
+  .two, .three, .four { grid-template-columns: minmax(0, 1fr); }
+  .coupon { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cart-grid { grid-template-columns: minmax(0, 1fr); }
+  .cart-grid > .box { max-height: none; }
+  .side, .pop, .box, .card { max-width: 100%; }
+  .cm { width: min(100vw - 24px, 560px); left: 0; right: auto; }
+  .fp { width: min(100vw - 24px, 560px); right: 0; grid-template-columns: minmax(0, 1fr); }
+  .fp h3, .fp .span2, .fact { grid-column: 1; }
+  .menu .help { margin-left: 0; }
+  footer .wrap { min-width: 0; }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 22px); }
+  .logo span { font-size: 23px; }
+  .logo small { font-size: 9px; }
+  .icons { gap: 0; }
+  .icon-btn { width: 36px; height: 38px; }
+  .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust .card { grid-template-columns: minmax(0, 1fr); }
+  .tr + .tr { border-left: 0; border-top: 1px solid var(--line); }
+  .pgrid { gap: 7px; }
+  .pb { padding: 8px; }
+  .pb h3 { font-size: 14px; }
+  .tag { max-width: calc(100% - 54px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero .btn { margin: 0 5px 8px 0 !important; }
+  .float { padding: 8px 10px; }
+  .float b { font-size: 20px; }
+  .fgrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Light mode is the first-visit default; dark remains available as an explicit setting. */
+:root:not([data-theme="dark"]) { color-scheme: light; }
