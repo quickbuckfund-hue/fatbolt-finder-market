@@ -3,7 +3,8 @@ import { useEffect, useRef } from "react";
 
 import bodyHtml from "../fatbolts/body.html?raw";
 import fatboltsCss from "../fatbolts/fatbolts.css?url";
-import storeScript from "../fatbolts/store-script.txt?raw";
+import catalogScript from "../fatbolts/data/catalog.txt?raw";
+import storeScript from "../fatbolts/features/store/store-script.txt?raw";
 
 const TITLE = "Fatbolts – Hardware, Tools & Building Supplies";
 const DESCRIPTION =
@@ -37,7 +38,7 @@ function Index() {
     if (!el || el.dataset["ready"] === "1") return;
     el.dataset["ready"] = "1";
     const script = document.createElement("script");
-    script.textContent = storeScript;
+    script.textContent = catalogScript + "\n" + storeScript;
     document.body.appendChild(script);
   }, []);
 
