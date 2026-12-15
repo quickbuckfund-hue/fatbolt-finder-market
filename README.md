@@ -8,6 +8,8 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Cloudflare preview**: https://fatbolt-finder-market.fatbolts.workers.dev/
 
+**Vercel setup instructions for AI agents**: [See AGENTS.md](./AGENTS.md) for the repository-specific workflow and official Vercel setup guide.
+
 > The Cloudflare URL is a separate preview environment. Use it to review changes before publishing them to the live website. Keep unapproved work on the `dev` branch; do not push unapproved changes to `main`.
 
 ## Build with Lovable
