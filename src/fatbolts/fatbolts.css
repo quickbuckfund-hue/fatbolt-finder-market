@@ -1238,3 +1238,110 @@ select, .search-top {
     overflow-wrap: anywhere;
   }
 }
+
+
+/* ===== Readability and brand-colour correction ===== */
+/* FATBOLTS identity: deep navy, clean white surfaces and orange accents.
+   Keep body text dark on light surfaces and white on navy surfaces. */
+:root:not([data-theme="dark"]) {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --ink: #14213a;
+  --muted: #52627c;
+  --line: #c3cede;
+  --outline-strong: #8798b2;
+  --dark: #10264f;
+  --dark2: #183766;
+  --on-dark: #ffffff;
+  --soft: #dce5f3;
+  --ph: #e8eef7;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0a1530;
+  --surface: #12244a;
+  --ink: #f4f7ff;
+  --muted: #c0cce0;
+  --line: #40577f;
+  --outline-strong: #7185a7;
+  --dark: #07122b;
+  --dark2: #10264d;
+  --on-dark: #ffffff;
+  --soft: #d2def1;
+  --ph: #1a2f5c;
+  color-scheme: dark;
+}
+/* Ensure normal copy always uses the readable foreground for its surface. */
+body, main, section, article, aside, .box, .card, .store, .coupon, .qb, .sum,
+.side, .pop, .cm-r, .cm-l, .fp, .shop, [data-pg] {
+  color: var(--ink);
+}
+p, li, dd, dt, label, small, .meta, .crumbs, .shop-head p, .sh p,
+.empty, .sdsub button, .fp label {
+  color: var(--muted);
+}
+h1, h2, h3, h4, strong, b, .pb h3, .price, .shop-head h1,
+.cm-r h4, .side h3, .fp h3, .sh h2 {
+  color: var(--ink);
+}
+/* Dark/navy panels deliberately reverse the text colour. */
+header.top, header.top .nav, header.top .menu, header.top .menu a,
+.hero, .hero h1, .hero h2, .hero h3, .hero h4,
+.story, .story h2, .story h3, footer, footer h3, footer .firm,
+.toast, .menubar, .menubar .menu, .menubar .menu a {
+  color: var(--on-dark);
+}
+.hero p, .story p, .story .fact2 span, footer p, footer a, footer .link,
+footer .reg, footer .cinfo, footer .pay span, footer .copy,
+.logo small, .menu .help, .il small {
+  color: var(--soft);
+}
+/* Orange is reserved for emphasis, not long paragraphs or low-contrast body copy. */
+a:hover, .crumbs a:hover, .pb h3:hover, .pb .meta a:hover,
+.linkbtn:hover, .sdsub button:hover, footer a:hover, footer .link:hover {
+  color: #d94f00;
+}
+.stars, .sh h2::before, .story h2::before, .tr svg, .cat svg {
+  color: #d94f00;
+}
+.btn, .tag, .badge, .fcount, .strip, .mbtn, .sd.on {
+  color: #14213a;
+}
+.btn:hover, .btn.ghost:hover, .cm-s.all, .sd.on {
+  color: #14213a;
+}
+/* Inputs and placeholders remain readable in both themes. */
+input, select, textarea, option {
+  color: var(--ink);
+  background-color: var(--surface);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.search-top, .search-top input[type="search"] {
+  background: #ffffff;
+  color: #14213a;
+}
+.search-top input[type="search"]::placeholder { color: #52627c; opacity: 1; }
+.catbtn, .fbtn { color: #14213a; }
+.news input {
+  background: #0a1a3a;
+  color: #ffffff;
+  border-color: #7185a7;
+}
+.news input::placeholder { color: #d2def1; opacity: 1; }
+/* Small labels and text inside cards must not inherit an accent or disabled colour. */
+.tr p, .pb .meta, .pb .meta i, .price s, .side i,
+.cm-r small, .sdsub button, .empty p, .fact2 span {
+  color: var(--muted);
+}
+.prod .btn[disabled] {
+  color: var(--ink);
+  opacity: 1;
+  background: var(--line);
+  border-color: var(--outline-strong);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="dark"]) { color-scheme: light; }
+}
