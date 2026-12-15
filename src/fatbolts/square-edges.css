@@ -140,89 +140,11 @@ textarea,
   border-color: #52688f;
 }
 
-/* Refined top cover shape on the About page */
-.pg-hero.about-hero::after {
-  width: 190px;
-  height: 190px;
-  right: 42px;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: .12;
-  clip-path: polygon(50% 0, 92% 24%, 92% 76%, 50% 100%, 8% 76%, 8% 24%);
-  background: transparent;
-  border: 0;
-  outline: 0;
-}
-.pg-hero.about-hero::before {
-  content: "";
-  position: absolute;
-  right: 42px;
-  top: 50%;
-  width: 190px;
-  height: 190px;
-  transform: translateY(-50%);
-  clip-path: polygon(50% 0, 92% 24%, 92% 76%, 50% 100%, 8% 76%, 8% 24%);
-  background: rgba(255, 106, 19, .16);
-  pointer-events: none;
-}
-@media (max-width: 640px) {
-  .pg-hero.about-hero::before,
-  .pg-hero.about-hero::after {
-    right: -62px;
-    width: 150px;
-    height: 150px;
-    opacity: .10;
-  }
-}
 
-/* Replace the clipped-looking About cover decoration with a complete outlined hexagon */
-.pg-hero.about-hero::before,
-.pg-hero.about-hero::after {
-  content: "";
-  position: absolute;
-  right: 46px;
-  top: 50%;
-  width: 184px;
-  height: 184px;
-  transform: translateY(-50%);
-  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
-  pointer-events: none;
-}
-.pg-hero.about-hero::before {
-  background: rgba(255, 106, 19, .28);
-  opacity: 1;
-}
-.pg-hero.about-hero::after {
-  right: 58px;
-  width: 160px;
-  height: 160px;
-  background: var(--dark);
-  opacity: 1;
-}
-@media (max-width: 640px) {
-  .pg-hero.about-hero::before {
-    right: -52px;
-    width: 150px;
-    height: 150px;
-  }
-  .pg-hero.about-hero::after {
-    right: -42px;
-    width: 130px;
-    height: 130px;
-  }
-}
-
-
-/* About page: use a clean rectangle for the top cover; remove the hexagon decoration entirely. */
+/* About page top cover: keep the original interior artwork and make only its outer border rectangular. */
 .pg-hero.about-hero {
+  border: 2px solid var(--accent) !important;
   border-radius: 0 !important;
   clip-path: none !important;
-  overflow: hidden;
-}
-.pg-hero.about-hero::before,
-.pg-hero.about-hero::after {
-  content: none !important;
-  display: none !important;
-  clip-path: none !important;
-  transform: none !important;
+  box-sizing: border-box;
 }
