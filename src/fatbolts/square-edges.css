@@ -59,12 +59,12 @@
   height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid #9aa9bf;
+  border: 1.5px solid #9aa9bf;
   background: var(--surface);
   box-shadow: 0 1px 4px rgba(15, 27, 51, .14);
 }
 
-/* Strong, consistent outlines on cards and selectable structural tiles */
+/* Slightly strengthen the thin outlines consistently across the site */
 .card,
 .cat,
 .prod,
@@ -75,7 +75,7 @@
 .coupon,
 .story,
 .qb {
-  border: 1px solid #aab8ce !important;
+  border: 1.5px solid #aab8ce !important;
 }
 
 /* Make outlines visible against both light and dark surfaces */
@@ -107,7 +107,7 @@
   }
 }
 
-/* Give form fields and search controls a clear edge without changing their layout */
+/* Give form fields and search controls a slightly stronger edge */
 input,
 select,
 textarea,
@@ -115,7 +115,7 @@ textarea,
 .search-top #go,
 .btn,
 .chip {
-  border-width: 1px;
+  border-width: 1.5px;
 }
 
 input,
@@ -126,7 +126,7 @@ textarea,
 .news input,
 .pin input,
 .mq input {
-  border: 1px solid #aab8ce;
+  border: 1.5px solid #aab8ce;
 }
 
 :root[data-theme="dark"] input,
@@ -140,8 +140,7 @@ textarea,
   border-color: #52688f;
 }
 
-
-/* About page top cover: keep the original interior artwork and make only its outer border rectangular. */
+/* About page cover retains its distinct, stronger outer border. */
 .pg-hero.about-hero {
   border: 3px solid var(--accent) !important;
   border-radius: 0 !important;
