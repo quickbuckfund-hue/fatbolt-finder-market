@@ -4,7 +4,11 @@ Implement exactly the screenshot and nothing else
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://fatbolt-finder-market.lovable.app
+**Live website (Lovable production)**: https://fatbolt-finder-market.lovable.app
+
+**Cloudflare preview**: https://fatbolt-finder-market.fatbolts.workers.dev/
+
+> The Cloudflare URL is a separate preview environment. Use it to review changes before publishing them to the live website. Keep unapproved work on the `dev` branch; do not push unapproved changes to `main`.
 
 ## Build with Lovable
 
