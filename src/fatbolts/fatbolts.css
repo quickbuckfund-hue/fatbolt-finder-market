@@ -1,6 +1,6 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f7fc;--surface:#fff;--ink:#0f1b33;--muted:#5a6781;--line:#d9e0ee;--dark:#0d2147;--dark2:#15306b;--on-dark:#f4f7fc;--soft:#b9c6e0;--accent:#ff6a13;--ai:#0d2147;--ph:#e6ecf7;--r:0;--sh:0 8px 24px rgba(20,22,26,.1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1530;--surface:#12244a;--ink:#eef2fb;--muted:#9fb0d0;--line:#243a66;--dark:#07122b;--dark2:#0e1f45;--ph:#1a2f5c;--sh:0 8px 24px rgba(0,0,0,.4)}}
+/* Light mode is the default. Dark colours apply only when the user selects dark mode. */
 :root[data-theme="dark"]{--bg:#0a1530;--surface:#12244a;--ink:#eef2fb;--muted:#9fb0d0;--line:#243a66;--dark:#07122b;--dark2:#0e1f45;--ph:#1a2f5c;--sh:0 8px 24px rgba(0,0,0,.4)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 130px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
@@ -1240,108 +1240,76 @@ select, .search-top {
 }
 
 
-/* ===== Readability and brand-colour correction ===== */
-/* FATBOLTS identity: deep navy, clean white surfaces and orange accents.
-   Keep body text dark on light surfaces and white on navy surfaces. */
+/* ===== Colour and text reset: preserve the original FATBOLTS palette ===== */
+/* The previous broad text-colour rules were removed. They overrode the intended
+   white text on navy page banners and dark panels. Let components inherit the
+   foreground colour defined by their own surface instead. */
 :root:not([data-theme="dark"]) {
   --bg: #f4f7fc;
   --surface: #ffffff;
-  --ink: #14213a;
+  --ink: #0f1b33;
   --muted: #52627c;
-  --line: #c3cede;
-  --outline-strong: #8798b2;
-  --dark: #10264f;
-  --dark2: #183766;
+  --line: #c6d0df;
+  --dark: #0d2147;
+  --dark2: #15306b;
   --on-dark: #ffffff;
   --soft: #dce5f3;
-  --ph: #e8eef7;
+  --accent: #ff6a13;
+  --ai: #0d2147;
+  --ph: #e6ecf7;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --bg: #0a1530;
   --surface: #12244a;
-  --ink: #f4f7ff;
-  --muted: #c0cce0;
+  --ink: #eef2fb;
+  --muted: #b8c6df;
   --line: #40577f;
-  --outline-strong: #7185a7;
   --dark: #07122b;
   --dark2: #10264d;
   --on-dark: #ffffff;
   --soft: #d2def1;
+  --accent: #ff7a2c;
+  --ai: #07122b;
   --ph: #1a2f5c;
   color-scheme: dark;
 }
-/* Ensure normal copy always uses the readable foreground for its surface. */
-body, main, section, article, aside, .box, .card, .store, .coupon, .qb, .sum,
-.side, .pop, .cm-r, .cm-l, .fp, .shop, [data-pg] {
-  color: var(--ink);
-}
-p, li, dd, dt, label, small, .meta, .crumbs, .shop-head p, .sh p,
-.empty, .sdsub button, .fp label {
-  color: var(--muted);
-}
-h1, h2, h3, h4, strong, b, .pb h3, .price, .shop-head h1,
-.cm-r h4, .side h3, .fp h3, .sh h2 {
-  color: var(--ink);
-}
-/* Dark/navy panels deliberately reverse the text colour. */
-header.top, header.top .nav, header.top .menu, header.top .menu a,
-.hero, .hero h1, .hero h2, .hero h3, .hero h4,
-.story, .story h2, .story h3, footer, footer h3, footer .firm,
-.toast, .menubar, .menubar .menu, .menubar .menu a {
+/* Keep the original contrast relationship: dark text on light cards, white text
+   on navy banners, story panels, header and footer. Do not force colours on all
+   headings, labels or paragraphs globally. */
+.pg-hero, .pg-hero h1, .pg-hero h2, .pg-hero h3, .pg-hero h4 {
   color: var(--on-dark);
 }
-.hero p, .story p, .story .fact2 span, footer p, footer a, footer .link,
-footer .reg, footer .cinfo, footer .pay span, footer .copy,
-.logo small, .menu .help, .il small {
-  color: var(--soft);
+.pg-hero p { color: var(--soft); }
+[data-pg="help"] .pg-hero,
+[data-pg="help"] .pg-hero h1,
+[data-pg="help"] .pg-hero h2,
+[data-pg="help"] .pg-hero h3,
+[data-pg="help"] .pg-hero h4 { color: var(--ink); }
+[data-pg="help"] .pg-hero p { color: var(--muted); }
+.auth-l, .auth-l h1, .auth-l h2, .auth-l h3, .auth-l p { color: var(--on-dark); }
+.auth-l p { color: var(--soft); }
+.tbl th { color: var(--on-dark); }
+#pvbar, #pvbar h1, #pvbar h2, #pvbar h3 { color: var(--on-dark); }
+.qv { color: var(--on-dark); }
+/* Improve quiet text without making it faint. */
+:root:not([data-theme="dark"]) .pb .meta,
+:root:not([data-theme="dark"]) .crumbs,
+:root:not([data-theme="dark"]) .shop-head p,
+:root:not([data-theme="dark"]) .sh p,
+:root:not([data-theme="dark"]) .empty,
+:root:not([data-theme="dark"]) .tr p,
+:root:not([data-theme="dark"]) .price s {
+  color: #52627c;
 }
-/* Orange is reserved for emphasis, not long paragraphs or low-contrast body copy. */
-a:hover, .crumbs a:hover, .pb h3:hover, .pb .meta a:hover,
-.linkbtn:hover, .sdsub button:hover, footer a:hover, footer .link:hover {
-  color: #d94f00;
+/* Inputs keep a white field and dark text in light mode, including placeholders. */
+:root:not([data-theme="dark"]) input,
+:root:not([data-theme="dark"]) select,
+:root:not([data-theme="dark"]) textarea {
+  color: #0f1b33;
 }
-.stars, .sh h2::before, .story h2::before, .tr svg, .cat svg {
-  color: #d94f00;
-}
-.btn, .tag, .badge, .fcount, .strip, .mbtn, .sd.on {
-  color: #14213a;
-}
-.btn:hover, .btn.ghost:hover, .cm-s.all, .sd.on {
-  color: #14213a;
-}
-/* Inputs and placeholders remain readable in both themes. */
-input, select, textarea, option {
-  color: var(--ink);
-  background-color: var(--surface);
-}
-input::placeholder, textarea::placeholder {
-  color: var(--muted);
+:root:not([data-theme="dark"]) input::placeholder,
+:root:not([data-theme="dark"]) textarea::placeholder {
+  color: #65738a;
   opacity: 1;
-}
-.search-top, .search-top input[type="search"] {
-  background: #ffffff;
-  color: #14213a;
-}
-.search-top input[type="search"]::placeholder { color: #52627c; opacity: 1; }
-.catbtn, .fbtn { color: #14213a; }
-.news input {
-  background: #0a1a3a;
-  color: #ffffff;
-  border-color: #7185a7;
-}
-.news input::placeholder { color: #d2def1; opacity: 1; }
-/* Small labels and text inside cards must not inherit an accent or disabled colour. */
-.tr p, .pb .meta, .pb .meta i, .price s, .side i,
-.cm-r small, .sdsub button, .empty p, .fact2 span {
-  color: var(--muted);
-}
-.prod .btn[disabled] {
-  color: var(--ink);
-  opacity: 1;
-  background: var(--line);
-  border-color: var(--outline-strong);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="dark"]) { color-scheme: light; }
 }
