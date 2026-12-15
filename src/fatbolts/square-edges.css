@@ -1,6 +1,141 @@
-/* Global square-corner override: neutralizes older rounded-corner rules. */
-*,
-*::before,
-*::after {
+/* Fatbolts shape and outline refinement.
+   Use square corners for structural surfaces, while keeping compact icon controls circular. */
+
+/* Square-edged structural surfaces */
+.card,
+.cat,
+.prod,
+.brands button,
+.story,
+.side,
+.pop,
+.cm-s,
+.fp select,
+.sortl select,
+.chip,
+.search-top,
+.search-top #go,
+.catbtn,
+.fbtn,
+.btn,
+.news input,
+.pay span,
+.box,
+.store,
+.coupon,
+.qb,
+.qi,
+.fact2,
+.ph,
+.toast,
+#qm,
+#pvlb,
+.pin input,
+.mq input {
   border-radius: 0 !important;
+}
+
+/* Preserve circular shapes where they are part of the control's meaning or visual affordance */
+.icon-btn,
+.wish,
+.badge,
+.fcount,
+.dots button,
+#up,
+.qx,
+#pvlbx,
+#pvlbp,
+#pvlbo,
+#pvlbn,
+#pvlbnx,
+.soc svg,
+.logo::before {
+  border-radius: 50% !important;
+}
+
+/* Keep the product wishlist control clearly circular and visually distinct */
+.wish {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9aa9bf;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(15, 27, 51, .14);
+}
+
+/* Strong, consistent outlines on cards and selectable structural tiles */
+.card,
+.cat,
+.prod,
+.brands button,
+.side,
+.box,
+.store,
+.coupon,
+.story,
+.qb {
+  border: 1px solid #aab8ce !important;
+}
+
+/* Make outlines visible against both light and dark surfaces */
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .cat,
+:root[data-theme="dark"] .prod,
+:root[data-theme="dark"] .brands button,
+:root[data-theme="dark"] .side,
+:root[data-theme="dark"] .box,
+:root[data-theme="dark"] .store,
+:root[data-theme="dark"] .coupon,
+:root[data-theme="dark"] .story,
+:root[data-theme="dark"] .qb {
+  border-color: #52688f !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card,
+  :root:not([data-theme="light"]) .cat,
+  :root:not([data-theme="light"]) .prod,
+  :root:not([data-theme="light"]) .brands button,
+  :root:not([data-theme="light"]) .side,
+  :root:not([data-theme="light"]) .box,
+  :root:not([data-theme="light"]) .store,
+  :root:not([data-theme="light"]) .coupon,
+  :root:not([data-theme="light"]) .story,
+  :root:not([data-theme="light"]) .qb {
+    border-color: #52688f !important;
+  }
+}
+
+/* Give form fields and search controls a clear edge without changing their layout */
+input,
+select,
+textarea,
+.search-top,
+.search-top #go,
+.btn,
+.chip {
+  border-width: 1px;
+}
+
+input,
+select,
+textarea,
+.fp select,
+.sortl select,
+.news input,
+.pin input,
+.mq input {
+  border: 1px solid #aab8ce;
+}
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] .fp select,
+:root[data-theme="dark"] .sortl select,
+:root[data-theme="dark"] .news input,
+:root[data-theme="dark"] .pin input,
+:root[data-theme="dark"] .mq input {
+  border-color: #52688f;
 }
