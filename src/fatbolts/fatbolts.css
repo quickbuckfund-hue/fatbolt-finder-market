@@ -1,6 +1,6 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f4f7fc;--surface:#fff;--ink:#0f1b33;--muted:#5a6781;--line:#d9e0ee;--dark:#0d2147;--dark2:#15306b;--on-dark:#f4f7fc;--soft:#b9c6e0;--accent:#ff6a13;--ai:#0d2147;--ph:#e6ecf7;--r:0;--sh:0 8px 24px rgba(20,22,26,.1)}
-/* Light mode is the default. Dark colours apply only when the user selects dark mode. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1530;--surface:#12244a;--ink:#eef2fb;--muted:#9fb0d0;--line:#243a66;--dark:#07122b;--dark2:#0e1f45;--ph:#1a2f5c;--sh:0 8px 24px rgba(0,0,0,.4)}}
 :root[data-theme="dark"]{--bg:#0a1530;--surface:#12244a;--ink:#eef2fb;--muted:#9fb0d0;--line:#243a66;--dark:#07122b;--dark2:#0e1f45;--ph:#1a2f5c;--sh:0 8px 24px rgba(0,0,0,.4)}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 130px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
@@ -879,222 +879,246 @@ html.pl-h .wish{top:6px;right:6px}
 }
 
 
-/* Visual refinement: stronger outlines, consistent typography and responsive alignment */
-:root {
-  --line: #c5cfdf;
-  --outline-strong: #aab8ce;
-  --r: 8px;
-}
-.card,
-.cat,
-.prod,
-.brands button,
-.story,
-.side,
-.pop,
-.cm-s,
-.fp select,
-.sortl select,
-.chip,
-.search-top,
-.search-top #go,
-.catbtn,
-.fbtn,
-.btn,
-.news input,
-.pay span {
-  border-radius: var(--r);
-}
-.card,
-.cat,
-.prod,
-.brands button {
-  border-color: var(--outline-strong);
-}
-.card,
-.prod,
-.brands button,
-.side {
-  border-width: 1px;
-}
-.btn,
-.search-top #go {
-  border-width: 1px;
-  font-weight: 700;
-}
-body {
-  font-family: Barlow, system-ui, -apple-system, "Segoe UI", sans-serif;
-  letter-spacing: 0.005em;
-}
-p, li, label, input, select, button, .meta, .crumbs {
-  line-height: 1.5;
-}
-h1, h2, h3, h4 {
-  letter-spacing: -0.015em;
-}
-.wrap {
-  width: min(100% - 40px, 1200px);
-}
-.sh,
-.shop-head {
-  align-items: center;
-}
-.pb {
-  gap: 7px;
-}
-.pb h3 {
-  line-height: 1.3;
-  min-height: 2.6em;
-}
-.tr {
-  min-width: 0;
-}
-.tr h3,
-.tr p {
-  overflow-wrap: anywhere;
-}
-@media (max-width: 1100px) {
-  .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .brands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .trust .card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tr:nth-child(3) { border-left: 0; }
-  .tr:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .shop-body { grid-template-columns: 200px minmax(0, 1fr); gap: 18px; }
-}
-@media (max-width: 760px) {
-  .wrap { width: min(100% - 28px, 1200px); padding-left: 0; padding-right: 0; }
-  section { padding: 34px 0; }
-  .hero .wrap { grid-template-columns: 1fr; gap: 18px; padding-top: 36px; padding-bottom: 76px; }
-  .hero h1 { font-size: clamp(40px, 12vw, 64px); }
-  .hero p { font-size: 16px; }
-  .hero-art { min-height: 190px; }
-  .hero-art svg.big { width: min(58vw, 230px); }
-  .float { padding: 9px 12px; }
-  .float b { font-size: 23px; }
-  .trust { margin-top: -34px; }
-  .trust .card { grid-template-columns: 1fr 1fr; padding: 4px; }
-  .tr { padding: 12px 9px; gap: 9px; align-items: flex-start; }
-  .tr svg { width: 22px; height: 22px; }
-  .tr h3 { font-size: 16px; }
-  .tr p { font-size: 12px; }
-  .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-  .cat { min-width: 0; padding: 9px 5px; gap: 8px; }
-  .cat span { font-size: 15px; }
-  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .pb { padding: 10px; }
-  .pb h3 { font-size: 16px; }
-  .story { grid-template-columns: 1fr; gap: 20px; padding: 22px; }
-  .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
-  .shop-body { grid-template-columns: 1fr; }
-  .side { position: static; }
-  .shop-head { align-items: flex-start; }
-  .shop-tools { width: 100%; display: flex; flex-wrap: wrap; gap: 10px; }
-  .shop-tools .sortl { flex: 1 1 140px; }
-  .shop-tools select { max-width: 100%; }
-  .search-top { order: 3; flex-basis: 100%; max-width: none; }
-  .nav { gap: 12px; }
-}
-@media (max-width: 420px) {
-  .wrap { width: min(100% - 22px, 1200px); }
-  .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pgrid { gap: 8px; }
-  .trust .card { grid-template-columns: 1fr; }
-  .tr + .tr { border-left: 0; border-top: 1px solid var(--line); }
-  .fgrid { grid-template-columns: 1fr; }
-  .hero .btn { margin: 0 6px 8px 0 !important; }
-  .sh { align-items: flex-start; }
-}
 
 
-/* ===== FATBOLTS responsive visual system — December 2026 ===== */
-/* Keep the existing navy / orange identity, while making borders, type and spacing
-   more consistent across the store, account pages, overlays and mobile layouts. */
+/* =========================================================
+   FATBOLTS DESIGN FOUNDATION
+   Single source of truth for colour, type, borders and layout.
+   Keep page-specific exceptions below this foundation only.
+   ========================================================= */
+
 :root {
-  --line: #c6d0df;
-  --outline-strong: #9eacc0;
-  --r: 8px;
-  --surface-raised: #ffffff;
   color-scheme: light;
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --ink: #10203a;
+  --muted: #4c5d76;
+  --line: #aebbd0;
+  --outline-strong: #71839e;
+  --dark: #0d2147;
+  --dark2: #15306b;
+  --on-dark: #ffffff;
+  --soft: #dce6f5;
+  --accent: #ff6a13;
+  --accent-text: #a83d00;
+  --ai: #0d2147;
+  --ph: #e6ecf7;
+  --r: 0px;
+  --sh: 0 6px 20px rgba(13, 33, 71, .09);
 }
-:root[data-theme="dark"] { color-scheme: dark; }
 
-/* Consistent typography and readable text rhythm */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1530;
+  --surface: #12244a;
+  --ink: #f3f6fc;
+  --muted: #c2cde0;
+  --line: #526789;
+  --outline-strong: #8295b5;
+  --dark: #07122b;
+  --dark2: #10264d;
+  --on-dark: #ffffff;
+  --soft: #d2def1;
+  --accent: #ff7a2c;
+  --accent-text: #ffb17f;
+  --ai: #07122b;
+  --ph: #1a2f5c;
+  --sh: 0 8px 24px rgba(0, 0, 0, .32);
+}
+
+/* Global type: readable body copy, clear hierarchy, no thin default text. */
+html { color-scheme: light; }
+:root[data-theme="dark"] html { color-scheme: dark; }
 body {
-  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Barlow, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.55;
-  letter-spacing: 0.005em;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-h1, h2, h3, h4, .logo span, .cat span, .float b {
+p, li, label, small, summary, input, select, textarea, button {
+  font-weight: 500;
+}
+p, li { line-height: 1.6; }
+small { line-height: 1.45; }
+h1, h2, h3, h4 {
+  color: var(--ink);
   font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.12;
 }
-p, li, label, input, select, textarea, button { line-height: 1.5; }
-.wrap { width: min(100% - 40px, 1200px); }
-
-/* Visible, consistent borders across page sections and controls */
-.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
-.fp select, .sortl select, .chip, .search-top, .btn, .news input,
-.pay span, .box, .store, .coupon, .qb, .sum, .pin input, .mq input,
-textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-select {
-  border-radius: var(--r);
-}
-.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
-.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
-.pin input, .mq input, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-select {
-  border: 1px solid var(--outline-strong);
-}
-.card, .box, .store, .coupon, .qb, .sum, .side, .story {
-  background-color: var(--surface);
-}
-.btn, .icon-btn, .catbtn, .fbtn, .mbtn, .chip, .cm-s, .menu a,
-input, select, textarea {
-  min-height: 40px;
-}
-.btn { border-width: 1px; font-weight: 700; }
-.search-top { border: 1px solid var(--outline-strong); }
-.search-top #go { border: 1px solid var(--accent); border-radius: 6px; }
-.search-top input[type="search"] { min-height: 44px; }
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+h1 { font-weight: 800; }
+a { text-underline-offset: .18em; }
+:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
-:where(input, select, textarea):focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(255,106,19,.14);
+
+/* Square geometry and clear borders. Controls keep their own focus states. */
+.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
+.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
+.pin input, .mq input, textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, .search-top, .btn, .news input, .pay span,
+.ph, .wish, .tag, .badge, .fcount, .toast {
+  border-radius: 0 !important;
 }
-
-/* Product cards: predictable content alignment and clean image framing */
-.pgrid { align-items: stretch; }
-.prod { min-width: 0; height: 100%; }
-.ph { overflow: hidden; border-radius: 5px; }
-.pb { min-width: 0; align-items: flex-start; }
-.pb h3 { overflow-wrap: anywhere; }
-.pb .meta, .pb p, .pb small { overflow-wrap: anywhere; }
-.prod .btn { max-width: 100%; white-space: normal; }
-.cat, .brands button { min-width: 0; overflow-wrap: anywhere; }
-.card, .box, .story, .coupon, .qb, .sum { min-width: 0; }
-
-/* Keep content from forcing horizontal scrolling on narrow screens */
-html, body { max-width: 100%; overflow-x: clip; }
-img, svg, video, canvas { max-width: 100%; }
-input, select, textarea { max-width: 100%; }
+.card, .cat, .prod, .brands button, .side, .pop, .cm-s,
+.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
+.pin input, .mq input, textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, .search-top, .news input, .pay span {
+  border-color: var(--outline-strong);
+}
+.card, .cat, .prod, .brands button, .side, .pop, .cm-s,
+.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
+.pin input, .mq input, textarea,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, .search-top, .news input, .pay span {
+  border-width: 1.5px;
+}
+.btn { border-width: 1.5px; font-weight: 700; }
+.prod::after { border-radius: 0 !important; }
+.ph, .pb { min-width: 0; }
+.pb h3 { line-height: 1.25; overflow-wrap: anywhere; }
 .wrap, .nav, .menu, .shop-body, .shop-head, .shop-tools,
 .pgrid, .cats, .brands, .fgrid, .four, .two, .three {
   min-width: 0;
 }
+img, svg, video, canvas { max-width: 100%; }
+input, select, textarea { max-width: 100%; }
+
+/* Text on light surfaces. Muted text is still dark enough to read. */
+.card, .cat, .prod, .brands button, .side, .pop, .cm-r, .cm-l,
+.box, .store, .coupon, .qb, .sum, .pv-panel, .auth-r {
+  color: var(--ink);
+}
+.card p, .box p, .box li, .store p, .coupon p,
+.pb .meta, .price s, .tr p, .crumbs, .shop-head p, .sh p,
+.empty, .empty2 p, .sortl, .fp label, .cm-r small,
+.side i, .sdsub button, .pin label, .mq, .pv-meta, .pv-eb,
+.pv-stock, .pv-desc, .pv-total, .pv-trust, .pv-spec th,
+.auth-r .sub, .form label, .form .arow, .or, .tl li {
+  color: var(--muted);
+}
+
+/* Dark sections always carry light text, including nested copy. */
+header.top, header.top .nav, header.top .nav a, header.top .nav button,
+.menubar, .menubar .menu, .menubar .menu a,
+.hero, .story, footer, .toast, .auth-l, #pvbar {
+  color: var(--on-dark);
+}
+.hero h1, .hero h2, .hero h3, .hero h4,
+.story h1, .story h2, .story h3, .story h4,
+footer h1, footer h2, footer h3, footer h4,
+.auth-l h1, .auth-l h2, .auth-l h3, .auth-l h4,
+#pvbar h1, #pvbar h2, #pvbar h3, #pvbar h4 {
+  color: var(--on-dark);
+}
+.hero p, .story p, .story .fact2 span,
+footer p, footer a, footer .link, footer .reg,
+footer .cinfo, footer .pay span, footer .copy,
+.logo small, .menu .help, .il small,
+.auth-l p, .auth-l li, #pvbar small, .pv-bn small {
+  color: var(--soft);
+}
+
+/* Page banners are navy except the intentionally light Help banner. */
+.pg-hero { color: var(--on-dark); }
+.pg-hero h1, .pg-hero h2, .pg-hero h3, .pg-hero h4 {
+  color: var(--on-dark);
+}
+.pg-hero p { color: var(--soft); }
+.pg-hero .pg-eb { color: var(--accent); }
+[data-pg="help"] .pg-hero,
+[data-pg="help"] .pg-hero h1,
+[data-pg="help"] .pg-hero h2,
+[data-pg="help"] .pg-hero h3,
+[data-pg="help"] .pg-hero h4 { color: var(--ink); }
+[data-pg="help"] .pg-hero p { color: var(--muted); }
+[data-pg="help"] .pg-hero .pg-eb { color: var(--accent-text); }
+
+/* Orange text on pale surfaces uses a darker accessible orange. */
+.stars, .big, .code, .pv-brand,
+.cm-p.on, .cm-s:hover, .chip:hover, .pb h3:hover,
+.pb .meta a:hover, .sdsub button:hover, .sdsub button.on,
+.linkbtn:hover, .crumbs a:hover, .pv-fav.on {
+  color: var(--accent-text);
+}
+:root[data-theme="dark"] .stars,
+:root[data-theme="dark"] .big,
+:root[data-theme="dark"] .code,
+:root[data-theme="dark"] .pv-brand,
+:root[data-theme="dark"] .cm-p.on,
+:root[data-theme="dark"] .cm-s:hover,
+:root[data-theme="dark"] .chip:hover,
+:root[data-theme="dark"] .pb h3:hover,
+:root[data-theme="dark"] .pb .meta a:hover,
+:root[data-theme="dark"] .sdsub button:hover,
+:root[data-theme="dark"] .sdsub button.on,
+:root[data-theme="dark"] .linkbtn:hover,
+:root[data-theme="dark"] .crumbs a:hover,
+:root[data-theme="dark"] .pv-fav.on {
+  color: var(--accent-text);
+}
+
+/* Text colour follows the fill: navy on orange, white on navy. */
+.btn, .tag, .badge, .fcount, .strip, .mbtn,
+.sd.on, .cat:hover, .cm-s.all, .seg button.on,
+.pv-tag, .pv-zh, #up { color: var(--ai); }
+.fnews, .cta { color: var(--ai); }
+.fnews h3, .fnews p, .cta h3, .cta p { color: var(--ai); }
+.fnews .btn, .cta .btn { color: #ffffff; }
+.qv { color: var(--on-dark); }
+.pv-nav:hover, .pv-ctl button:hover { color: var(--ai); }
+
+/* Inputs: dark readable text on light fields, readable placeholders. */
+input, select, textarea, option { color: var(--ink); }
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.search-top, .search-top input[type="search"] {
+  background: #ffffff;
+  color: #10203a;
+}
+.search-top input[type="search"]::placeholder { color: #52627c; opacity: 1; }
+.catbtn, .fbtn { color: #10203a; }
+.fp option, .mmset option { color: #10203a; background: #ffffff; }
+.news input { color: #ffffff; }
+.news input::placeholder { color: #dce6f5; opacity: 1; }
+
+/* Stronger utility labels without inflating the layout. */
+.menu>a, .mright a, .icon-btn.lab .il b, .sd, .sdsub button,
+.cm-p, .cm-s, .chip, .sortl, .crumbs, .pay span,
+footer a, footer .link, .cinfo div, .reg { font-weight: 600; }
+.prod .btn[disabled] {
+  color: var(--ink);
+  opacity: 1;
+  background: var(--line);
+  border-color: var(--outline-strong);
+}
+
+/* About banner must remain fully visible; do not clip its content. */
+[data-pg="company"] .pg-hero {
+  clip-path: none !important;
+  height: auto;
+  min-height: 150px;
+  padding: 34px 36px;
+  overflow: hidden;
+  border-radius: 0 !important;
+}
+[data-pg="company"] .pg-hero::after { pointer-events: none; }
+
+/* Responsive safety: prevent grid children and controls from overflowing. */
 .shop-body { align-items: start; }
 .shop-head, .sh { gap: 12px 18px; }
 .shop-tools { align-items: center; }
 .shop-tools select { min-width: 0; }
-
-/* Tablet layout */
 @media (max-width: 1000px) {
   .wrap { width: min(100% - 32px, 1200px); }
   .hero .wrap { gap: 24px; }
@@ -1102,8 +1126,6 @@ input, select, textarea { max-width: 100%; }
   .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fgrid { gap: 24px 18px; }
 }
-
-/* Phone layout: prevent overlapping controls and squeezed text */
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 28px); padding-left: 0; padding-right: 0; }
   section { padding: 32px 0; }
@@ -1154,14 +1176,15 @@ input, select, textarea { max-width: 100%; }
   .cart-grid { grid-template-columns: minmax(0, 1fr); }
   .cart-grid > .box { max-height: none; }
   .side, .pop, .box, .card { max-width: 100%; }
-  .cm { width: min(100vw - 24px, 560px); left: 0; right: auto; }
-  .fp { width: min(100vw - 24px, 560px); right: 0; grid-template-columns: minmax(0, 1fr); }
+  .cm { width: min(calc(100vw - 24px), 560px); left: 0; right: auto; }
+  .fp { width: min(calc(100vw - 24px), 560px); right: 0; grid-template-columns: minmax(0, 1fr); }
   .fp h3, .fp .span2, .fact { grid-column: 1; }
   .menu .help { margin-left: 0; }
   footer .wrap { min-width: 0; }
+  [data-pg="company"] .pg-hero { min-height: 0; padding: 24px 20px; gap: 14px; }
+  [data-pg="company"] .pg-hero .pg-tx { min-width: 0; width: 100%; }
+  [data-pg="company"] .pg-hero h1 { overflow-wrap: anywhere; }
 }
-
-/* Small phones */
 @media (max-width: 420px) {
   .wrap { width: calc(100% - 22px); }
   .logo span { font-size: 23px; }
@@ -1179,280 +1202,4 @@ input, select, textarea { max-width: 100%; }
   .float { padding: 8px 10px; }
   .float b { font-size: 20px; }
   .fgrid { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Light mode is the first-visit default; dark remains available as an explicit setting. */
-:root:not([data-theme="dark"]) { color-scheme: light; }
-
-
-/* ===== Follow-up: stronger square outlines and full About banner ===== */
-/* Replace the soft, curved hairline treatment with crisp, visible edges. */
-:root {
-  --line: #aebbd0;
-  --outline-strong: #7f90aa;
-  --r: 0px;
-}
-.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
-.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
-.pin input, .mq input, textarea,
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-select, .search-top, .btn, .news input, .pay span {
-  border-radius: 0 !important;
-}
-.card, .cat, .prod, .brands button, .story, .side, .pop, .cm-s,
-.box, .store, .coupon, .qb, .sum, .chip, .fp select, .sortl select,
-.pin input, .mq input, textarea,
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-select, .search-top {
-  border: 1.5px solid var(--outline-strong);
-}
-.prod::after { border-radius: 0; border-width: 1px; }
-.ph, .wish, .tag { border-radius: 0 !important; }
-.btn { border: 1.5px solid var(--accent); border-radius: 0 !important; }
-.search-top #go { border-radius: 0 !important; }
-
-/* The company-page clip-path was cutting the lower edge of the About banner.
-   Keep the complete rectangular banner visible on desktop and mobile. */
-[data-pg="company"] .pg-hero {
-  clip-path: none !important;
-  height: auto;
-  min-height: 150px;
-  padding: 34px 36px;
-  overflow: hidden;
-  border-radius: 0 !important;
-}
-[data-pg="company"] .pg-hero::after {
-  pointer-events: none;
-}
-@media (max-width: 760px) {
-  [data-pg="company"] .pg-hero {
-    min-height: 0;
-    padding: 24px 20px;
-    gap: 14px;
-  }
-  [data-pg="company"] .pg-hero .pg-tx {
-    min-width: 0;
-    width: 100%;
-  }
-  [data-pg="company"] .pg-hero h1 {
-    overflow-wrap: anywhere;
-  }
-}
-
-
-/* ===== Site-wide text legibility pass — scoped to each surface ===== */
-/* Preserve FATBOLTS navy / orange identity. Light mode is the default. */
-:root:not([data-theme="dark"]) {
-  --bg: #f4f7fc;
-  --surface: #ffffff;
-  --ink: #101d35;
-  --muted: #4b5b74;
-  --line: #c5cfdd;
-  --outline-strong: #8798b1;
-  --dark: #0d2147;
-  --dark2: #15306b;
-  --on-dark: #ffffff;
-  --soft: #dce6f5;
-  --accent: #ff6a13;
-  --accent-text: #b94700;
-  --ai: #0d2147;
-  --ph: #e6ecf7;
-  color-scheme: light;
-}
-:root[data-theme="light"] {
-  --bg: #f4f7fc;
-  --surface: #ffffff;
-  --ink: #101d35;
-  --muted: #4b5b74;
-  --line: #c5cfdd;
-  --outline-strong: #8798b1;
-  --dark: #0d2147;
-  --dark2: #15306b;
-  --on-dark: #ffffff;
-  --soft: #dce6f5;
-  --accent: #ff6a13;
-  --accent-text: #b94700;
-  --ai: #0d2147;
-  --ph: #e6ecf7;
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  --bg: #0a1530;
-  --surface: #12244a;
-  --ink: #f4f7ff;
-  --muted: #c0cce0;
-  --line: #40577f;
-  --outline-strong: #7185a7;
-  --dark: #07122b;
-  --dark2: #10264d;
-  --on-dark: #ffffff;
-  --soft: #d2def1;
-  --accent: #ff7a2c;
-  --accent-text: #ffb17f;
-  --ai: #07122b;
-  --ph: #1a2f5c;
-  color-scheme: dark;
-}
-
-/* Body copy: slightly stronger weight and comfortable contrast. */
-body {
-  color: var(--ink);
-  font-weight: 450;
-  -webkit-font-smoothing: antialiased;
-}
-p, li, label, input, select, textarea, button, small {
-  font-weight: 500;
-}
-h1, h2, h3, h4, .pb h3, .price, .shop-head h1 {
-  font-weight: 700;
-}
-.pg-eb, .pg-hero .pg-eb {
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-
-/* Light surfaces: headings stay deep navy; supporting copy is readable slate. */
-.card, .cat, .prod, .brands button, .side, .pop, .cm-r, .cm-l,
-.box, .store, .coupon, .qb, .sum, .pv-panel, .auth-r {
-  color: var(--ink);
-}
-.card p, .box p, .box li, .store p, .coupon p,
-.pb .meta, .pb .meta i, .price s, .tr p,
-.crumbs, .shop-head p, .sh p, .empty, .empty2 p,
-.sortl, .fp label, .cm-r small, .side i, .sdsub button,
-.pin label, .mq, .pv-meta, .pv-eb, .pv-stock, .pv-desc,
-.pv-total, .pv-trust, .pv-spec th, .auth-r .sub,
-.form label, .form .arow, .or, .tl li {
-  color: var(--muted);
-}
-
-/* Dark panels: explicitly keep their text light, including headings and nested copy. */
-header.top, header.top .nav, header.top .nav a,
-header.top .nav button, .menubar, .menubar .menu,
-.menubar .menu a, .hero, .story, footer, .toast,
-.auth-l, #pvbar {
-  color: var(--on-dark);
-}
-.hero h1, .hero h2, .hero h3, .hero h4,
-.story h1, .story h2, .story h3, .story h4,
-footer h1, footer h2, footer h3, footer h4,
-.auth-l h1, .auth-l h2, .auth-l h3, .auth-l h4,
-#pvbar h1, #pvbar h2, #pvbar h3, #pvbar h4,
-.pg-hero h1, .pg-hero h2, .pg-hero h3, .pg-hero h4 {
-  color: var(--on-dark);
-}
-.hero p, .story p, .story .fact2 span,
-footer p, footer a, footer .link, footer .reg,
-footer .cinfo, footer .pay span, footer .copy,
-.logo small, .menu .help, .il small,
-.auth-l p, .auth-l li, #pvbar small, .pv-bn small,
-.pg-hero p {
-  color: var(--soft);
-}
-.pg-hero .pg-eb { color: var(--accent); }
-/* The Help page is the one light-coloured page banner; do not use white text there. */
-[data-pg="help"] .pg-hero,
-[data-pg="help"] .pg-hero h1,
-[data-pg="help"] .pg-hero h2,
-[data-pg="help"] .pg-hero h3,
-[data-pg="help"] .pg-hero h4 { color: var(--ink); }
-[data-pg="help"] .pg-hero p { color: var(--muted); }
-[data-pg="help"] .pg-hero .pg-eb { color: var(--accent-text); }
-
-/* Orange text on pale backgrounds needs a deeper shade than the orange button fill. */
-:root:not([data-theme="dark"]) .stars,
-:root:not([data-theme="dark"]) .big,
-:root:not([data-theme="dark"]) .code,
-:root:not([data-theme="dark"]) .pv-brand,
-:root:not([data-theme="dark"]) .cm-p.on,
-:root:not([data-theme="dark"]) .cm-s:hover,
-:root:not([data-theme="dark"]) .chip:hover,
-:root:not([data-theme="dark"]) .pb h3:hover,
-:root:not([data-theme="dark"]) .pb .meta a:hover,
-:root:not([data-theme="dark"]) .sdsub button:hover,
-:root:not([data-theme="dark"]) .sdsub button.on,
-:root:not([data-theme="dark"]) .linkbtn:hover,
-:root:not([data-theme="dark"]) .crumbs a:hover,
-:root:not([data-theme="dark"]) .pv-fav.on {
-  color: var(--accent-text);
-}
-:root[data-theme="light"] .stars,
-:root[data-theme="light"] .big,
-:root[data-theme="light"] .code,
-:root[data-theme="light"] .pv-brand,
-:root[data-theme="light"] .cm-p.on,
-:root[data-theme="light"] .cm-s:hover,
-:root[data-theme="light"] .chip:hover,
-:root[data-theme="light"] .pb h3:hover,
-:root[data-theme="light"] .pb .meta a:hover,
-:root[data-theme="light"] .sdsub button:hover,
-:root[data-theme="light"] .sdsub button.on,
-:root[data-theme="light"] .linkbtn:hover,
-:root[data-theme="light"] .crumbs a:hover,
-:root[data-theme="light"] .pv-fav.on {
-  color: var(--accent-text);
-}
-:root[data-theme="dark"] .stars,
-:root[data-theme="dark"] .big,
-:root[data-theme="dark"] .code,
-:root[data-theme="dark"] .pv-brand,
-:root[data-theme="dark"] .cm-p.on,
-:root[data-theme="dark"] .cm-s:hover,
-:root[data-theme="dark"] .chip:hover,
-:root[data-theme="dark"] .pb h3:hover,
-:root[data-theme="dark"] .pb .meta a:hover,
-:root[data-theme="dark"] .sdsub button:hover,
-:root[data-theme="dark"] .sdsub button.on,
-:root[data-theme="dark"] .linkbtn:hover,
-:root[data-theme="dark"] .crumbs a:hover,
-:root[data-theme="dark"] .pv-fav.on {
-  color: var(--accent-text);
-}
-
-/* Text on orange fills remains navy; text on navy buttons remains white. */
-.btn, .tag, .badge, .fcount, .strip, .mbtn,
-.sd.on, .cat:hover, .cm-s.all, .seg button.on,
-.pv-tag, .pv-zh, #up {
-  color: var(--ai);
-}
-.fnews { color: var(--ai); }
-.fnews h3, .fnews p { color: var(--ai); }
-.fnews .btn, .cta .btn { color: #ffffff; }
-.cta { color: var(--ai); }
-.cta h3, .cta p { color: var(--ai); }
-.qv { color: var(--on-dark); }
-.pv-nav:hover, .pv-ctl button:hover { color: var(--ai); }
-
-/* Form controls and placeholders: no pale text inside white fields. */
-input, select, textarea, option {
-  color: var(--ink);
-}
-input::placeholder, textarea::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-.search-top, .search-top input[type="search"] {
-  background: #ffffff;
-  color: #0f1b33;
-}
-.search-top input[type="search"]::placeholder { color: #52627c; opacity: 1; }
-.catbtn, .fbtn { color: #0f1b33; }
-.fp option, .mmset option { color: #0f1b33; background: #ffffff; }
-.news input { color: #ffffff; }
-.news input::placeholder { color: #dce6f5; opacity: 1; }
-
-/* Thin-looking navigation and utility labels: improve weight without enlarging layout. */
-.menu>a, .mright a, .icon-btn.lab .il b, .sd, .sdsub button,
-.cm-p, .cm-s, .chip, .sortl, .crumbs, .pay span,
-footer a, footer .link, .cinfo div, .reg {
-  font-weight: 600;
-}
-.pg-hero h1, .shop-head h1, .pd h1, .pv-panel h1 {
-  font-weight: 800;
-}
-.prod .btn[disabled] {
-  color: var(--ink);
-  opacity: 1;
-  background: var(--line);
-  border-color: var(--outline-strong);
 }
