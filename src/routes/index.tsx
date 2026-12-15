@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import bodyHtml from "../fatbolts/body.html?raw";
 import fatboltsCss from "../fatbolts/fatbolts.css?url";
+import squareEdgesCss from "../fatbolts/square-edges.css?url";
 import catalogScript from "../fatbolts/data/catalog.txt?raw";
 import storeScript from "../fatbolts/features/store/store-script.txt?raw";
 
@@ -10,8 +11,7 @@ const TITLE = "Fatbolts – Hardware, Tools & Building Supplies";
 const DESCRIPTION =
   "Tools, fittings and building supplies for contractors, workshops and weekend fixers. Genuine brands, bulk pricing and fast delivery across India.";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// The home route ships no og:image, so hosting can inject the project's social preview.
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -22,7 +22,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "stylesheet", href: fatboltsCss }],
+    links: [
+      { rel: "stylesheet", href: fatboltsCss },
+      { rel: "stylesheet", href: squareEdgesCss },
+    ],
   }),
   component: Index,
 });
