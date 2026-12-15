@@ -211,3 +211,18 @@ textarea,
     height: 130px;
   }
 }
+
+
+/* About page: use a clean rectangle for the top cover; remove the hexagon decoration entirely. */
+.pg-hero.about-hero {
+  border-radius: 0 !important;
+  clip-path: none !important;
+  overflow: hidden;
+}
+.pg-hero.about-hero::before,
+.pg-hero.about-hero::after {
+  content: none !important;
+  display: none !important;
+  clip-path: none !important;
+  transform: none !important;
+}
