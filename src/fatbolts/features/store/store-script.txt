@@ -24,7 +24,7 @@ function card(p){
  photoRole=photoClass?' role="img" aria-label="'+esc(p.name)+'"':"",
  photoIcon=photoClass?"":'<svg><use href="#'+ic+'"/></svg>',
  specs=p.spec||((p.brand?p.brand+" | ":"")+p.sub);
- return '<article class="card prod"><div class="ph'+photoClass+'"'+photoRole+'>'+photoIcon+
+ return '<article class="card prod"><div class="ph'+photoClass+'" data-page="Product Page: '+esc(p.name)+'"'+photoRole+'>'+photoIcon+
  (off>=10?'<span class="tag">'+off+'% off</span>':'')+
  '<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div>'+
  '<div class="pb"><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3>'+
