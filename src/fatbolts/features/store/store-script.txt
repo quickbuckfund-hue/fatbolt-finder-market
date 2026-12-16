@@ -19,18 +19,21 @@ showSub(0);
 function setCat(c,s){CAT=c;SUB=s;$("#catLbl").textContent=s||c||"All categories";render()}
 // render
 function card(p){
- var off=Math.round((1-p.price/p.mrp)*100),ic=icon(p.cat);
- return '<article class="card prod">'+
- '<div class="ph" data-page="Product Page: '+esc(p.name)+'">'+
- '<div class="ph-views" aria-hidden="true"><div class="ph-view ph-view-front"><svg><use href="#'+ic+'"/></svg></div><div class="ph-view ph-view-angle"><svg><use href="#'+ic+'"/></svg></div></div>'+
+ var off=Math.round((1-p.price/p.mrp)*100),ic=icon(p.cat),unit=p.unit||"Pc",
+ photo=p.imageIndex!==undefined&&p.imageIndex!==null
+ ?'<div class="ph product-photo photo-'+p.imageIndex+'" role="img" aria-label="'+esc(p.name)+'"></div>'
+ :'<div class="ph"><svg><use href="#'+ic+'"/></svg></div>',
+ specs=p.spec||((p.brand?p.brand+" | ":"")+p.sub);
+ return '<article class="card prod">'+photo+
  (off>=10?'<span class="tag">'+off+'% off</span>':'')+
- '<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div>'+
+ '<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button>'+
  '<div class="pb"><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3>'+
- '<span class="meta"><a href="#" data-brand="'+esc(p.brand)+'">'+esc(p.brand)+'</a> | '+esc(p.sub)+'</span>'+
+ '<span class="meta">'+esc(specs)+'</span>'+
  '<div class="prod-rule"><span></span></div>'+
- '<div class="price-row"><div class="price">'+inr(p.price)+' <small>/ Pc</small></div><button class="btn" data-add="'+esc(p.name)+'"'+(p.stock?'':' disabled')+'><svg aria-hidden="true"><use href="#i-cart"/></svg><span>'+(p.stock?'Add to cart':'Out of stock')+'</span></button></div></div></article>';
+ '<div class="price-row"><div class="price">'+inr(p.price)+' <small>/ '+esc(unit)+'</small></div>'+
+ '<button class="btn" data-add="'+esc(p.name)+'"'+(p.stock===0?' disabled':'')+'><svg aria-hidden="true"><use href="#i-cart"/></svg><span>'+(p.stock===0?'Out of stock':'Add to cart')+'</span></button></div></div></article>';
 }
-function renderBest(){$("#grid").innerHTML=P.slice().sort(function(a,b){return b.rev-a.rev}).slice(0,8).map(card).join("")}
+function renderBest(){var featured=P.filter(function(p){return p.recommended}),popular=P.filter(function(p){return !p.recommended}).sort(function(a,b){return b.rev-a.rev});$("#grid").innerHTML=featured.concat(popular.slice(0,Math.max(0,8-featured.length))).map(card).join("")}
 function renderSide(){
  var cnt=function(f){return P.filter(f).length};
  $("#side").innerHTML='<h3>Categories</h3><button class="sd'+(!CAT?' on':'')+'" data-pick="" data-sub="">All products<i>'+P.length+'</i></button>'+CATS.map(function(c){
