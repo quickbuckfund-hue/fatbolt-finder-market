@@ -368,3 +368,16 @@ html:not(.pl-h) #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(prefers-reduced-motion:reduce){
   .prod,.prod *{transition:none!important;animation:none!important}
 }
+
+
+/* Keep the paired reference views at their intended half-width portrait ratio. */
+.qv-photos{aspect-ratio:1.45;min-height:0}
+.qv-photos .product-shot{min-height:0}
+.pv-im:has(.pv-real-photo) .pv-imb{position:relative;aspect-ratio:1.45;min-height:0;max-height:min(600px,calc(100vh - 290px))}
+.pv-imb .pv-real-photo{position:absolute;inset:0}
+.pv-th{position:relative}
+.pv-th .pv-real-photo{position:absolute;inset:0}
+#pvlbi .pv-real-photo{position:absolute;inset:0}
+@media(max-width:860px){
+ .pv-im:has(.pv-real-photo) .pv-imb{aspect-ratio:1.45;max-height:none}
+}
