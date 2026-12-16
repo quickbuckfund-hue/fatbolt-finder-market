@@ -490,7 +490,25 @@ function hl(p){return"<ul>"+HL[p.cat].map(function(x){return"<li>"+x+"</li>"}).j
 function pinBox(){return'<div class="pin"><label>Delivery to PIN code<span><input inputmode="numeric" maxlength="6" placeholder="e.g. 452001"><button class="btn ghost" data-pin>Check</button></span></label><p class="pr" aria-live="polite"></p></div>'}
 function cp(){return byName(curPage.split(": ").slice(1).join(": "))}
 function qc(){qm.hidden=true;document.body.classList.remove("qo")}
-function qv(n){var p=byName(n);if(!p)return;var off=Math.round((1-p.price/p.mrp)*100);qm.dataset.n=p.name;qm.innerHTML='<div class="qb" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><button class="qx" data-qx aria-label="Close">×</button><div class="qi"><svg><use href="#s-'+slug(p.sub)+'"/></svg></div><div class="qt"><span class="pv-brand">'+p.brand+' · '+esc(p.sub)+'</span><h2>'+esc(p.name)+'</h2><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div><p class="qs">'+(p.stock?'<span class="ok">In stock</span> · only '+(4+p.rev%9)+' left at this price':'<span class="err">Out of stock</span> · back in 2 weeks')+(off>=1?' · you save '+off+'%':'')+'</p>'+hl(p)+'<div class="qrow"><div class="qty"><button data-qd="-1" aria-label="Decrease">−</button><span id="qn">1</span><button data-qd="1" aria-label="Increase">+</button></div><button class="btn" data-qadd'+(p.stock?'':' disabled')+'>Add to cart</button><button class="btn ghost" data-qfull>Full details</button></div>'+pinBox()+'</div></div>';qm.hidden=false;document.body.classList.add("qo");var x=qm.querySelector(".qx");x&&x.focus()}
+function qv(n){
+ var p=byName(n);if(!p)return;
+ var off=p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0,views=p.imageViews||[],unit=p.unit||"Pc",
+ photo=views.length?'<div class="qv-photos '+(views.length>1?"pair":"single")+'">'+views.map(function(v){return'<span class="product-shot '+esc(v)+'" aria-hidden="true"></span>'}).join("")+'</div>':'<div class="qi"><svg><use href="#s-'+slug(p.sub)+'"/></svg></div>',
+ brand=p.brand?esc(p.brand)+' · ':"",
+ rating=p.rev>0?'<span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span>':"",
+ availability=p.stock===1?'<span class="ok">In stock</span>':p.stock===0?'<span class="err">Out of stock</span>':'Availability to be confirmed',
+ oldPrice=p.mrp>p.price?'<s>'+inr(p.mrp)+'</s>':"";
+ qm.dataset.n=p.name;
+ qm.innerHTML='<div class="qb" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><button class="qx" data-qx aria-label="Close">×</button>'+photo+
+ '<div class="qt"><span class="pv-brand">'+brand+esc(p.sub)+'</span><h2>'+esc(p.name)+'</h2>'+rating+
+ '<div class="price">'+inr(p.price)+' <small>/ '+esc(unit)+'</small> '+oldPrice+'</div>'+
+ '<p class="qs">'+availability+(off?' · you save '+off+'%':"")+'</p>'+
+ '<p class="qv-spec">'+esc(p.spec||p.sub)+'</p>'+
+ (p.featured?"":hl(p))+
+ '<div class="qrow"><div class="qty"><button data-qd="-1" aria-label="Decrease">−</button><span id="qn">1</span><button data-qd="1" aria-label="Increase">+</button></div>'+
+ '<button class="btn" data-qadd'+(p.stock===0?' disabled':'')+'>Add to cart</button><button class="btn ghost" data-qfull>Full details</button></div>'+pinBox()+'</div></div>';
+ qm.hidden=false;document.body.classList.add("qo");var x=qm.querySelector(".qx");x&&x.focus();
+}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target:e.target.parentElement,b;
 if(b=t.closest("[data-qv]")){e.stopPropagation();e.preventDefault();qv(b.dataset.qv);return}
 if(t===qm||t.closest("[data-qx]")){qc();return}
