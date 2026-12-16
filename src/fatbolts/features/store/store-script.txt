@@ -202,7 +202,7 @@ PG["Cart Page"]=function(){
    '<div class="qty"><button data-act="qty" data-arg="'+esc(n)+'" data-d="-1" aria-label="Decrease">−</button><span>'+q+'</span><button data-act="qty" data-arg="'+esc(n)+'" data-d="1" aria-label="Increase">+</button></div>'+
    '<b>'+inr(p.price*q)+'</b><button class="x" data-act="rm" data-arg="'+esc(n)+'" aria-label="Remove">×</button></div>';
  }).join("");
- var cpHtml=t.cp?'<div class="ok">Preview code '+t.cp[0]+' applied <button class="linkbtn" data-act="cpnx">Remove</button></div>':'<div class="cpn"><input id="cpn" placeholder="Preview coupon code"><button class="btn ghost" style="padding:8px 18px" data-act="cpn">Apply</button></div>';
+ var cpHtml='<p class="muted">No promotional codes are configured in this preview.</p>';
  return pgh("Your cart",cc()+" items · saved in this browser")+
  '<div class="cart-grid"><div class="card box">'+rows+'</div><div class="card sum"><h3>Order summary</h3><div><span>Subtotal</span><b>'+inr(t.sub)+'</b></div>'+
  (t.disc?'<div><span>Preview discount</span><b class="ok">−'+inr(t.disc)+'</b></div>':'')+
