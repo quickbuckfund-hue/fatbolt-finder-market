@@ -19,7 +19,7 @@ document.querySelectorAll(".cm-p[data-i]").forEach(function(b){b.addEventListene
 showSub(0);
 function setCat(c,s){CAT=c;SUB=s;$("#catLbl").textContent=s||c||"All categories";render()}
 // The sample catalogue does not contain verified live ratings or stock levels.
-P.forEach(function(p){p.rate=0;p.rev=0;p.stock=null});
+P.forEach(function(p){p.mrp=p.price;p.rate=0;p.rev=0;p.stock=null});
 // render
 function card(p){
  var off=Math.round((1-p.price/p.mrp)*100),ic=icon(p.cat),unit=p.unit||"Pc",
@@ -122,7 +122,7 @@ document.addEventListener("click",function(e){
  var pk=t.closest("[data-pick]");if(pk){e.preventDefault();setCat(pk.dataset.pick,pk.dataset.sub||"");results();return}
  var w=t.closest("[data-wish]");if(w){e.stopPropagation();var n=w.dataset.wish;wl[n]=!wl[n];upd();w.classList.toggle("on",wl[n]);toast(wl[n]?"Saved to wishlist":"Removed from wishlist");return}
  var ac=t.closest("[data-act]");if(ac){e.preventDefault();act(ac.dataset.act,ac.dataset.arg||"",ac);return}
- var so=t.closest("[data-social]");if(so){e.preventDefault();toast("Opens Fatbolts on "+so.dataset.social+" (sample link)");return}
+ var so=t.closest("[data-social]");if(so){e.preventDefault();toast("Social links are not configured in this preview.");return}
  var a=t.closest("[data-add]");if(a&&!a.disabled){addCart(a.dataset.add,1);return}
  var c=t.closest("[data-clr]");if(c){var k=c.dataset.clr;if(k==="cat")setCat("","");if(k==="q")$("#q").value="";if(k==="br")$("#fBrand").value="";if(k==="rt")$("#fRate").value="0";if(k==="px")$("#fPrice").value=10000;if(k==="st")$("#fStock").checked=false;render();return}
  var sc=t.closest("[data-scroll]");if(sc){e.preventDefault();if($("#vHome").hidden)view("home");var el=document.getElementById(sc.dataset.scroll);if(el)el.scrollIntoView();closePops();$("#menu").classList.remove("open");return}
@@ -136,8 +136,8 @@ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es
 /* ---- cart, coupons, pages ---- */
 var curPage="",acctTab="in",theme="light";
 var COUPONS=[];
-var STORES=[["Indore","Fatbolts Flagship Store","12 Industrial Area, Sector C, Indore 452001","+91 00000 00001","Mon to Sat, 9 am to 7 pm"],["Bhopal","Fatbolts Bhopal","Plot 7, Govindpura Industrial Area, Bhopal 462023","+91 00000 00002","Mon to Sat, 9 am to 7 pm"],["Pune","Fatbolts Pune","Gate 3, Bhosari MIDC, Pune 411026","+91 00000 00003","Mon to Sat, 9 am to 7 pm"],["Mumbai","Fatbolts Andheri","Unit 14, Marol Naka, Andheri East, Mumbai 400059","+91 00000 00004","Mon to Sun, 10 am to 8 pm"],["Delhi","Fatbolts Okhla","B-22, Okhla Phase 2, New Delhi 110020","+91 00000 00005","Mon to Sat, 9 am to 7 pm"],["Nagpur","Fatbolts Nagpur","Hingna Road, MIDC, Nagpur 440016","+91 00000 00006","Mon to Sat, 9 am to 7 pm"]];
-var FAQ=[["How long does delivery take?","Orders are dispatched within 24 hours. Metro cities usually receive them in 2 to 3 days and the rest of India in 4 to 7 days."],["Do you provide a GST invoice?","Yes. Every order comes with a GST invoice. Add your GSTIN at checkout to claim input credit."],["Can I return a product?","Unused products in original packaging can be returned within 7 days of delivery. See the Returns page for exceptions."],["How do I claim warranty?","Keep your invoice and raise a claim from the Warranty page. We coordinate with the brand and update you within 2 working days."],["Which payment methods do you accept?","UPI, debit and credit cards, net banking, and cash on delivery on orders up to ₹20,000."],["Do you offer bulk discounts?","Yes. Trade rates start from 10 units. Send an enquiry from the Bulk and trade page."],["Can I pick up from a store?","Yes. Choose store pickup at checkout and collect from any Fatbolts store within 5 days."],["How do I use a coupon?","Enter the code in your cart. Each code lists its minimum order value and the categories it covers."]];
+var STORES=[];
+var FAQ=[];
 function byName(n){var a=n.split("||"),p=P.filter(function(x){return x.name===a[0]})[0];if(p&&a[1]){var v=pvVars(p).filter(function(x){return x[0]===a[1]})[0];if(v)return Object.assign({},p,{price:Math.round(p.price*v[1]),mrp:Math.round(p.mrp*v[1])})}return p}
 function cc(){var n=0;for(var k in cart)n+=cart[k];return n}
 function pct(p){return Math.round((1-p.price/p.mrp)*100)}
@@ -237,8 +237,8 @@ PG["Product Page"]=function(n){
 /* ---- product view ---- */
 var PVV={"Power Tools":["Kit",[["Bare tool",.82],["Standard",1],["Kit with case",1.22]]],"Hand Tools":["Grade",[["Standard",1],["Heavy duty",1.25]]],"Plumbing":["Grade",[["Standard",1],["Heavy duty",1.3]]],"Electrical":["Pack",[["Single",1],["Pack of 5",4.6],["Pack of 10",8.8]]],"Fasteners & Fittings":["Pack size",[["Small pack",.8],["Standard",1],["Bulk pack",1.9]]],"Paints & Adhesives":["Volume",[["Small",.45],["Standard",1],["Large",1.9]]],"Safety Gear":["Size",[["Small",1],["Medium",1],["Large",1]]],"Measuring":["Model",[["Standard",1],["Pro",1.3]]]};
 PVV["Maintenance & Lubricants"]=["Size",[["Single",1]]];
-var PVF={"Power Tools":["Built for daily use on site and in the workshop","Comfortable grip that reduces fatigue on long jobs"],"Hand Tools":["Hardened steel build made for repeated heavy use","Comfortable handle with a secure, non-slip grip"],"Plumbing":["Suited to standard residential and site plumbing","Corrosion-resistant finish for long service life"],"Electrical":["Designed for standard Indian household and site wiring","Reliable performance through repeated everyday use"],"Fasteners & Fittings":["Consistent sizing so parts fit first time","Corrosion-resistant finish for indoor and outdoor jobs"],"Paints & Adhesives":["Even coverage with a smooth, lasting finish","Suitable for a wide range of common surfaces"],"Safety Gear":["Made for long wear on busy sites","Comfortable fit that stays in place through the shift"],"Measuring":["Clear markings that are easy to read at a glance","Compact and easy to carry from job to job"]};
-var PVW={"Power Tools":"12 months","Electrical":"12 months","Hand Tools":"6 months","Plumbing":"6 months","Safety Gear":"3 months","Paints & Adhesives":"Manufacturing defects within 7 days"};
+var PVF={};
+var PVW={};
 var PVN=["Front view","Angled view","Close-up detail","Top-down detail","Range comparison","Dimension diagram","What\u2019s in the box","Retail pack"],PVBG=["#f5f3ee","#efece5","#faf9f6","#e9e5dc","#f2efe9","#ece8e0","#f7f5f0","#e6e2d8"],PV=null,pvIO=null,LB={i:0,z:1,x:0,y:0},lbPtr=new Map(),lbPinch=null,lbMoved=0;
 function pvVars(p){return p.recommended?[["Standard",1]]:PVV[p.cat][1]}
 function pvDef(p){var V=pvVars(p);for(var i=0;i<V.length;i++)if(V[i][0]==="Standard")return i;return 0}
@@ -265,9 +265,9 @@ PG["Product Page"]=function(n){
  var rel=P.filter(function(x){return x.cat===p.cat&&x!==p});
  P.slice().sort(function(a,b){return b.rev-a.rev}).forEach(function(x){if(x!==p&&rel.indexOf(x)<0)rel.push(x)});
  rel=rel.slice(0,4);
- var feats=p.spec?p.spec.split(" | "):(p.brand?["Product details are listed below."]:[]).concat(PVF[p.cat]||[]),
+ var feats=p.spec?p.spec.split(" | "):[],
  brandLine=p.brand?'<a href="#" class="pv-brand" data-brand="'+esc(p.brand)+'">'+esc(p.brand)+'</a>':'',
- reviewLine=p.rev>0?'<div class="pv-meta"><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><span>SKU: <b id="pvsku"></b></span></div>':'<div class="pv-meta"><span>SKU: <b id="pvsku"></b></span></div>',
+ reviewLine=p.rev>0?'<div class="pv-meta"><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span></div>':'',
  stockLine=p.stock===1?'<p class="pv-stock"><span class="ok">In stock</span> · dispatched within 24 hours</p>':p.stock===0?'<p class="pv-stock"><span class="err">Out of stock</span></p>':'<p class="pv-stock">Availability: Please contact us to confirm.</p>',
  description=p.description||p.name+". Refer to the specifications for product details.";
  return'<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › <a href="#" data-page="Category Page: '+esc(p.cat)+'">'+esc(p.cat)+'</a> › '+esc(p.sub)+'</nav>'+
@@ -305,9 +305,9 @@ function pvRefresh(g){
  var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku="FB-"+(P.indexOf(p)+1001)+"-"+(PV.sel+1),
  ret="Return policy is not configured in this preview";
  $("#pvnow").textContent=inr(pr)+" / "+(p.unit||"Pc");$("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;$("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
- $("#pvsku").textContent=sku;$("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
+ if($("#pvsku"))$("#pvsku").textContent=sku;$("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
  $("#pvopts").innerHTML=V.map(function(x,i){return'<button class="pv-chip" data-pv="opt" data-i="'+i+'" aria-pressed="'+(i===PV.sel)+'">'+esc(x[0])+'<small>'+inr(Math.round(p.price*x[1]))+'</small></button>'}).join("");
- var specRows=[];if(p.brand)specRows.push(["Brand",p.brand]);specRows.push(["Category",p.cat],["Type",p.sub],["Details",p.spec||p.sub],["Unit",p.unit||"Pc"],["Option",v[0]],["SKU",sku]);if(p.warranty)specRows.push(["Warranty",p.warranty]);specRows.push(["Returns",ret]);
+ var specRows=[];if(p.brand)specRows.push(["Brand",p.brand]);specRows.push(["Category",p.cat],["Type",p.sub],["Details",p.spec||p.sub],["Unit",p.unit||"Pc"],["Option",v[0]]);if(p.warranty)specRows.push(["Warranty",p.warranty]);specRows.push(["Returns",ret]);
  $("#pvspec").innerHTML=specRows.map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
  $("#pvbn").textContent=p.name;$("#pvbs").textContent=v[0]+" · "+inr(pr);
  pvWishUI();if(g)pvGal();
@@ -504,7 +504,7 @@ if(/^Product Page/.test(curPage)){var p=byName(curPage.split(": ").slice(1).join
 skin();
 var HL={"Power Tools":["Overload and heat protection","Ergonomic soft-grip handle","Carry case and accessories included"],"Hand Tools":["Forged, heat-treated steel","Anti-slip comfort grip","Rust-resistant finish"],"Plumbing":["Leak-tested before dispatch","Corrosion-resistant material","Fits standard Indian fittings"],"Electrical":["ISI-marked and flame retardant","Rated for continuous load","Brand warranty included"],"Fasteners & Fittings":["Zinc-plated for rust protection","Consistent thread tolerance","Bulk packs available"],"Paints & Adhesives":["Low-odour, quick-drying formula","High coverage, smooth finish","Washable and stain resistant"],"Safety Gear":["Meets IS safety standards","Adjustable for all-day comfort","Durable, high-visibility build"],"Measuring":["Accurate to the millimetre","Easy-read markings","Shock-resistant body"],"Maintenance & Lubricants":["Multi-use maintenance spray","Helps loosen rusted parts","Use according to the product label"]};
 var qm=document.createElement("div");qm.id="qm";qm.hidden=true;document.body.appendChild(qm);
-function hl(p){return"<ul>"+(HL[p.cat]||[]).map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"}
+function hl(p){return p.spec?"<p>"+esc(p.spec)+"</p>":""}
 function pinBox(){return'<div class="pin"><label>Delivery to PIN code<span><input inputmode="numeric" maxlength="6" placeholder="e.g. 452001"><button class="btn ghost" data-pin>Check</button></span></label><p class="pr" aria-live="polite"></p></div>'}
 function cp(){return byName(curPage.split(": ").slice(1).join(": "))}
 function qc(){qm.hidden=true;document.body.classList.remove("qo")}
