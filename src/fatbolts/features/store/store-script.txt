@@ -18,8 +18,24 @@ document.querySelectorAll(".cm-p[data-i]").forEach(function(b){b.addEventListene
 showSub(0);
 function setCat(c,s){CAT=c;SUB=s;$("#catLbl").textContent=s||c||"All categories";render()}
 // render
-function card(p){var off=Math.round((1-p.price/p.mrp)*100);return'<article class="card prod"><div class="ph" data-page="Product Page: '+esc(p.name)+'"><svg><use href="#'+icon(p.cat)+'"/></svg>'+(off>=10?'<span class="tag">'+off+'% off</span>':'')+'<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div><div class="pb"><span class="meta"><a href="#" data-brand="'+p.brand+'">'+p.brand+'</a> in '+esc(p.sub)+'</span><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3><span class="stars" aria-label="Rated '+p.rate+' out of 5">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+')</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div><button class="btn" data-add="'+esc(p.name)+'"'+(p.stock?'':' disabled')+'>'+(p.stock?'Add to cart':'Out of stock')+'</button></div></article>'}
-function renderBest(){$("#grid").innerHTML=P.slice().sort(function(a,b){return b.rev-a.rev}).slice(0,8).map(card).join("")}
+function card(p){
+ var off=Math.round((1-p.price/p.mrp)*100),views=p.imageViews||[],unit=p.unit||"Pc",
+ meta=p.spec||((p.brand?'<a href="#" data-brand="'+esc(p.brand)+'">'+esc(p.brand)+'</a> · ':"")+esc(p.sub)),
+ photo=views.length
+  ?'<div class="ph ph-product" data-page="Product Page: '+esc(p.name)+'"><div class="product-views '+(views.length>1?"pair":"single")+'" role="img" aria-label="'+esc(p.name)+'">'+views.map(function(v){return'<span class="product-shot '+esc(v)+'" aria-hidden="true"></span>'}).join("")+'</div>'
+  :'<div class="ph" data-page="Product Page: '+esc(p.name)+'"><svg><use href="#'+icon(p.cat)+'"/></svg>',
+ rating=p.rev>0?'<span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span>':"",
+ wish='<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button>',
+ tag=off>=10?'<span class="tag">'+off+'% off</span>':"",
+ disabled=p.stock===0;
+ return '<article class="card prod">'+photo+tag+wish+'</div>'+
+ '<div class="pb"><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3>'+
+ '<span class="meta">'+meta+'</span>'+rating+
+ '<div class="prod-rule"><span></span></div>'+
+ '<div class="price-row"><div class="price">'+inr(p.price)+' <small>/ '+esc(unit)+'</small></div>'+
+ '<button class="btn" data-add="'+esc(p.name)+'"'+(disabled?' disabled':'')+'><svg aria-hidden="true"><use href="#i-cart"/></svg><span>'+(disabled?'Out of stock':'Add to cart')+'</span></button></div></div></article>';
+}
+function renderBest(){var featured=P.filter(function(p){return p.featured}),popular=P.filter(function(p){return !p.featured}).sort(function(a,b){return b.rev-a.rev});$("#grid").innerHTML=featured.concat(popular.slice(0,Math.max(0,8-featured.length))).map(card).join("")}
 function renderSide(){
  var cnt=function(f){return P.filter(f).length};
  $("#side").innerHTML='<h3>Categories</h3><button class="sd'+(!CAT?' on':'')+'" data-pick="" data-sub="">All products<i>'+P.length+'</i></button>'+CATS.map(function(c){
@@ -162,10 +178,21 @@ PG["Account Page"]=function(){if(!user)return signPage();
  if(!user)return pgh("Sign in to your account","Track orders, save products and check out faster.")+'<div style="max-width:460px"><div class="seg"><button class="'+(acctTab==="in"?"on":"")+'" data-act="tab" data-arg="in">Sign in</button><button class="'+(acctTab==="up"?"on":"")+'" data-act="tab" data-arg="up">Create account</button></div>'+(acctTab==="in"?box("Welcome back",'<div class="form">'+fld("ae","Email","email")+fld("ap","Password","password")+'<button class="btn" data-act="signin">Sign in</button></div>'):box("Create your account",'<div class="form">'+fld("rn","Full name")+fld("re","Email","email")+fld("rp","Password","password")+'<button class="btn" data-act="signup">Create account</button></div>'))+'</div>';
  return pgh("My account","Signed in as "+user)+'<div class="three">'+box("Recent orders",'<p>FB-100231 · Delivered<br><button class="linkbtn" data-page="Track Order Page">Track</button></p><p>FB-100234 · Shipped<br><button class="linkbtn" data-page="Track Order Page">Track</button></p>')+box("Saved address","<p>12 Industrial Area, Sector C<br>Indore, Madhya Pradesh 452001</p>")+box("Quick links",'<p><button class="linkbtn" data-page="Wishlist Page">Wishlist</button><br><button class="linkbtn" data-page="Cart Page">Cart</button><br><button class="linkbtn" data-page="Coupons Page">Coupons</button><br><button class="linkbtn" data-page="Settings Page">Settings</button></p>')+'</div><button class="btn ghost" style="color:var(--ink)" data-act="signout">Sign out</button>'};
 PG["Wishlist Page"]=function(){var L=P.filter(function(p){return wl[p.name]});return pgh("My wishlist",L.length+(L.length===1?" saved product":" saved products"))+(L.length?'<div class="pgrid">'+L.map(function(p){return card(p)+''}).join("")+'</div>':empty2("Your wishlist is empty","Tap the heart on any product to save it here."))};
-PG["Cart Page"]=function(){var ks=Object.keys(cart);if(!ks.length)return pgh("Your cart")+empty2("Your cart is empty","Add tools and fittings from the shop.");
- var t=calc(),rows=ks.map(function(n){var p=byName(n),q=cart[n];return'<div class="crow"><div class="cimg"><svg><use href="#'+icon(p.cat)+'"/></svg></div><div><b>'+esc(n.split("||")[0])+'</b><small>'+p.brand+' · '+(n.indexOf("||")>-1?esc(n.split("||")[1])+' · ':'')+inr(p.price)+' each</small></div><div class="qty"><button data-act="qty" data-arg="'+esc(n)+'" data-d="-1" aria-label="Decrease">−</button><span>'+q+'</span><button data-act="qty" data-arg="'+esc(n)+'" data-d="1" aria-label="Increase">+</button></div><b>'+inr(p.price*q)+'</b><button class="x" data-act="rm" data-arg="'+esc(n)+'" aria-label="Remove">×</button></div>'}).join("");
+PG["Cart Page"]=function(){
+ var ks=Object.keys(cart);if(!ks.length)return pgh("Your cart")+empty2("Your cart is empty","Add tools and fittings from the shop.");
+ var t=calc(),rows=ks.map(function(n){
+  var p=byName(n),q=cart[n],unit=p.unit||"Pc",
+  photo=p.imageViews&&p.imageViews.length?'<div class="cimg product-shot '+esc(p.imageViews[0])+'" role="img" aria-label="'+esc(p.name)+'"></div>':'<div class="cimg"><svg><use href="#'+icon(p.cat)+'"/></svg></div>',
+  meta=(p.spec?esc(p.spec):((p.brand?esc(p.brand)+" · ":"")+esc(p.sub)));
+  return'<div class="crow">'+photo+'<div><b>'+esc(n.split("||")[0])+'</b><small>'+meta+(n.indexOf("||")>-1?' · '+esc(n.split("||")[1]):'')+' · '+inr(p.price)+' / '+esc(unit)+'</small></div>'+
+  '<div class="qty"><button data-act="qty" data-arg="'+esc(n)+'" data-d="-1" aria-label="Decrease">−</button><span>'+q+'</span><button data-act="qty" data-arg="'+esc(n)+'" data-d="1" aria-label="Increase">+</button></div><b>'+inr(p.price*q)+'</b>'+
+  '<button class="x" data-act="rm" data-arg="'+esc(n)+'" aria-label="Remove">×</button></div>';
+ }).join("");
  var cpHtml=t.cp?'<div class="ok">Coupon '+t.cp[0]+' applied '+(t.disc?"(−"+inr(t.disc)+")":(t.cp[0]==="FREESHIP"?"":"· add "+inr(Math.max(0,t.cp[4]-t.el))+" more eligible items"))+' <button class="linkbtn" data-act="cpnx">Remove</button></div>':'<div class="cpn"><input id="cpn" placeholder="Coupon code"><button class="btn ghost" style="padding:8px 18px" data-act="cpn">Apply</button></div>';
- return pgh("Your cart",cc()+" items")+'<div class="cart-grid"><div class="card box">'+rows+'</div><div class="card sum"><h3>Order summary</h3><div><span>Subtotal</span><b>'+inr(t.sub)+'</b></div>'+(t.disc?'<div><span>Discount</span><b class="ok">−'+inr(t.disc)+'</b></div>':'')+'<div><span>Delivery</span><b>'+(t.ship?inr(t.ship):"Free")+'</b></div>'+cpHtml+'<div class="tot"><span>Total</span><span>'+inr(t.total)+'</span></div><small style="color:var(--muted)">Prices include GST. Free delivery above ₹2,999.</small><button class="btn" data-act="checkout">Proceed to checkout</button></div></div>'};
+ return pgh("Your cart",cc()+" items")+'<div class="cart-grid"><div class="card box">'+rows+'</div><div class="card sum"><h3>Order summary</h3><div><span>Subtotal</span><b>'+inr(t.sub)+'</b></div>'+
+ (t.disc?'<div><span>Discount</span><b class="ok">−'+inr(t.disc)+'</b></div>':'')+'<div><span>Delivery</span><b>'+(t.ship?inr(t.ship):"Free")+'</b></div>'+cpHtml+
+ '<div class="tot"><span>Total</span><span>'+inr(t.total)+'</span></div><small style="color:var(--muted)">Prices include GST. Free delivery above ₹2,999.</small><button class="btn" data-act="checkout">Proceed to checkout</button></div></div>';
+};
 PG["Returns Page"]=function(){return pgh("Returns and refunds","Not right? Send it back within 7 days.")+'<div class="two">'+box("How returns work",'<ul><li>Raise a return from your account within 7 days of delivery.</li><li>Pack the item unused, with all accessories and the invoice.</li><li>We arrange a pickup within 2 working days.</li><li>Refunds reach your original payment method in 5 to 7 days after inspection.</li></ul>')+box("Cannot be returned","<ul><li>Opened paints, adhesives and sealants</li><li>Cut-to-length wire and pipes</li><li>Products used or installed</li><li>Items without original packaging</li></ul>")+'</div>'+cta("Need to start a return?","Contact customer care with your order ID.","Contact us","Contact Page")};
 PG["Warranty Page"]=function(){return pgh("Warranty","Genuine brand warranty on every eligible product.")+box("Warranty by category",'<table class="tbl"><tr><th>Category</th><th>Warranty</th></tr><tr><td>Power Tools</td><td>12 months</td></tr><tr><td>Electrical</td><td>12 months</td></tr><tr><td>Hand Tools</td><td>6 months</td></tr><tr><td>Plumbing</td><td>6 months</td></tr><tr><td>Safety Gear</td><td>3 months</td></tr><tr><td>Paints and Adhesives</td><td>Manufacturing defects within 7 days</td></tr></table>')+'<div style="height:18px"></div>'+box("Making a claim","<ul><li>Keep your GST invoice and the product serial number.</li><li>Write to care@fatbolts.example with photos of the issue.</li><li>We coordinate with the brand and update you within 2 working days.</li></ul>")};
 PG["FAQ Page"]=function(){return pgh("Frequently asked questions","Quick answers to the things people ask most.")+FAQ.map(function(f){return'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join("")};
@@ -175,14 +202,36 @@ PG["Terms Page"]=function(){return legal("Terms of sale","The rules that apply w
 PG["Help Centre Page"]=function(){var T=[["Track an order","Track Order Page"],["Returns and refunds","Returns Page"],["Warranty claims","Warranty Page"],["Shipping and delivery","Shipping Page"],["Coupons and offers","Coupons Page"],["Bulk orders","Bulk and Trade Orders Page"],["Find a store","Store Locator Page"],["Contact support","Contact Page"]];return pgh("Help centre","What do you need help with?")+'<div class="four">'+T.map(function(t){return'<button class="card box" style="text-align:left" data-page="'+t[1]+'"><h3>'+t[0]+'</h3></button>'}).join("")+'</div>'+cta("Still stuck?","Our team replies within one working day.","Contact us","Contact Page")};
 PG["Careers Page"]=function(){var J=[["Warehouse Associate","Pithampur · Full time"],["Inside Sales Executive (Trade)","Indore · Full time"],["Customer Care Specialist","Indore · Full time"],["Category Manager, Power Tools","Mumbai · Full time"]];return pgh("Careers","Help us put the right tool in every pair of hands.")+J.map(function(j){return'<div class="card coupon" style="grid-template-columns:1fr auto"><div><b>'+j[0]+'</b><p>'+j[1]+'</p></div><button class="btn ghost" style="padding:8px 20px" data-act="apply" data-arg="'+esc(j[0])+'">Apply</button></div>'}).join("")};
 PG["Settings Page"]=function(){return pgh("Settings","Choose how Fatbolts looks and what we send you.")+'<div class="two">'+box("Appearance",'<div class="seg">'+["light","dark","system"].map(function(t){return'<button class="'+(theme===t?"on":"")+'" data-act="theme" data-arg="'+t+'">'+t.charAt(0).toUpperCase()+t.slice(1)+'</button>'}).join("")+'</div><div class="form"><label>Language<select><option>English</option><option>हिन्दी</option></select></label><label>Currency<select><option>Indian rupee (₹)</option></select></label></div>')+box("Notifications",'<div class="sw"><span>Order updates</span><input type="checkbox" checked></div><div class="sw"><span>Festive offers and coupons</span><input type="checkbox" checked></div><div class="sw"><span>Back in stock alerts</span><input type="checkbox"></div><button class="btn" style="margin-top:16px" data-act="save">Save settings</button>')+'</div>'};
-PG["Product Page"]=function(n){var p=byName(n);if(!p)return PG["404"](n);var rel=P.filter(function(x){return x.cat===p.cat&&x!==p}).slice(0,4);
- return'<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › <a href="#" data-page="Category Page: '+esc(p.cat)+'">'+esc(p.cat)+'</a> › '+esc(p.sub)+'</nav><div class="pd"><div class="pd-img"><svg><use href="#'+icon(p.cat)+'"/></svg></div><div><a href="#" data-brand="'+p.brand+'" style="color:var(--accent);font-weight:600">'+p.brand+'</a><h1>'+esc(p.name)+'</h1><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s> <span class="tag" style="position:static;margin-left:6px">'+pct(p)+'% off</span></div><p style="color:var(--muted)">'+(p.stock?'<span class="ok">In stock</span> · dispatched within 24 hours':'<span class="err">Out of stock</span> · back in 2 weeks')+'</p><p style="color:var(--muted)">'+esc(p.name)+' from '+p.brand+' is built for daily trade use. Genuine product with brand warranty and a GST invoice.</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0"><div class="qty"><button data-act="pq" data-d="-1" aria-label="Decrease">−</button><span id="pq">1</span><button data-act="pq" data-d="1" aria-label="Increase">+</button></div><button class="btn" '+(p.stock?'':'disabled ')+'data-act="buy" data-arg="'+esc(p.name)+'">Add to cart</button><button class="btn ghost" style="color:var(--ink)" data-act="wlt" data-arg="'+esc(p.name)+'">'+(wl[p.name]?"Saved ♥":"Save to wishlist")+'</button></div>'+box("Specifications",'<table class="tbl"><tr><td>Brand</td><td>'+p.brand+'</td></tr><tr><td>Category</td><td>'+esc(p.cat)+'</td></tr><tr><td>Type</td><td>'+esc(p.sub)+'</td></tr><tr><td>Warranty</td><td>As per brand</td></tr><tr><td>Tax</td><td>GST included</td></tr></table>')+'</div></div><h2 class="h2s">More in '+esc(p.cat)+'</h2><div class="pgrid">'+rel.map(card).join("")+'</div>'};
+PG["Product Page"]=function(n){
+ var p=byName(n);if(!p)return PG["404"](n);
+ PV={p:p,sel:pvDef(p),qty:1,cur:0};
+ var rel=P.filter(function(x){return x.cat===p.cat&&x!==p}).slice(0,4),unit=p.unit||"Pc",
+ views=p.imageViews||[],features=p.featured&&p.spec?p.spec.split(" | "):(PVF[p.cat]||[]),
+ brandLine=p.brand?'<a href="#" class="pv-brand" data-brand="'+esc(p.brand)+'">'+esc(p.brand)+'</a>':'',
+ ratingLine=p.rev>0?'<div class="pv-meta"><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span></div>':"",
+ availability=p.stock===1?'<span class="ok">In stock</span> · dispatched within 24 hours':p.stock===0?'<span class="err">Out of stock</span>':'Availability and delivery to be confirmed',
+ description=p.featured?(p.spec||p.name):(p.name+' from '+p.brand+' is built for daily trade use. Genuine product with brand warranty and a GST invoice.'),
+ imageArea='<figure class="pv-im"><button class="pv-imb" id="pvmain" data-pv="main" aria-label="Open product images"></button><button class="pv-nav l" data-pv="prev" aria-label="Previous image">‹</button><button class="pv-nav r" data-pv="next" aria-label="Next image">›</button><span class="pv-cap" id="pvcap"></span><span class="pv-zh">View images</span></figure><div class="pv-thumbs" id="pvthumbs"></div>';
+ return'<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › <a href="#" data-page="Category Page: '+esc(p.cat)+'">'+esc(p.cat)+'</a> › '+esc(p.sub)+'</nav>'+
+ '<div class="pv"><div class="pv-gal">'+imageArea+'</div>'+
+ '<div class="pv-side"><div class="card pv-panel" id="pvbuy">'+brandLine+'<span class="pv-eb">'+esc(p.cat)+' · '+esc(p.sub)+'</span><h1>'+esc(p.name)+'</h1>'+ratingLine+
+ '<div class="pv-price"><span class="pv-now" id="pvnow"></span><s id="pvwas"></s><span class="pv-tag" id="pvtag"></span></div>'+
+ '<p class="pv-stock">'+availability+'</p><p class="pv-desc">'+esc(description)+'</p>'+
+ '<div class="pv-opt"><div class="pv-lbl">'+(p.variantLabel||"Option")+': <span id="pvcn"></span></div><div class="pv-row" id="pvopts"></div></div>'+
+ '<div class="pv-opt"><div class="pv-lbl">Quantity</div><div class="qty"><button data-pv="q" data-d="-1" aria-label="Decrease quantity">−</button><span id="pvq">1</span><button data-pv="q" data-d="1" aria-label="Increase quantity">+</button></div></div>'+
+ '<button class="btn pv-add" id="pvadd" data-pv="add"'+(p.stock===0?' disabled':'')+'>Add to cart</button>'+
+ '<button class="btn ghost pv-fav" id="pvwish" data-pv="wish"></button><div class="pv-total" id="pvtotal"></div>'+
+ '<div class="pv-trust"><span><svg><use href="#i-check"/></svg>Product specifications</span><span><svg><use href="#i-truck"/></svg>Delivery details at checkout</span><span><svg><use href="#i-support"/></svg>Product support</span></div></div>'+
+ '<section class="card pv-box"><h2>Key details</h2><ul>'+features.map(function(f){return'<li>'+esc(f)+'</li>'}).join("")+'</ul></section>'+
+ '<section class="card pv-box"><h2>Specifications</h2><table class="pv-spec" id="pvspec"></table></section></div></div>'+
+ '<h2 class="h2s">More in '+esc(p.cat)+'</h2><div class="pgrid">'+rel.map(card).join("")+'</div>';
+};
 /* ---- product view ---- */
 var PVV={"Power Tools":["Kit",[["Bare tool",.82],["Standard",1],["Kit with case",1.22]]],"Hand Tools":["Grade",[["Standard",1],["Heavy duty",1.25]]],"Plumbing":["Grade",[["Standard",1],["Heavy duty",1.3]]],"Electrical":["Pack",[["Single",1],["Pack of 5",4.6],["Pack of 10",8.8]]],"Fasteners & Fittings":["Pack size",[["Small pack",.8],["Standard",1],["Bulk pack",1.9]]],"Paints & Adhesives":["Volume",[["Small",.45],["Standard",1],["Large",1.9]]],"Safety Gear":["Size",[["Small",1],["Medium",1],["Large",1]]],"Measuring":["Model",[["Standard",1],["Pro",1.3]]]};
 var PVF={"Power Tools":["Built for daily use on site and in the workshop","Comfortable grip that reduces fatigue on long jobs"],"Hand Tools":["Hardened steel build made for repeated heavy use","Comfortable handle with a secure, non-slip grip"],"Plumbing":["Suited to standard residential and site plumbing","Corrosion-resistant finish for long service life"],"Electrical":["Designed for standard Indian household and site wiring","Reliable performance through repeated everyday use"],"Fasteners & Fittings":["Consistent sizing so parts fit first time","Corrosion-resistant finish for indoor and outdoor jobs"],"Paints & Adhesives":["Even coverage with a smooth, lasting finish","Suitable for a wide range of common surfaces"],"Safety Gear":["Made for long wear on busy sites","Comfortable fit that stays in place through the shift"],"Measuring":["Clear markings that are easy to read at a glance","Compact and easy to carry from job to job"]};
 var PVW={"Power Tools":"12 months","Electrical":"12 months","Hand Tools":"6 months","Plumbing":"6 months","Safety Gear":"3 months","Paints & Adhesives":"Manufacturing defects within 7 days"};
 var PVN=["Front view","Angled view","Close-up detail","Top-down detail","Range comparison","Dimension diagram","What\u2019s in the box","Retail pack"],PVBG=["#f5f3ee","#efece5","#faf9f6","#e9e5dc","#f2efe9","#ece8e0","#f7f5f0","#e6e2d8"],PV=null,pvIO=null,LB={i:0,z:1,x:0,y:0},lbPtr=new Map(),lbPinch=null,lbMoved=0;
-function pvVars(p){return PVV[p.cat][1]}
+function pvVars(p){return p.variants||PVV[p.cat]&&PVV[p.cat][1]||[["Standard",1]]}
 function pvDef(p){var V=pvVars(p);for(var i=0;i<V.length;i++)if(V[i][0]==="Standard")return i;return 0}
 function pvHex(cx,cy,R){var a=[];for(var i=0;i<6;i++){var t=(30+60*i)*Math.PI/180;a.push((cx+R*Math.cos(t)).toFixed(1)+","+(cy+R*Math.sin(t)).toFixed(1))}return a.join(" ")}
 function pvArt(p,sel,v,id){
@@ -223,29 +272,49 @@ PG["Product Page"]=function(n){
  '<section class="card pv-box"><h2>Specifications</h2><table class="pv-spec" id="pvspec"></table></section></div></div>'+
  '<h2 class="h2s">Recommended for you</h2><div class="pgrid">'+rel.map(card).join("")+'</div>'
 };
+function pvImageNames(p){return p.imageViews&&p.imageViews.length?(p.imageViews.length===1?["Product view"]:["Front view","Angled view"]):PVN}
+function pvImageCount(p){return pvImageNames(p).length}
+function pvDisplay(p,i,id){
+ if(p.imageViews&&p.imageViews.length){
+  var v=p.imageViews[Math.min(i,p.imageViews.length-1)];
+  return'<div class="pv-real-photo product-shot '+esc(v)+'" role="img" aria-label="'+esc(pvImageNames(p)[i]+" of "+p.name)+'"></div>';
+ }
+ return pvArt(p,PV.sel,i,id);
+}
 function pvGal(){
- var p=PV.p,th=$("#pvthumbs"),sl=th.scrollLeft;
- $("#pvmain").innerHTML=pvArt(p,PV.sel,PV.cur,"m");$("#pvcap").textContent=(PV.cur+1)+" / "+PVN.length+" · "+PVN[PV.cur];
- th.innerHTML=PVN.map(function(n,i){return'<button class="pv-th" data-pvi="'+i+'" aria-pressed="'+(i===PV.cur)+'" aria-label="'+n+'">'+pvArt(p,PV.sel,i,"t")+'</button>'}).join("");
+ var p=PV.p,th=$("#pvthumbs"),sl=th.scrollLeft,names=pvImageNames(p);
+ PV.cur=Math.max(0,Math.min(PV.cur,names.length-1));
+ $("#pvmain").innerHTML=pvDisplay(p,PV.cur,"m");
+ $("#pvcap").textContent=(PV.cur+1)+" / "+names.length+" · "+names[PV.cur];
+ th.innerHTML=names.map(function(n,i){return'<button class="pv-th" data-pvi="'+i+'" aria-pressed="'+(i===PV.cur)+'" aria-label="'+n+'">'+pvDisplay(p,i,"t")+'</button>'}).join("");
  th.scrollLeft=sl;var a=th.children[PV.cur];if(a)a.scrollIntoView({inline:"nearest",block:"nearest"});
 }
 function pvRefresh(g){
- var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku="FB-"+(P.indexOf(p)+1001)+"-"+(PV.sel+1),
+ var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=mr>pr?Math.round((1-pr/mr)*100):0,
+ unit=p.unit||"Pc",sku=p.featured?(p.sku||""):"FB-"+(P.indexOf(p)+1001)+"-"+(PV.sel+1),
  ret=(p.cat==="Paints & Adhesives"||p.sub==="Sealants")?"Not returnable once opened":"7 days, unused and in original packaging";
- $("#pvnow").textContent=inr(pr);$("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;$("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
- $("#pvsku").textContent=sku;$("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
+ $("#pvnow").textContent=inr(pr)+" / "+unit;
+ $("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;
+ $("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
+ if($("#pvsku"))$("#pvsku").textContent=sku;
+ $("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
  $("#pvopts").innerHTML=V.map(function(x,i){return'<button class="pv-chip" data-pv="opt" data-i="'+i+'" aria-pressed="'+(i===PV.sel)+'">'+esc(x[0])+'<small>'+inr(Math.round(p.price*x[1]))+'</small></button>'}).join("");
- $("#pvspec").innerHTML=[["Brand",p.brand],["Category",p.cat],["Type",p.sub],[PVV[p.cat][0],v[0]],["SKU",sku],["Warranty",PVW[p.cat]||"As per brand"],["Tax","GST included"],["Dispatch","Within 24 hours"],["Returns",ret]].map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
- $("#pvbn").textContent=p.name;$("#pvbs").textContent=v[0]+" · "+inr(pr);
+ var rows=[];
+ if(p.brand)rows.push(["Brand",p.brand]);
+ rows.push(["Category",p.cat],["Type",p.sub],["Specifications",p.spec||p.sub],["Price unit",unit],["Option",v[0]]);
+ if(!p.featured){rows.push(["SKU",sku],["Warranty",PVW[p.cat]||"As per brand"],["Tax","GST included"],["Dispatch","Within 24 hours"],["Returns",ret])}
+ $("#pvspec").innerHTML=rows.map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
+ if($("#pvbn"))$("#pvbn").textContent=p.name;
+ if($("#pvbs"))$("#pvbs").textContent=v[0]+" · "+inr(pr);
  pvWishUI();if(g)pvGal();
 }
 function pvWishUI(){var b=$("#pvwish"),on=!!wl[PV.p.name];b.textContent=on?"Saved to wishlist ♥":"Save to wishlist";b.classList.toggle("on",on)}
-function pvAdd(){var p=PV.p;if(!p.stock){toast("Out of stock");return}var v=pvVars(p)[PV.sel];addCart(v[0]==="Standard"?p.name:p.name+"||"+v[0],PV.qty)}
+function pvAdd(){var p=PV.p;if(p.stock===0){toast("Out of stock");return}var v=pvVars(p)[PV.sel];addCart(v[0]==="Standard"?p.name:p.name+"||"+v[0],PV.qty)}
 function pvClick(e){
  var t=e.target.closest("[data-pv],[data-pvi]");if(!t||!PV)return;
  if(t.dataset.pvi!==undefined){PV.cur=+t.dataset.pvi;pvGal();return}
  var a=t.dataset.pv;
- if(a==="prev"||a==="next"){PV.cur=(PV.cur+(a==="next"?1:-1)+PVN.length)%PVN.length;pvGal()}
+ if(a==="prev"||a==="next"){var count=pvImageCount(PV.p);PV.cur=(PV.cur+(a==="next"?1:-1)+count)%count;pvGal()}
  else if(a==="main"){LB.i=PV.cur;document.body.classList.add("pvlbo");lbDraw();$("#pvlbx").focus()}
  else if(a==="opt"){PV.sel=+t.dataset.i;pvRefresh(true)}
  else if(a==="q"){PV.qty=Math.max(1,Math.min(10,PV.qty+(+t.dataset.d)));pvRefresh()}
@@ -262,13 +331,15 @@ function lbClamp(){var r=$("#pvlbs").getBoundingClientRect(),mx=(LB.z-1)*r.width
 function lbT(){$("#pvlbi").style.transform="translate("+LB.x+"px,"+LB.y+"px) scale("+LB.z+")";$("#pvlbl").textContent=Math.round(LB.z*100)+"%";$("#pvlbs").style.cursor=LB.z>1?"grab":"zoom-in"}
 function lbz(n){LB.z=Math.min(5,Math.max(1,n));if(LB.z===1){LB.x=0;LB.y=0}lbClamp();lbT()}
 function lbDraw(){
- var p=PV.p;
- $("#pvlbi").innerHTML=pvArt(p,PV.sel,LB.i,"z");$("#pvlbs").style.background=PVBG[LB.i];
- $("#pvstrip").innerHTML=PVN.map(function(n,i){return'<button class="pv-th" data-i="'+i+'" aria-pressed="'+(i===LB.i)+'" aria-label="'+n+'">'+pvArt(p,PV.sel,i,"f")+'</button>'}).join("");
- $("#pvlbc").textContent=(LB.i+1)+" / "+PVN.length+" · "+PVN[LB.i];
+ var p=PV.p,names=pvImageNames(p),count=names.length;
+ LB.i=Math.max(0,Math.min(LB.i,count-1));
+ $("#pvlbi").innerHTML=pvDisplay(p,LB.i,"z");
+ $("#pvlbs").style.background=p.imageViews?"#fff":PVBG[LB.i];
+ $("#pvstrip").innerHTML=names.map(function(n,i){return'<button class="pv-th" data-i="'+i+'" aria-pressed="'+(i===LB.i)+'" aria-label="'+n+'">'+pvDisplay(p,i,"f")+'</button>'}).join("");
+ $("#pvlbc").textContent=(LB.i+1)+" / "+count+" · "+names[LB.i];
  lbz(1);var a=$("#pvstrip").children[LB.i];if(a)a.scrollIntoView({inline:"center",block:"nearest"});
 }
-function lbGo(d){LB.i=(LB.i+d+PVN.length)%PVN.length;lbDraw()}
+function lbGo(d){var count=pvImageCount(PV.p);LB.i=(LB.i+d+count)%count;lbDraw()}
 function lbClose(){document.body.classList.remove("pvlbo");if(PV&&PV.cur!==LB.i){PV.cur=LB.i;pvGal()}}
 $("#vPage").addEventListener("click",pvClick);
 $("#pvadd2").onclick=function(){if(PV)pvAdd()};
@@ -430,7 +501,25 @@ function hl(p){return"<ul>"+HL[p.cat].map(function(x){return"<li>"+x+"</li>"}).j
 function pinBox(){return'<div class="pin"><label>Delivery to PIN code<span><input inputmode="numeric" maxlength="6" placeholder="e.g. 452001"><button class="btn ghost" data-pin>Check</button></span></label><p class="pr" aria-live="polite"></p></div>'}
 function cp(){return byName(curPage.split(": ").slice(1).join(": "))}
 function qc(){qm.hidden=true;document.body.classList.remove("qo")}
-function qv(n){var p=byName(n);if(!p)return;var off=Math.round((1-p.price/p.mrp)*100);qm.dataset.n=p.name;qm.innerHTML='<div class="qb" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><button class="qx" data-qx aria-label="Close">×</button><div class="qi"><svg><use href="#s-'+slug(p.sub)+'"/></svg></div><div class="qt"><span class="pv-brand">'+p.brand+' · '+esc(p.sub)+'</span><h2>'+esc(p.name)+'</h2><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div><p class="qs">'+(p.stock?'<span class="ok">In stock</span> · only '+(4+p.rev%9)+' left at this price':'<span class="err">Out of stock</span> · back in 2 weeks')+(off>=1?' · you save '+off+'%':'')+'</p>'+hl(p)+'<div class="qrow"><div class="qty"><button data-qd="-1" aria-label="Decrease">−</button><span id="qn">1</span><button data-qd="1" aria-label="Increase">+</button></div><button class="btn" data-qadd'+(p.stock?'':' disabled')+'>Add to cart</button><button class="btn ghost" data-qfull>Full details</button></div>'+pinBox()+'</div></div>';qm.hidden=false;document.body.classList.add("qo");var x=qm.querySelector(".qx");x&&x.focus()}
+function qv(n){
+ var p=byName(n);if(!p)return;
+ var off=p.mrp>p.price?Math.round((1-p.price/p.mrp)*100):0,views=p.imageViews||[],unit=p.unit||"Pc",
+ photo=views.length?'<div class="qv-photos '+(views.length>1?"pair":"single")+'">'+views.map(function(v){return'<span class="product-shot '+esc(v)+'" aria-hidden="true"></span>'}).join("")+'</div>':'<div class="qi"><svg><use href="#s-'+slug(p.sub)+'"/></svg></div>',
+ brand=p.brand?esc(p.brand)+' · ':"",
+ rating=p.rev>0?'<span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span>':"",
+ availability=p.stock===1?'<span class="ok">In stock</span>':p.stock===0?'<span class="err">Out of stock</span>':'Availability to be confirmed',
+ oldPrice=p.mrp>p.price?'<s>'+inr(p.mrp)+'</s>':"";
+ qm.dataset.n=p.name;
+ qm.innerHTML='<div class="qb" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><button class="qx" data-qx aria-label="Close">×</button>'+photo+
+ '<div class="qt"><span class="pv-brand">'+brand+esc(p.sub)+'</span><h2>'+esc(p.name)+'</h2>'+rating+
+ '<div class="price">'+inr(p.price)+' <small>/ '+esc(unit)+'</small> '+oldPrice+'</div>'+
+ '<p class="qs">'+availability+(off?' · you save '+off+'%':"")+'</p>'+
+ '<p class="qv-spec">'+esc(p.spec||p.sub)+'</p>'+
+ (p.featured?"":hl(p))+
+ '<div class="qrow"><div class="qty"><button data-qd="-1" aria-label="Decrease">−</button><span id="qn">1</span><button data-qd="1" aria-label="Increase">+</button></div>'+
+ '<button class="btn" data-qadd'+(p.stock===0?' disabled':'')+'>Add to cart</button><button class="btn ghost" data-qfull>Full details</button></div>'+pinBox()+'</div></div>';
+ qm.hidden=false;document.body.classList.add("qo");var x=qm.querySelector(".qx");x&&x.focus();
+}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target:e.target.parentElement,b;
 if(b=t.closest("[data-qv]")){e.stopPropagation();e.preventDefault();qv(b.dataset.qv);return}
 if(t===qm||t.closest("[data-qx]")){qc();return}
