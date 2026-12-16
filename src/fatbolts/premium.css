@@ -107,3 +107,46 @@ html:not(.pl-h) #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  #vHome .story .fact2+.fact2{border-top:1px solid rgba(255,255,255,.14)}
  .assist-a,.assist-a .btn{width:100%}
 }
+
+
+/* Product cards — split-view industrial catalogue treatment */
+.pgrid{gap:0!important;align-items:stretch}
+.prod,[data-pg=shop] .prod{border:1px solid var(--outline-strong);border-radius:0;box-shadow:none;min-width:0;margin:0 -1px -1px 0;overflow:hidden;transform:none!important}
+.prod::after{display:none}
+.prod:hover,.prod:focus-within{z-index:1;border-color:var(--accent)}
+.ph{aspect-ratio:1.48/1;margin:0!important;display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;color:var(--ink);overflow:hidden;border-bottom:1px solid var(--outline-strong)}
+.ph-views{display:grid;grid-template-columns:1fr 1fr;min-width:0;min-height:0}
+.ph-view{display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:#fff}
+.ph-view+.ph-view{border-left:1px solid var(--outline-strong)}
+.ph-view svg{width:68%;height:68%;max-width:130px;max-height:130px;color:#202a33;overflow:visible;transition:transform .25s ease}
+.ph-view-angle svg{transform:rotate(-18deg) scale(.9)}
+.prod:hover .ph-view-front svg{transform:scale(1.06)}
+.prod:hover .ph-view-angle svg{transform:rotate(-18deg) scale(.98)}
+.ph .wish{top:8px;right:8px;width:32px;height:32px;background:#fff;border:1px solid #d9d5cc;box-shadow:none;z-index:2}
+.ph .tag{top:8px;left:8px;z-index:2}
+.pb{padding:16px 18px 18px;gap:7px;min-width:0}
+.pb h3{font-size:clamp(17px,1.45vw,23px);line-height:1.12;font-weight:750;margin:0;color:var(--ink)}
+.pb .meta{font-size:clamp(12px,1vw,16px);line-height:1.35;color:var(--muted)}
+.pb .meta a{color:inherit;text-decoration:none}
+.prod-rule{height:1px;background:var(--outline-strong);position:relative;margin:9px 0 7px}
+.prod-rule span{display:block;width:25%;height:4px;background:#f15a24;position:absolute;left:0;top:-1.5px}
+.price-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:center;gap:10px;margin-top:2px}
+.prod .price{font:italic 800 clamp(24px,2.35vw,38px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.035em;margin:0;padding:0;white-space:nowrap;color:#080808}
+.prod .price small{font:400 .52em Barlow,system-ui,sans-serif;font-style:normal;letter-spacing:0;color:#4e5358}
+.prod .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;padding:10px 8px;background:#f15a24;border:1px solid #f15a24;color:#fff;font-size:clamp(12px,1.05vw,17px);font-weight:700;white-space:nowrap}
+.prod .btn svg{width:1.35em;height:1.35em;flex:none}
+.prod .btn:hover{background:#dc4c1b;border-color:#dc4c1b;color:#fff}
+.prod .btn[disabled]{opacity:.5}
+@media(max-width:760px){
+ .pb{padding:12px 12px 14px}
+ .price-row{grid-template-columns:minmax(0,1fr);gap:10px}
+ .prod .btn{padding:9px 6px}
+ .prod .price{font-size:clamp(23px,5vw,32px)}
+ .ph{aspect-ratio:1.22/1}
+}
+@media(max-width:420px){
+ .pb h3{font-size:15px}
+ .pb .meta{font-size:11px}
+ .prod .btn{font-size:12px}
+ .ph .wish{width:28px;height:28px}
+}

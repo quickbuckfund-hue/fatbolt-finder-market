@@ -18,7 +18,18 @@ document.querySelectorAll(".cm-p[data-i]").forEach(function(b){b.addEventListene
 showSub(0);
 function setCat(c,s){CAT=c;SUB=s;$("#catLbl").textContent=s||c||"All categories";render()}
 // render
-function card(p){var off=Math.round((1-p.price/p.mrp)*100);return'<article class="card prod"><div class="ph" data-page="Product Page: '+esc(p.name)+'"><svg><use href="#'+icon(p.cat)+'"/></svg>'+(off>=10?'<span class="tag">'+off+'% off</span>':'')+'<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div><div class="pb"><span class="meta"><a href="#" data-brand="'+p.brand+'">'+p.brand+'</a> in '+esc(p.sub)+'</span><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3><span class="stars" aria-label="Rated '+p.rate+' out of 5">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+')</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div><button class="btn" data-add="'+esc(p.name)+'"'+(p.stock?'':' disabled')+'>'+(p.stock?'Add to cart':'Out of stock')+'</button></div></article>'}
+function card(p){
+ var off=Math.round((1-p.price/p.mrp)*100),ic=icon(p.cat);
+ return '<article class="card prod">'+
+ '<div class="ph" data-page="Product Page: '+esc(p.name)+'">'+
+ '<div class="ph-views" aria-hidden="true"><div class="ph-view ph-view-front"><svg><use href="#'+ic+'"/></svg></div><div class="ph-view ph-view-angle"><svg><use href="#'+ic+'"/></svg></div></div>'+
+ (off>=10?'<span class="tag">'+off+'% off</span>':'')+
+ '<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div>'+
+ '<div class="pb"><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3>'+
+ '<span class="meta"><a href="#" data-brand="'+esc(p.brand)+'">'+esc(p.brand)+'</a> | '+esc(p.sub)+'</span>'+
+ '<div class="prod-rule"><span></span></div>'+
+ '<div class="price-row"><div class="price">'+inr(p.price)+' <small>/ Pc</small></div><button class="btn" data-add="'+esc(p.name)+'"'+(p.stock?'':' disabled')+'><svg aria-hidden="true"><use href="#i-cart"/></svg><span>'+(p.stock?'Add to cart':'Out of stock')+'</span></button></div></div></article>';
+}
 function renderBest(){$("#grid").innerHTML=P.slice().sort(function(a,b){return b.rev-a.rev}).slice(0,8).map(card).join("")}
 function renderSide(){
  var cnt=function(f){return P.filter(f).length};
