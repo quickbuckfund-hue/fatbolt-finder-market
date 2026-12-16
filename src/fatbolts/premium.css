@@ -107,3 +107,277 @@ html:not(.pl-h) #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  #vHome .story .fact2+.fact2{border-top:1px solid rgba(255,255,255,.14)}
  .assist-a,.assist-a .btn{width:100%}
 }
+
+
+/* =========================================================
+   Supplied Fatbolts product-card reference
+   Scoped to product cards and their image/detail surfaces.
+   The existing hero, navigation, categories, story, footer,
+   page layout and site-wide animation system remain untouched.
+   ========================================================= */
+.pgrid{align-items:stretch}
+.prod{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  margin:0;
+  border:1px solid #1b1b1b!important;
+  border-radius:0!important;
+  background:#fff!important;
+  color:#171717;
+  box-shadow:none!important;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.prod::after{display:none!important}
+.prod:hover,.prod:focus-within{
+  transform:translateY(-2px);
+  border-color:#1b1b1b!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.08)!important;
+  z-index:2;
+}
+.prod .ph.ph-product{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1.45/1;
+  min-height:0;
+  margin:0!important;
+  padding:0;
+  overflow:hidden;
+  background:#fff!important;
+  border:0!important;
+  border-bottom:1px solid #1b1b1b!important;
+  cursor:pointer;
+}
+.prod .product-views{
+  position:absolute;
+  inset:0;
+  display:grid;
+  width:100%;
+  height:100%;
+  background:#fff;
+}
+.prod .product-views.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prod .product-views.single{grid-template-columns:minmax(0,1fr)}
+.prod .product-views.pair .product-shot+.product-shot{border-left:1px solid #1b1b1b}
+.product-shot{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  background-color:#fff;
+  background-image:url('/images/fatbolts-featured-products.webp');
+  background-repeat:no-repeat;
+}
+/* The source sprite is a 6-column x 2-row sheet. Top-row padlock
+   and trowel each occupy two columns; paired views use one column each. */
+.shot-wd-front{background-size:600% 200%;background-position:0% 0%}
+.shot-wd-angle{background-size:600% 200%;background-position:20% 0%}
+.shot-padlock{background-size:300% 200%;background-position:50% 0%}
+.shot-trowel{background-size:300% 200%;background-position:100% 0%}
+.shot-brass-front{background-size:600% 200%;background-position:0% 100%}
+.shot-brass-angle{background-size:600% 200%;background-position:20% 100%}
+.shot-hinge-front{background-size:600% 200%;background-position:40% 100%}
+.shot-hinge-angle{background-size:600% 200%;background-position:60% 100%}
+.shot-wrench-front{background-size:600% 200%;background-position:80% 100%}
+.shot-wrench-angle{background-size:600% 200%;background-position:100% 100%}
+.prod .ph .wish{
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:4;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:1px solid #1b1b1b!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  color:#171717!important;
+  box-shadow:none!important;
+  transition:transform .2s ease,color .2s ease,background .2s ease;
+}
+.prod .ph .wish:hover{transform:scale(1.06);color:#f05a14!important}
+.prod .ph .wish svg{width:18px;height:18px}
+.prod .ph .wish.on{color:#e5331b!important}
+.prod .tag{top:8px;left:8px;z-index:3;border-radius:0!important}
+.prod .pb{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+  padding:13px 16px 15px;
+  background:#fff;
+  color:#171717;
+}
+.prod .pb h3{
+  min-height:0;
+  margin:0;
+  font:700 clamp(18px,1.55vw,23px)/1.13 Barlow,system-ui,sans-serif;
+  letter-spacing:-.015em;
+  color:#171717;
+}
+.prod .pb h3:hover{color:#171717}
+.prod .pb .meta{
+  display:block;
+  min-height:2.55em;
+  margin:0;
+  color:#666;
+  font:400 14px/1.35 Barlow,system-ui,sans-serif;
+}
+.prod .pb .stars{min-height:0}
+.prod .prod-rule{
+  position:relative;
+  height:1px;
+  margin:8px 0 7px;
+  background:#1b1b1b;
+}
+.prod .prod-rule span{
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:25%;
+  height:3px;
+  background:#f05a14;
+  transition:width .28s ease;
+}
+.prod:hover .prod-rule span{width:34%}
+.prod .price-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);
+  align-items:center;
+  gap:9px;
+  margin-top:auto;
+}
+.prod .price{
+  min-width:0;
+  margin:0;
+  padding:0;
+  color:#111;
+  font:italic 800 clamp(28px,2.2vw,38px)/1 "Barlow Condensed",sans-serif;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+}
+.prod .price small{
+  font:500 .48em/1 Barlow,system-ui,sans-serif;
+  font-style:normal;
+  letter-spacing:0;
+  color:#555;
+}
+.prod .price s{display:none}
+.prod .btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:100%;
+  min-width:0;
+  padding:11px 8px;
+  border:1px solid #f05a14!important;
+  border-radius:0!important;
+  background:#f05a14!important;
+  color:#fff!important;
+  font:700 clamp(12px,.98vw,16px)/1.1 Barlow,system-ui,sans-serif;
+  white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.prod .btn:hover{
+  transform:translateY(-1px);
+  border-color:#d94b0a!important;
+  background:#d94b0a!important;
+  color:#fff!important;
+  box-shadow:0 4px 10px rgba(240,90,20,.18)!important;
+}
+.prod .btn svg{width:19px;height:19px;flex:none;transition:transform .2s ease}
+.prod .btn:hover svg{transform:translateX(2px)}
+.prod .btn[disabled]{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none!important}
+
+/* Reuse the exact sprite views in quick-view and the product detail viewer. */
+.qv-photos{
+  display:grid;
+  min-height:220px;
+  overflow:hidden;
+  background:#fff;
+  border-bottom:1px solid #1b1b1b;
+}
+.qv-photos.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qv-photos.single{grid-template-columns:minmax(0,1fr)}
+.qv-photos.pair .product-shot+.product-shot{border-left:1px solid #1b1b1b}
+.qv-spec{margin:8px 0;color:#666;font-size:14px;line-height:1.4}
+.pv-real-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  background-color:#fff;
+  background-repeat:no-repeat;
+}
+/* Product-detail stage is wider than one card half, so show each source
+   view as a centred portrait within the larger white viewing area. */
+.pv-real-photo.shot-wd-front{background-size:300% 200%;background-position:0% 0%}
+.pv-real-photo.shot-wd-angle{background-size:300% 200%;background-position:25% 0%}
+.pv-real-photo.shot-padlock{background-size:300% 200%;background-position:50% 0%}
+.pv-real-photo.shot-trowel{background-size:300% 200%;background-position:100% 0%}
+.pv-real-photo.shot-brass-front{background-size:300% 200%;background-position:0% 100%}
+.pv-real-photo.shot-brass-angle{background-size:300% 200%;background-position:25% 100%}
+.pv-real-photo.shot-hinge-front{background-size:300% 200%;background-position:50% 100%}
+.pv-real-photo.shot-hinge-angle{background-size:300% 200%;background-position:75% 100%}
+.pv-real-photo.shot-wrench-front{background-size:300% 200%;background-position:100% 100%}
+.pv-real-photo.shot-wrench-angle{background-size:300% 200%;background-position:125% 100%}
+.pv-th .pv-real-photo{min-height:0}
+.pv-product-img .product-views{position:absolute;inset:0;display:grid}
+.pv-product-img .product-views.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pv-product-img .product-views.single{grid-template-columns:1fr}
+.pv-product-img .product-views.pair .product-shot+.product-shot{border-left:1px solid #1b1b1b}
+.pv-product-img{position:relative;overflow:hidden;background:#fff!important}
+.pd .pd-product-img{aspect-ratio:1.45/1;max-height:440px;border:1px solid #1b1b1b}
+
+/* Cart thumbnails use the same product photographs; keep the original cart layout. */
+.crow .cimg.product-shot{
+  width:56px;
+  height:56px;
+  flex:none;
+  border:1px solid #1b1b1b;
+  background-color:#fff;
+  background-repeat:no-repeat;
+}
+@media(max-width:1000px){
+  .prod .pb h3{font-size:18px}
+  .prod .price{font-size:30px}
+}
+@media(max-width:760px){
+  .prod .pb{padding:10px 10px 12px}
+  .prod .pb h3{font-size:16px;line-height:1.16}
+  .prod .pb .meta{font-size:11.5px;min-height:3em}
+  .prod .price-row{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:6px}
+  .prod .price{font-size:25px}
+  .prod .price small{font-size:.46em}
+  .prod .btn{padding:9px 5px;gap:4px;font-size:11px}
+  .prod .btn svg{width:15px;height:15px}
+  .prod .ph .wish{width:29px;height:29px;top:6px;right:6px}
+}
+@media(max-width:420px){
+  .prod .price{font-size:22px}
+  .prod .pb .meta{font-size:10.5px}
+  .prod .btn{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .prod,.prod *{transition:none!important;animation:none!important}
+}
+
+
+/* Keep the paired reference views at their intended half-width portrait ratio. */
+.qv-photos{aspect-ratio:1.45;min-height:0}
+.qv-photos .product-shot{min-height:0}
+.pv-im:has(.pv-real-photo) .pv-imb{position:relative;aspect-ratio:1.45;min-height:0;max-height:min(600px,calc(100vh - 290px))}
+.pv-imb .pv-real-photo{position:absolute;inset:0}
+.pv-th{position:relative}
+.pv-th .pv-real-photo{position:absolute;inset:0}
+#pvlbi .pv-real-photo{position:absolute;inset:0}
+@media(max-width:860px){
+ .pv-im:has(.pv-real-photo) .pv-imb{aspect-ratio:1.45;max-height:none}
+}
