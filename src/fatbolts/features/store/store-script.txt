@@ -185,7 +185,7 @@ PG["Store Locator Page"]=function(){return pgh("Store locations","Verified store
 PG["Track Order Page"]=function(){return pgh("Track your order","Live order tracking will be available after the order-management and courier integrations are connected.")+
  box("Tracking service","<p>This preview does not retrieve live courier data. We have removed the sample order IDs and simulated delivery statuses so that no estimated date or order progress is shown incorrectly.</p>")+
  cta("Continue shopping","Browse the catalogue while order tracking is being configured.","Browse products","Shop Page: All Products")};
-function fth(){var pv=!$("#vPage").hidden;$("footer").hidden=pv&&curPage==="Account Page"&&!user;document.querySelector(".fnews").hidden=pv&&curPage.indexOf("Bulk and Trade")===0}
+function fth(){document.querySelector("footer").hidden=false;document.querySelector(".fnews").hidden=false}
 function signPage(){var up=acctTab==="up";
  return '<div class="auth"><aside class="auth-l"><div class="auth-logo"><svg><use href="#bolt"/></svg>FATBOLTS</div><h1>'+(up?'Join the <span>trade.</span>':'Welcome <span>back.</span>')+'</h1><p>'+(up?'Create a free account to save products, reorder faster and unlock trade pricing.':'Sign in to track orders, reorder in one tap and check out faster.')+'</p><ul><li><svg><use href="#i-check"/></svg>Genuine products, GST invoice on every order</li><li><svg><use href="#i-tag"/></svg>Bulk pricing from 10 units</li><li><svg><use href="#i-truck"/></svg>Live order tracking</li></ul></aside><section class="auth-r"><div class="seg"><button class="'+(!up?'on':'')+'" data-act="tab" data-arg="in">Sign in</button><button class="'+(up?'on':'')+'" data-act="tab" data-arg="up">Create account</button></div><h2>'+(up?'Create your account':'Sign in to Fatbolts')+'</h2><p class="sub">'+(up?'It takes less than a minute.':'Enter your details to continue.')+'</p><div class="form">'+(up?fld("rn","Full name","text","Your name")+fld("re","Email","email","you@example.com")+'<label>Password<span class="pw"><input id="rp" type="password" placeholder="At least 4 characters"><button type="button" data-act="eye" data-arg="rp">Show</button></span></label><button class="btn" data-act="signup">Create account</button>':fld("ae","Email","email","you@example.com")+'<label>Password<span class="pw"><input id="ap" type="password" placeholder="Your password"><button type="button" data-act="eye" data-arg="ap">Show</button></span></label><div class="arow"><label><input type="checkbox" checked>Remember me</label><button type="button" class="linkbtn" data-act="forgot">Forgot password?</button></div><button class="btn" data-act="signin">Sign in</button>')+'</div><div class="or">or</div><button class="btn ghost" style="color:var(--ink)" data-page="Shop Page: All Products">Continue as guest</button></section></div>'}
 PG["Account Page"]=function(){return pgh("Your account","Account sign-in and order history are not connected in this preview.")+
@@ -374,28 +374,31 @@ document.addEventListener("keydown",function(e){
 });
 function paint(name){curPage=name;var i=name.indexOf(":"),type=i>-1?name.slice(0,i):name,sub=i>-1?name.slice(i+1).trim():"",f=PG[type];$("#vPage").innerHTML='<div class="wrap">'+(f?f(sub):PG["404"](name))+'</div>';fth();if(type==="Product Page")pvInit();else pvStop()}
 function showPage(name){paint(name);view("page")}
+function copyValue(value){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(value).then(function(){toast("Copied "+value)}).catch(function(){toast("Clipboard access is unavailable")});
+  return;
+ }
+ var field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");field.style.position="absolute";field.style.left="-9999px";document.body.appendChild(field);field.select();
+ var ok=false;try{ok=document.execCommand("copy")}catch(e){}field.remove();toast(ok?"Copied "+value:"Clipboard access is unavailable");
+}
 function act(a,arg,el){
  if(a==="qty"){cart[arg]=(cart[arg]||0)+(+el.dataset.d);if(cart[arg]<1)delete cart[arg];upd();paint(curPage)}
  else if(a==="rm"){delete cart[arg];upd();paint(curPage)}
  else if(a==="pq"){var q=$("#pq");q.textContent=Math.max(1,+q.textContent+ +el.dataset.d)}
  else if(a==="buy"){addCart(arg,+$("#pq").textContent)}
  else if(a==="wlt"){wl[arg]=!wl[arg];upd();el.textContent=wl[arg]?"Saved ♥":"Save to wishlist";toast(wl[arg]?"Saved to wishlist":"Removed from wishlist")}
- else if(a==="copy"){try{navigator.clipboard.writeText(arg)}catch(x){}toast("Code "+arg+" copied")}
- else if(a==="cpn"){var c=($("#cpn").value||"").trim().toUpperCase();if(!COUPONS.some(function(k){return k[0]===c})){toast("That code isn’t valid");return}coupon=c;paint(curPage);toast("Coupon "+c+" applied")}
+ else if(a==="copy"){copyValue(arg)}
+ else if(a==="cpn"){var c=($("#cpn").value||"").trim().toUpperCase();if(!COUPONS.some(function(k){return k[0]===c})){toast("That preview code isn't recognised");return}coupon=c;paint(curPage);toast("Preview code "+c+" applied")}
  else if(a==="cpnx"){coupon="";paint(curPage)}
- else if(a==="checkout"){toast("Checkout isn’t part of this preview")}
+ else if(a==="checkout"){toast("Checkout is not connected in this preview yet.")}
  else if(a==="theme"){theme=arg;if(arg==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",arg);paint(curPage)}
- else if(a==="save"){toast("Settings saved")}
- else if(a==="tab"){acctTab=arg;paint("Account Page")}
- else if(a==="signin"||a==="signup"){var em=$(a==="signin"?"#ae":"#re").value.trim(),pw=$(a==="signin"?"#ap":"#rp").value,nm=a==="signup"?$("#rn").value.trim():"";if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<4){toast("Enter a valid email and a password of 4+ characters");return}user=nm||em.split("@")[0];$("#userLbl").textContent=user;paint("Account Page");toast("Welcome, "+user)}
- else if(a==="eye"){var pi2=$("#"+arg);pi2.type=pi2.type==="password"?"text":"password";el.textContent=pi2.type==="password"?"Show":"Hide"}
- else if(a==="forgot"){toast("A reset link would be sent (sample)")}
- else if(a==="signout"){user=null;$("#userLbl").textContent="Sign in";paint("Account Page");toast("Signed out")}
- else if(a==="track"){var id=($("#oid").value||"").trim().toUpperCase(),m=/^FB-(\d{6})$/.exec(id);if(!m){$("#tres").innerHTML='<p class="err">Enter an order ID like FB-100234.</p>';return}var st=+m[1].slice(-1)%5,S=["Order placed","Packed at warehouse","Shipped","Out for delivery","Delivered"],D=["6 Dec","7 Dec","8 Dec","9 Dec","10 Dec"];$("#tres").innerHTML='<ul class="tl">'+S.map(function(s,i){return'<li class="'+(i<=st?"done":"")+'"><div><b>'+s+'</b><br><small>'+(i<=st?D[i]+", 2026":"Expected "+D[i])+'</small></div></li>'}).join("")+'</ul>'}
- else if(a==="contact"){if(!$("#f_name").value.trim()||!/^\S+@\S+\.\S+$/.test($("#f_email").value.trim())||!$("#f_msg").value.trim()){toast("Add your name, a valid email and a message");return}toast("Thanks, we’ll reply within one working day");paint(curPage)}
- else if(a==="bulk"){if(!$("#b_name").value.trim()||!$("#b_ph").value.trim()){toast("Add your name and phone number");return}toast("Quote request received");paint(curPage)}
- else if(a==="apply"){toast("Application started for "+arg)}
- else if(a==="dir"){toast("Directions to our "+arg+" store would open in Maps")}
+ else if(a==="save"){toast("Your appearance settings are saved in this browser.")}
+ else if(a==="contact"||a==="bulk"){toast("This enquiry form is not connected to the support team yet. No request was sent.")}
+ else if(a==="track"){toast("Live order tracking is not connected yet.")}
+ else if(a==="forgot"){toast("Password reset is not connected yet.")}
+ else if(a==="apply"){toast("Applications are not collected through this preview.")}
+ else if(a==="dir"){toast("Verified store directions are not available yet.")}
 }
 document.addEventListener("input",function(e){if(e.target.id==="sq")$("#slist").innerHTML=storeList(e.target.value)});
 upd();
@@ -534,8 +537,7 @@ if(t.closest("[data-qadd]")){addCart(qm.dataset.n,+q("#qn").textContent);qc();re
 if(t.closest("[data-qfull]")){var nm=qm.dataset.n;qc();showPage("Product Page: "+nm);return}
 if(b=t.closest("[data-pin]")){var bx=b.closest(".pin"),v=bx.querySelector("input").value.trim(),o=bx.querySelector(".pr"),p=byName(qm.hidden?cp().name:qm.dataset.n);
 if(!/^[1-9]\d{5}$/.test(v)){o.className="pr err";o.textContent="Enter a valid 6-digit PIN code.";return}
-var near=/^4[5-8]/.test(v),d=near?1+(+v.slice(-1)%2):3+(+v.slice(-2)%4),dt=new Date(Date.now()+d*864e5).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
-o.className="pr ok";o.textContent="Delivery by "+dt+(near?" · local dispatch":"")+" · "+(p&&p.price>=2999?"Free delivery":"Delivery fee ₹99")}},true);
+o.className="pr ok";o.textContent="PIN format accepted. Delivery availability and estimated date are confirmed before purchase."}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!qm.hidden)qc()});
 function bq(){var i=q("#mq"),p=cp();if(!i||!p)return;var n=Math.max(1,Math.min(500,+i.value||1)),d=n>=50?12:n>=25?8:n>=10?5:0,u=Math.round(p.price*(1-d/100)),f=function(x){return"₹"+x.toLocaleString("en-IN")};q("#mqo").innerHTML=(d?'<b class="ok">'+d+'% bulk discount</b> · ':"No bulk discount yet (from 10 units) · ")+f(u)+" each · total <b>"+f(u*n)+"</b>"+(d?" · you save "+f((p.price-u)*n):"")}
 document.addEventListener("input",function(e){if(e.target.id==="mq")bq()});
