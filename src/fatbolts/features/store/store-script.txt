@@ -240,7 +240,7 @@ PVV["Maintenance & Lubricants"]=["Size",[["Single",1]]];
 var PVF={};
 var PVW={};
 var PVN=["Front view","Angled view","Close-up detail","Top-down detail","Range comparison","Dimension diagram","What\u2019s in the box","Retail pack"],PVBG=["#f5f3ee","#efece5","#faf9f6","#e9e5dc","#f2efe9","#ece8e0","#f7f5f0","#e6e2d8"],PV=null,pvIO=null,LB={i:0,z:1,x:0,y:0},lbPtr=new Map(),lbPinch=null,lbMoved=0;
-function pvVars(p){return p.recommended?[["Standard",1]]:PVV[p.cat][1]}
+function pvVars(p){return p.variants||[["Standard",1]]}
 function pvDef(p){var V=pvVars(p);for(var i=0;i<V.length;i++)if(V[i][0]==="Standard")return i;return 0}
 function pvHex(cx,cy,R){var a=[];for(var i=0;i<6;i++){var t=(30+60*i)*Math.PI/180;a.push((cx+R*Math.cos(t)).toFixed(1)+","+(cy+R*Math.sin(t)).toFixed(1))}return a.join(" ")}
 function pvArt(p,sel,v,id){
@@ -276,7 +276,7 @@ PG["Product Page"]=function(n){
  reviewLine+
  '<div class="pv-price"><span class="pv-now" id="pvnow"></span><s id="pvwas"></s><span class="pv-tag" id="pvtag"></span></div>'+
  stockLine+'<p class="pv-desc">'+esc(description)+'</p>'+
- '<div class="pv-opt"><div class="pv-lbl">'+(p.variantLabel||PVV[p.cat][0])+': <span id="pvcn"></span></div><div class="pv-row" id="pvopts"></div></div>'+
+ '<div class="pv-opt"><div class="pv-lbl">'+(p.variantLabel||"Option")+': <span id="pvcn"></span></div><div class="pv-row" id="pvopts"></div></div>'+
  '<div class="pv-opt"><div class="pv-lbl">Quantity</div><div class="qty"><button data-pv="q" data-d="-1" aria-label="Decrease quantity">−</button><span id="pvq">1</span><button data-pv="q" data-d="1" aria-label="Increase quantity">+</button></div></div>'+
  '<button class="btn pv-add" id="pvadd" data-pv="add"'+(p.stock===0?' disabled':'')+'>'+(p.stock===0?'Out of stock':'Add to cart')+'</button><button class="btn ghost pv-fav" id="pvwish" data-pv="wish"></button><div class="pv-total" id="pvtotal"></div>'+
  '<div class="pv-trust"><span><svg><use href="#i-check"/></svg>Product details shown</span><span><svg><use href="#i-truck"/></svg>Delivery details at checkout</span><span><svg><use href="#i-support"/></svg>Need help? Contact us</span></div></div>'+
@@ -305,7 +305,7 @@ function pvRefresh(g){
  var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku=p.sku||"",
  ret="Return policy is not configured in this preview";
  $("#pvnow").textContent=inr(pr)+" / "+(p.unit||"Pc");$("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;$("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
- if($("#pvsku"))$("#pvsku").textContent=sku;$("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
+ $("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
  $("#pvopts").innerHTML=V.map(function(x,i){return'<button class="pv-chip" data-pv="opt" data-i="'+i+'" aria-pressed="'+(i===PV.sel)+'">'+esc(x[0])+'<small>'+inr(Math.round(p.price*x[1]))+'</small></button>'}).join("");
  var specRows=[];if(p.brand)specRows.push(["Brand",p.brand]);specRows.push(["Category",p.cat],["Type",p.sub],["Details",p.spec||p.sub],["Unit",p.unit||"Pc"],["Option",v[0]]);if(p.warranty)specRows.push(["Warranty",p.warranty]);specRows.push(["Returns",ret]);
  $("#pvspec").innerHTML=specRows.map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
