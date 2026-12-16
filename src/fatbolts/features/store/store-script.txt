@@ -20,11 +20,12 @@ function setCat(c,s){CAT=c;SUB=s;$("#catLbl").textContent=s||c||"All categories"
 // render
 function card(p){
  var off=Math.round((1-p.price/p.mrp)*100),ic=icon(p.cat),unit=p.unit||"Pc",
- photoClass=p.imageIndex!==undefined&&p.imageIndex!==null?" product-photo photo-"+p.imageIndex:"",
- photoRole=photoClass?' role="img" aria-label="'+esc(p.name)+'"':"",
- photoIcon=photoClass?"":'<svg><use href="#'+ic+'"/></svg>',
+ views=p.imageViews||[],
+ photo=views.length
+  ?'<div class="ph product-photo-wrap" data-page="Product Page: '+esc(p.name)+'"><div class="product-views '+(views.length>1?'pair':'single')+'">'+views.map(function(v){return'<span class="product-shot '+esc(v)+'" aria-hidden="true"></span>'}).join("")+'</div>'
+  :'<div class="ph" data-page="Product Page: '+esc(p.name)+'"><svg><use href="#'+ic+'"/></svg>',
  specs=p.spec||((p.brand?p.brand+" | ":"")+p.sub);
- return '<article class="card prod"><div class="ph'+photoClass+'" data-page="Product Page: '+esc(p.name)+'"'+photoRole+'>'+photoIcon+
+ return '<article class="card prod">'+photo+
  (off>=10?'<span class="tag">'+off+'% off</span>':'')+
  '<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div>'+
  '<div class="pb"><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3>'+
