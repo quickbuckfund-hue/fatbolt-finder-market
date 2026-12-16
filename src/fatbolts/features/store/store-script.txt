@@ -266,16 +266,17 @@ function pvGal(){
 }
 function pvRefresh(g){
  var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku="FB-"+(P.indexOf(p)+1001)+"-"+(PV.sel+1),
- ret=(p.cat==="Paints & Adhesives"||p.sub==="Sealants")?"Not returnable once opened":"7 days, unused and in original packaging";
+ ret=p.recommended?"Please contact us to confirm the return policy":(p.cat==="Paints & Adhesives"||p.sub==="Sealants")?"Not returnable once opened":"7 days, unused and in original packaging";
  $("#pvnow").textContent=inr(pr)+" / "+(p.unit||"Pc");$("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;$("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
  $("#pvsku").textContent=sku;$("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
  $("#pvopts").innerHTML=V.map(function(x,i){return'<button class="pv-chip" data-pv="opt" data-i="'+i+'" aria-pressed="'+(i===PV.sel)+'">'+esc(x[0])+'<small>'+inr(Math.round(p.price*x[1]))+'</small></button>'}).join("");
- $("#pvspec").innerHTML=[["Brand",p.brand],["Category",p.cat],["Type",p.sub],[PVV[p.cat][0],v[0]],["SKU",sku],["Warranty",PVW[p.cat]||"Not specified"],["Tax","GST included"],["Dispatch","Within 24 hours"],["Returns",ret]].map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
+ var specRows=[];if(p.brand)specRows.push(["Brand",p.brand]);specRows.push(["Category",p.cat],["Type",p.sub],["Details",p.spec||p.sub],["Unit",p.unit||"Pc"],["Option",v[0]],["SKU",sku]);if(PVW[p.cat])specRows.push(["Warranty",PVW[p.cat]]);specRows.push(["Returns",ret]);
+ $("#pvspec").innerHTML=specRows.map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
  $("#pvbn").textContent=p.name;$("#pvbs").textContent=v[0]+" · "+inr(pr);
  pvWishUI();if(g)pvGal();
 }
 function pvWishUI(){var b=$("#pvwish"),on=!!wl[PV.p.name];b.textContent=on?"Saved to wishlist ♥":"Save to wishlist";b.classList.toggle("on",on)}
-function pvAdd(){var p=PV.p;if(!p.stock){toast("Out of stock");return}var v=pvVars(p)[PV.sel];addCart(v[0]==="Standard"?p.name:p.name+"||"+v[0],PV.qty)}
+function pvAdd(){var p=PV.p;if(p.stock===0){toast("Out of stock");return}var v=pvVars(p)[PV.sel];addCart(v[0]==="Standard"?p.name:p.name+"||"+v[0],PV.qty)}
 function pvClick(e){
  var t=e.target.closest("[data-pv],[data-pvi]");if(!t||!PV)return;
  if(t.dataset.pvi!==undefined){PV.cur=+t.dataset.pvi;pvGal();return}
