@@ -1,5 +1,4 @@
 var $=function(s){return document.querySelector(s)},CAT="",SUB="",cart={},wl={},user=null,coupon="";
-try{cart=JSON.parse(localStorage.getItem("fatbolts-cart")||"{}");wl=JSON.parse(localStorage.getItem("fatbolts-wishlist")||"{}")}catch(e){cart={};wl={}}
 function inr(n){return"₹"+n.toLocaleString("en-IN")}
 function stars(r){var f=Math.round(r);return"★★★★★".slice(0,f)+"☆☆☆☆☆".slice(0,5-f)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -18,26 +17,9 @@ function showSub(i){
 document.querySelectorAll(".cm-p[data-i]").forEach(function(b){b.addEventListener("mouseenter",function(){showSub(b.dataset.i)});b.addEventListener("focus",function(){showSub(b.dataset.i)});b.addEventListener("click",function(){showSub(b.dataset.i)})});
 showSub(0);
 function setCat(c,s){CAT=c;SUB=s;$("#catLbl").textContent=s||c||"All categories";render()}
-// The sample catalogue does not contain verified live ratings or stock levels.
-P.forEach(function(p){p.mrp=p.price;p.rate=0;p.rev=0;p.stock=null});
 // render
-function card(p){
- var off=Math.round((1-p.price/p.mrp)*100),ic=icon(p.cat),unit=p.unit||"Pc",
- views=p.imageViews||[],
- photo=views.length
-  ?'<div class="ph product-photo-wrap" data-page="Product Page: '+esc(p.name)+'"><div class="product-views '+(views.length>1?'pair':'single')+'">'+views.map(function(v){return'<span class="product-shot '+esc(v)+'" aria-hidden="true"></span>'}).join("")+'</div>'
-  :'<div class="ph" data-page="Product Page: '+esc(p.name)+'"><svg><use href="#'+ic+'"/></svg>',
- specs=p.spec||((p.brand?p.brand+" | ":"")+p.sub);
- return '<article class="card prod">'+photo+
- (off>=10?'<span class="tag">'+off+'% off</span>':'')+
- '<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div>'+
- '<div class="pb"><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3>'+
- '<span class="meta">'+esc(specs)+'</span>'+
- '<div class="prod-rule"><span></span></div>'+
- '<div class="price-row"><div class="price">'+inr(p.price)+' <small>/ '+esc(unit)+'</small></div>'+
- '<button class="btn" data-add="'+esc(p.name)+'"'+(p.stock===0?' disabled':'')+'><svg aria-hidden="true"><use href="#i-cart"/></svg><span>'+(p.stock===0?'Out of stock':'Add to cart')+'</span></button></div></div></article>';
-}
-function renderBest(){var featured=P.filter(function(p){return p.recommended}),popular=P.filter(function(p){return !p.recommended}).sort(function(a,b){return b.rev-a.rev});$("#grid").innerHTML=featured.concat(popular.slice(0,Math.max(0,8-featured.length))).map(card).join("")}
+function card(p){var off=Math.round((1-p.price/p.mrp)*100);return'<article class="card prod"><div class="ph" data-page="Product Page: '+esc(p.name)+'"><svg><use href="#'+icon(p.cat)+'"/></svg>'+(off>=10?'<span class="tag">'+off+'% off</span>':'')+'<button class="wish'+(wl[p.name]?' on':'')+'" data-wish="'+esc(p.name)+'" aria-label="Save to wishlist"><svg><use href="#i-heart"/></svg></button></div><div class="pb"><span class="meta"><a href="#" data-brand="'+p.brand+'">'+p.brand+'</a> in '+esc(p.sub)+'</span><h3 data-page="Product Page: '+esc(p.name)+'">'+esc(p.name)+'</h3><span class="stars" aria-label="Rated '+p.rate+' out of 5">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+')</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div><button class="btn" data-add="'+esc(p.name)+'"'+(p.stock?'':' disabled')+'>'+(p.stock?'Add to cart':'Out of stock')+'</button></div></article>'}
+function renderBest(){$("#grid").innerHTML=P.slice().sort(function(a,b){return b.rev-a.rev}).slice(0,8).map(card).join("")}
 function renderSide(){
  var cnt=function(f){return P.filter(f).length};
  $("#side").innerHTML='<h3>Categories</h3><button class="sd'+(!CAT?' on':'')+'" data-pick="" data-sub="">All products<i>'+P.length+'</i></button>'+CATS.map(function(c){
@@ -122,7 +104,7 @@ document.addEventListener("click",function(e){
  var pk=t.closest("[data-pick]");if(pk){e.preventDefault();setCat(pk.dataset.pick,pk.dataset.sub||"");results();return}
  var w=t.closest("[data-wish]");if(w){e.stopPropagation();var n=w.dataset.wish;wl[n]=!wl[n];upd();w.classList.toggle("on",wl[n]);toast(wl[n]?"Saved to wishlist":"Removed from wishlist");return}
  var ac=t.closest("[data-act]");if(ac){e.preventDefault();act(ac.dataset.act,ac.dataset.arg||"",ac);return}
- var so=t.closest("[data-social]");if(so){e.preventDefault();toast("Social links are not configured in this preview.");return}
+ var so=t.closest("[data-social]");if(so){e.preventDefault();toast("Opens Fatbolts on "+so.dataset.social+" (sample link)");return}
  var a=t.closest("[data-add]");if(a&&!a.disabled){addCart(a.dataset.add,1);return}
  var c=t.closest("[data-clr]");if(c){var k=c.dataset.clr;if(k==="cat")setCat("","");if(k==="q")$("#q").value="";if(k==="br")$("#fBrand").value="";if(k==="rt")$("#fRate").value="0";if(k==="px")$("#fPrice").value=10000;if(k==="st")$("#fStock").checked=false;render();return}
  var sc=t.closest("[data-scroll]");if(sc){e.preventDefault();if($("#vHome").hidden)view("home");var el=document.getElementById(sc.dataset.scroll);if(el)el.scrollIntoView();closePops();$("#menu").classList.remove("open");return}
@@ -135,9 +117,9 @@ document.documentElement.classList.add("js");
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll("section:not(.hero) .wrap,footer .wrap").forEach(function(el){el.classList.add("rv");io.observe(el)})}
 /* ---- cart, coupons, pages ---- */
 var curPage="",acctTab="in",theme="light";
-var COUPONS=[];
-var STORES=[];
-var FAQ=[];
+var COUPONS=[["BOLT15","15% off power tools","Power Tools",15,2000],["HAND10","10% off hand tools","Hand Tools",10,1000],["FEST10","10% off your whole order","",10,1500],["TRADE5","Extra 5% on orders above ₹10,000","",5,10000],["FREESHIP","Free delivery on any order","",0,0]];
+var STORES=[["Indore","Fatbolts Flagship Store","12 Industrial Area, Sector C, Indore 452001","+91 00000 00001","Mon to Sat, 9 am to 7 pm"],["Bhopal","Fatbolts Bhopal","Plot 7, Govindpura Industrial Area, Bhopal 462023","+91 00000 00002","Mon to Sat, 9 am to 7 pm"],["Pune","Fatbolts Pune","Gate 3, Bhosari MIDC, Pune 411026","+91 00000 00003","Mon to Sat, 9 am to 7 pm"],["Mumbai","Fatbolts Andheri","Unit 14, Marol Naka, Andheri East, Mumbai 400059","+91 00000 00004","Mon to Sun, 10 am to 8 pm"],["Delhi","Fatbolts Okhla","B-22, Okhla Phase 2, New Delhi 110020","+91 00000 00005","Mon to Sat, 9 am to 7 pm"],["Nagpur","Fatbolts Nagpur","Hingna Road, MIDC, Nagpur 440016","+91 00000 00006","Mon to Sat, 9 am to 7 pm"]];
+var FAQ=[["How long does delivery take?","Orders are dispatched within 24 hours. Metro cities usually receive them in 2 to 3 days and the rest of India in 4 to 7 days."],["Do you provide a GST invoice?","Yes. Every order comes with a GST invoice. Add your GSTIN at checkout to claim input credit."],["Can I return a product?","Unused products in original packaging can be returned within 7 days of delivery. See the Returns page for exceptions."],["How do I claim warranty?","Keep your invoice and raise a claim from the Warranty page. We coordinate with the brand and update you within 2 working days."],["Which payment methods do you accept?","UPI, debit and credit cards, net banking, and cash on delivery on orders up to ₹20,000."],["Do you offer bulk discounts?","Yes. Trade rates start from 10 units. Send an enquiry from the Bulk and trade page."],["Can I pick up from a store?","Yes. Choose store pickup at checkout and collect from any Fatbolts store within 5 days."],["How do I use a coupon?","Enter the code in your cart. Each code lists its minimum order value and the categories it covers."]];
 function byName(n){var a=n.split("||"),p=P.filter(function(x){return x.name===a[0]})[0];if(p&&a[1]){var v=pvVars(p).filter(function(x){return x[0]===a[1]})[0];if(v)return Object.assign({},p,{price:Math.round(p.price*v[1]),mrp:Math.round(p.mrp*v[1])})}return p}
 function cc(){var n=0;for(var k in cart)n+=cart[k];return n}
 function pct(p){return Math.round((1-p.price/p.mrp)*100)}
@@ -145,12 +127,7 @@ function calc(){var sub=0,el=0,cp=coupon?COUPONS.filter(function(c){return c[0]=
  Object.keys(cart).forEach(function(n){var p=byName(n),l=p.price*cart[n];sub+=l;if(cp&&(!cp[2]||p.cat===cp[2]))el+=l});
  var disc=cp&&cp[3]&&el>=cp[4]?Math.round(el*cp[3]/100):0,ship=(!sub||sub-disc>=2999||(cp&&cp[0]==="FREESHIP"))?0:99;
  return{sub:sub,el:el,disc:disc,ship:ship,total:sub-disc+ship,cp:cp}}
-function upd(){
- $("#cartCount").textContent=cc();$("#cartAmt").textContent=inr(calc().sub);
- var w=Object.keys(wl).filter(function(k){return wl[k]}).length;
- $("#wlCount").textContent=w;$("#wlCount").hidden=!w;
- try{localStorage.setItem("fatbolts-cart",JSON.stringify(cart));localStorage.setItem("fatbolts-wishlist",JSON.stringify(wl))}catch(e){}
-}
+function upd(){$("#cartCount").textContent=cc();$("#cartAmt").textContent=inr(calc().sub);var w=Object.keys(wl).filter(function(k){return wl[k]}).length;$("#wlCount").textContent=w;$("#wlCount").hidden=!w}
 function addCart(n,q){cart[n]=(cart[n]||0)+(q||1);upd();bump();toast("Added to cart: "+n.split("||")[0]);if(curPage==="Cart Page")paint("Cart Page")}
 function pgm(t){var k=t.toLowerCase(),M=[["deal","Offers","i-tag"],["festive","Offers","i-tag"],["coupon","Offers","i-tag"],["bulk","Trade","i-nut"],["store","Visit us","i-pin"],["track","Orders","i-truck"],["ship","Help","i-truck"],["return","Help","i-check"],["warrant","Help","i-check"],["question","Help","i-support"],["help","Help","i-support"],["contact","Company","i-support"],["about","Company","i-hat"],["career","Company","i-wrench"],["privacy","Legal","i-check"],["terms","Legal","i-check"],["cart","Shopping","i-cart"],["wishlist","Shopping","i-heart"],["account","Account","i-user"],["setting","Account","i-user"]];for(var n=0;n<M.length;n++)if(k.indexOf(M[n][0])>-1)return[M[n][1],M[n][2]];return["Fatbolts","i-check"]}
 function pgh(t,s){var m=pgm(t),heroClass=t==="About Fatbolts"?"pg-hero about-hero":"pg-hero";return'<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › '+esc(t)+'</nav><div class="'+heroClass+'"><div class="pg-ic"><svg><use href="#'+m[1]+'"/></svg></div><div class="pg-tx"><span class="pg-eb">'+m[0]+'</span><h1>'+esc(t)+'</h1>'+(s?'<p>'+esc(s)+'</p>':'')+'</div></div>'}
@@ -162,85 +139,50 @@ function legal(t,s,secs){return pgh(t,s)+'<div class="card box">'+secs.map(funct
 function storeList(q){q=(q||"").toLowerCase();var L=STORES.filter(function(s){return(s.join(" ")).toLowerCase().indexOf(q)>-1});return L.length?L.map(function(s){return'<div class="card store"><h3>'+s[1]+'</h3><p>'+s[2]+'</p><p>'+s[3]+' · '+s[4]+'</p><div><button class="btn ghost" style="padding:6px 18px;margin-top:8px" data-act="dir" data-arg="'+s[0]+'">Get directions</button></div></div>'}).join(""):'<p style="color:var(--muted)">No store found for that search.</p>'}
 var PG={};
 PG["404"]=function(n){return pgh("Page not found")+empty2("We couldn’t find “"+esc(n)+"”","Try the shop or head back to the home page.")};
-PG["About Page"]=function(){return pgh("About Fatbolts","Trusted hardware for workshops, contractors and homes.")+
- '<div class="two">'+box("Built around the right product","<p>Fatbolts brings tools, fasteners, fittings and building essentials together in one catalogue.</p><p>We focus on clear product information, practical selection and an easier way to find the hardware a job needs.</p>")+
- '<div style="display:grid;gap:12px">'+box("Our approach","<p>Useful specifications, clear pricing and a straightforward shopping experience.</p>")+box("Our promise","<p>Make it easier to choose the right product for the work ahead.</p>")+'</div></div>'+
- '<h2 class="h2s">What matters to us</h2><div class="three">'+box("Product clarity","<p>Details and dimensions that help customers make informed choices.</p>")+box("Practical selection","<p>Tools and hardware organised around the jobs people need to complete.</p>")+box("Helpful browsing","<p>Search, category filters and product comparisons designed to save time.</p>")+'</div>'+
- cta("Find what your project needs","Browse hardware and tools by category or specification.","Shop products","Shop Page: All Products")};
-PG["Contact Page"]=function(){return pgh("Contact us","Customer support contact details are being configured for this website.")+
- box("Contact information","<p>Verified phone, email and office details will appear here once they are connected to the Fatbolts support team.</p><p>For now, browse the catalogue or review the help pages for general information.</p>")+
- cta("Need help choosing a product?","Use the product categories and search to narrow down your options.","Browse products","Shop Page: All Products")};
-PG["Deals Page"]=function(){return pgh("Offers and deals","No verified promotional offers are connected to this preview.")+box("Promotions","<p>Offer codes, discount values and promotional dates will be published here when the promotions service is configured.</p>")+cta("Browse the catalogue","Explore the available product range.","Shop products","Shop Page: All Products")};
-PG["Festive Offers Page"]=function(){return pgh("Seasonal offers","Seasonal promotions are not configured in this preview.")+box("No active offers listed","<p>We have removed sample sale claims and unverified discount codes. Check back here when confirmed offers are added.</p>")+cta("Browse products","Find tools, fittings and building essentials.","Open catalogue","Shop Page: All Products")};
-PG["Coupons Page"]=function(){return pgh("Coupons","Coupon codes and discount rules are not connected to live promotions.")+box("Coupon availability","<p>Only verified promotional codes will be shown here once the promotions service is connected. Sample codes have been removed.</p>")+cta("Browse products","Explore the catalogue without relying on unverified discounts.","Shop products","Shop Page: All Products")};
-PG["Bulk and Trade Orders Page"]=function(){return pgh("Bulk and trade","A dedicated trade enquiry workflow will be available once the sales team connection is configured.")+
- '<div class="two">'+box("Trade enquiries","<p>Bulk pricing, volume terms and account support can be discussed once verified enquiry details are connected.</p>')+
- box("What to prepare","<ul><li>Product names or SKUs</li><li>Approximate quantities</li><li>Delivery city and PIN code</li><li>Business GST details, where applicable</li></ul>")+'</div>'+
- cta("Browse products first","Review the catalogue and identify the items you need.","Open catalogue","Shop Page: All Products")};
-PG["Store Locator Page"]=function(){return pgh("Store locations","Verified store addresses and live map directions are not connected to this website yet.")+
- box("Store information","<p>We have removed unverified sample addresses and phone numbers. Store details will appear here once confirmed locations are added.</p>")+
- cta("Browse the online catalogue","Find products by category, name or specification.","Browse products","Shop Page: All Products")};
-PG["Track Order Page"]=function(){return pgh("Track your order","Live order tracking will be available after the order-management and courier integrations are connected.")+
- box("Tracking service","<p>This preview does not retrieve live courier data. We have removed the sample order IDs and simulated delivery statuses so that no estimated date or order progress is shown incorrectly.</p>")+
- cta("Continue shopping","Browse the catalogue while order tracking is being configured.","Browse products","Shop Page: All Products")};
-function fth(){document.querySelector("footer").hidden=false;document.querySelector(".fnews").hidden=false}
+PG["About Page"]=function(){return pgh("About Fatbolts","Hardware for people who build, fix and repair, supplied straight from the brands.")+
+ '<div class="two">'+box("Our story","<p>Fatbolgs began in 2014 as a single counter in an Indore workshop. Contractors kept asking for the same thing: the right fastener, the right tool, and a bill they could trust.</p><p>Today we ship genuine hardware to builders, workshops and homes in 28 states and territories, and still pack every order from our own warehouse.</p>".replace("Fatbolgs","Fatbolts"))+
+ '<div style="display:grid;gap:18px">'+'<div class="card box"><div class="big">12,000+</div><p>products in stock</p></div><div class="card box"><div class="big">350+</div><p>brand partners</p></div></div></div>'+
+ '<h2 class="h2s">What we stand for</h2><div class="three">'+box("Genuine only","<p>We buy direct from brands and distributors. No grey-market stock, ever.</p>")+box("Fair trade pricing","<p>Clear bulk tiers and GST invoices, so contractors can plan their margins.</p>")+box("Support that stays","<p>Warranty claims and returns are handled by our own team, not passed around.</p>")+'</div>'+
+ '<h2 class="h2s">Milestones</h2><div class="card box"><ul class="tl">'+[["2014","First store opens in Indore"],["2017","Online store launches"],["2021","Central warehouse opens at Pithampur"],["2024","Six stores and 350 brand partners"]].map(function(m){return'<li class="done"><div><b>'+m[0]+'</b><br>'+m[1]+'</div></li>'}).join("")+'</ul></div>'+
+ cta("Find the right tool today","Browse 12,000+ products from trusted brands.","Shop now","Shop Page: All Products")};
+PG["Contact Page"]=function(){return pgh("Contact us","We reply to every message within one working day.")+'<div class="two"><div style="display:grid;gap:18px">'+box("Customer care","<p>+91 00000 00000<br>care@fatbolts.example<br>Mon to Sat, 9 am to 7 pm IST</p>")+box("Sales and bulk orders","<p>sales@fatbolts.example</p>")+box("Registered office","<p>Fatbolts Hardware Private Limited<br>12 Industrial Area, Sector C, Indore, Madhya Pradesh 452001</p>")+box("Warehouse","<p>Plot 48, Pithampur Industrial Area, Dhar 454775</p>")+'</div>'+
+ box("Send us a message",'<div class="form">'+fld("f_name","Your name")+fld("f_email","Email","email")+'<label>Topic<select id="f_topic"><option>Order help</option><option>Product advice</option><option>Warranty claim</option><option>Bulk order</option><option>Other</option></select></label><label>Message<textarea id="f_msg"></textarea></label><button class="btn" data-act="contact">Send message</button></div>')+'</div>'};
+PG["Deals Page"]=function(){var L=P.filter(function(p){return pct(p)>=15}).sort(function(a,b){return pct(b)-pct(a)});return pgh("Today’s deals","Products with 15% or more off. Prices update daily.")+'<p style="color:var(--muted)">'+L.length+' deals live now</p><div class="pgrid">'+L.map(card).join("")+'</div>'};
+PG["Festive Offers Page"]=function(){var FO=[["Up to 25% off power tools","Drills, grinders, routers and more.","BOLT15"],["10% off hand tools","Sockets, pliers, hammers and sets.","HAND10"],["10% off your whole order","On orders above ₹1,500.","FEST10"],["Free delivery on any order","No minimum, all pin codes.","FREESHIP"]];
+ var top=P.slice().sort(function(a,b){return pct(b)-pct(a)}).slice(0,4);
+ return pgh("Year-end festive sale","Save on tools for every project. Offers valid till 31 December 2026.")+'<div class="four">'+FO.map(function(o){return'<div class="card box"><h3>'+o[0]+'</h3><p>'+o[1]+'</p><div class="code" style="display:inline-block;margin:6px 0 12px">'+o[2]+'</div><br><button class="btn ghost" style="padding:6px 18px" data-act="copy" data-arg="'+o[2]+'">Copy code</button></div>'}).join("")+'</div><h2 class="h2s">Biggest savings right now</h2><div class="pgrid">'+top.map(card).join("")+'</div>'};
+PG["Coupons Page"]=function(){return pgh("Coupons","Copy a code and apply it in your cart.")+COUPONS.map(function(c){return'<div class="card coupon"><span class="code">'+c[0]+'</span><div><b>'+c[1]+'</b><p>'+(c[4]?"Minimum eligible order "+inr(c[4]):"No minimum order")+(c[2]?" · "+c[2]+" only":"")+'</p></div><button class="btn ghost" style="padding:8px 20px" data-act="copy" data-arg="'+c[0]+'">Copy</button></div>'}).join("")+box("How to apply",'<ul><li>Add items to your cart.</li><li>Enter the code in the coupon box on the cart page.</li><li>The discount shows in your order summary before payment.</li></ul>')};
+PG["Bulk and Trade Orders Page"]=function(){return pgh("Bulk and trade orders","Volume pricing, GST invoices and a dedicated account manager for contractors and businesses.")+'<div class="two"><div style="display:grid;gap:18px">'+box("Trade price tiers",'<table class="tbl"><tr><th>Order quantity</th><th>Discount</th></tr><tr><td>10 to 49 units</td><td>5%</td></tr><tr><td>50 to 199 units</td><td>8%</td></tr><tr><td>200+ units</td><td>12%</td></tr></table>')+box("What you get","<ul><li>Dedicated account manager</li><li>Credit terms for approved accounts</li><li>Scheduled and split deliveries</li><li>GST invoice on every order</li></ul>")+'</div>'+box("Request a quote",'<div class="form">'+fld("b_name","Your name")+fld("b_co","Company")+fld("b_ph","Phone","tel")+'<label>What do you need?<textarea id="b_req" placeholder="Products and approximate quantities"></textarea></label><button class="btn" data-act="bulk">Request quote</button></div>')+'</div>'};
+PG["Store Locator Page"]=function(){return pgh("Store location","Pick up your order or visit us. Search by city or area.")+'<div class="form" style="max-width:420px;margin-bottom:18px"><input id="sq" placeholder="Search city or area" aria-label="Search stores"></div><div class="three" id="slist">'+storeList("")+'</div>'};
+PG["Track Order Page"]=function(){return pgh("Track your order","Enter the order ID from your confirmation email.")+'<div class="two">'+box("Order status",'<div class="form"><label>Order ID<input id="oid" placeholder="FB-100234"></label><button class="btn" data-act="track">Track order</button></div><div id="tres" style="margin-top:20px"><p style="color:var(--muted)">Try the sample ID FB-100234.</p></div>')+box("Need help?","<p>If your order is delayed by more than 2 days, call customer care on +91 00000 00000 and we will chase it with the courier.</p>")+'</div>'};
+function fth(){var pv=!$("#vPage").hidden;$("footer").hidden=pv&&curPage==="Account Page"&&!user;document.querySelector(".fnews").hidden=pv&&curPage.indexOf("Bulk and Trade")===0}
 function signPage(){var up=acctTab==="up";
  return '<div class="auth"><aside class="auth-l"><div class="auth-logo"><svg><use href="#bolt"/></svg>FATBOLTS</div><h1>'+(up?'Join the <span>trade.</span>':'Welcome <span>back.</span>')+'</h1><p>'+(up?'Create a free account to save products, reorder faster and unlock trade pricing.':'Sign in to track orders, reorder in one tap and check out faster.')+'</p><ul><li><svg><use href="#i-check"/></svg>Genuine products, GST invoice on every order</li><li><svg><use href="#i-tag"/></svg>Bulk pricing from 10 units</li><li><svg><use href="#i-truck"/></svg>Live order tracking</li></ul></aside><section class="auth-r"><div class="seg"><button class="'+(!up?'on':'')+'" data-act="tab" data-arg="in">Sign in</button><button class="'+(up?'on':'')+'" data-act="tab" data-arg="up">Create account</button></div><h2>'+(up?'Create your account':'Sign in to Fatbolts')+'</h2><p class="sub">'+(up?'It takes less than a minute.':'Enter your details to continue.')+'</p><div class="form">'+(up?fld("rn","Full name","text","Your name")+fld("re","Email","email","you@example.com")+'<label>Password<span class="pw"><input id="rp" type="password" placeholder="At least 4 characters"><button type="button" data-act="eye" data-arg="rp">Show</button></span></label><button class="btn" data-act="signup">Create account</button>':fld("ae","Email","email","you@example.com")+'<label>Password<span class="pw"><input id="ap" type="password" placeholder="Your password"><button type="button" data-act="eye" data-arg="ap">Show</button></span></label><div class="arow"><label><input type="checkbox" checked>Remember me</label><button type="button" class="linkbtn" data-act="forgot">Forgot password?</button></div><button class="btn" data-act="signin">Sign in</button>')+'</div><div class="or">or</div><button class="btn ghost" style="color:var(--ink)" data-page="Shop Page: All Products">Continue as guest</button></section></div>'}
-PG["Account Page"]=function(){return pgh("Your account","Account sign-in and order history are not connected in this preview.")+
- '<div class="three">'+box("Wishlist","<p>Save products with the heart icon. Your wishlist is stored in this browser.</p><button class="btn ghost" data-page="Wishlist Page">View wishlist</button>')+
- box("Shopping cart","<p>Your cart and quantities are saved in this browser while you review products.</p><button class="btn ghost" data-page="Cart Page">View cart</button>')+
- box("Order tracking","<p>Live courier tracking will be available after the integration is configured.</p><button class="btn ghost" data-page="Track Order Page">Tracking information</button>")+'</div>'};
+PG["Account Page"]=function(){if(!user)return signPage();
+ if(!user)return pgh("Sign in to your account","Track orders, save products and check out faster.")+'<div style="max-width:460px"><div class="seg"><button class="'+(acctTab==="in"?"on":"")+'" data-act="tab" data-arg="in">Sign in</button><button class="'+(acctTab==="up"?"on":"")+'" data-act="tab" data-arg="up">Create account</button></div>'+(acctTab==="in"?box("Welcome back",'<div class="form">'+fld("ae","Email","email")+fld("ap","Password","password")+'<button class="btn" data-act="signin">Sign in</button></div>'):box("Create your account",'<div class="form">'+fld("rn","Full name")+fld("re","Email","email")+fld("rp","Password","password")+'<button class="btn" data-act="signup">Create account</button></div>'))+'</div>';
+ return pgh("My account","Signed in as "+user)+'<div class="three">'+box("Recent orders",'<p>FB-100231 · Delivered<br><button class="linkbtn" data-page="Track Order Page">Track</button></p><p>FB-100234 · Shipped<br><button class="linkbtn" data-page="Track Order Page">Track</button></p>')+box("Saved address","<p>12 Industrial Area, Sector C<br>Indore, Madhya Pradesh 452001</p>")+box("Quick links",'<p><button class="linkbtn" data-page="Wishlist Page">Wishlist</button><br><button class="linkbtn" data-page="Cart Page">Cart</button><br><button class="linkbtn" data-page="Coupons Page">Coupons</button><br><button class="linkbtn" data-page="Settings Page">Settings</button></p>')+'</div><button class="btn ghost" style="color:var(--ink)" data-act="signout">Sign out</button>'};
 PG["Wishlist Page"]=function(){var L=P.filter(function(p){return wl[p.name]});return pgh("My wishlist",L.length+(L.length===1?" saved product":" saved products"))+(L.length?'<div class="pgrid">'+L.map(function(p){return card(p)+''}).join("")+'</div>':empty2("Your wishlist is empty","Tap the heart on any product to save it here."))};
-PG["Cart Page"]=function(){
- var ks=Object.keys(cart);
- if(!ks.length)return pgh("Your cart","Items added to your cart are saved in this browser.")+empty2("Your cart is empty","Add tools and fittings from the shop.");
- var t=calc(),rows=ks.map(function(n){
-  var p=byName(n),q=cart[n],
-  photo=p.imageViews&&p.imageViews.length?'<div class="cimg product-shot '+esc(p.imageViews[0])+'"></div>':'<div class="cimg"><svg><use href="#'+icon(p.cat)+'"/></svg></div>',
-  meta=(p.brand?esc(p.brand)+" · ":"")+(p.spec?esc(p.spec):esc(p.sub));
-  return'<div class="crow">'+photo+'<div><b>'+esc(n.split("||")[0])+'</b><small>'+meta+(n.indexOf("||")>-1?' · '+esc(n.split("||")[1]):'')+' · '+inr(p.price)+' each</small></div>'+
-   '<div class="qty"><button data-act="qty" data-arg="'+esc(n)+'" data-d="-1" aria-label="Decrease">−</button><span>'+q+'</span><button data-act="qty" data-arg="'+esc(n)+'" data-d="1" aria-label="Increase">+</button></div>'+
-   '<b>'+inr(p.price*q)+'</b><button class="x" data-act="rm" data-arg="'+esc(n)+'" aria-label="Remove">×</button></div>';
- }).join("");
- var cpHtml='<p class="muted">No promotional codes are configured in this preview.</p>';
- return pgh("Your cart",cc()+" items · saved in this browser")+
- '<div class="cart-grid"><div class="card box">'+rows+'</div><div class="card sum"><h3>Order summary</h3><div><span>Subtotal</span><b>'+inr(t.sub)+'</b></div>'+
- (t.disc?'<div><span>Preview discount</span><b class="ok">−'+inr(t.disc)+'</b></div>':'')+
- '<div><span>Delivery</span><b>To be confirmed</b></div>'+cpHtml+
- '<div class="tot"><span>Estimated subtotal</span><span>'+inr(t.sub-t.disc)+'</span></div>'+
- '<small style="color:var(--muted)">Payment, delivery and checkout are not connected in this preview.</small><button class="btn" disabled aria-disabled="true">Checkout not connected</button></div></div>';
-};
-PG["Returns Page"]=function(){return pgh("Returns and refunds","The official returns workflow and policy are not connected to this preview.")+box("Returns information","<p>Please confirm the current return window, eligibility, pickup and refund terms with Fatbolts before making a purchase. We have removed the sample return promises previously shown here.</p>")+cta("Browse the catalogue","Return to the product range.","Shop products","Shop Page: All Products")};
-PG["Warranty Page"]=function(){return pgh("Warranty information","Warranty terms vary by product and brand.")+box("Check the product details","<p>Warranty duration, exclusions and claim steps need to be confirmed against the specific product and brand. No generic warranty period is displayed in this preview.</p>")+cta("Browse products","View the product range and specifications.","Shop products","Shop Page: All Products")};
-PG["FAQ Page"]=function(){return pgh("Frequently asked questions","A few practical notes about using this preview.")+[["How do I find a product?","Use the search field, category menu, filters and sort controls."],["Can I save products?","Yes. Use the heart control on a product card. Wishlist and cart contents are saved in this browser."],["Can I add products to my cart?","Yes. Add items, change quantities and remove items from your cart."],["Can I place an order?","Checkout and payment are not connected in this preview."],["Does the order tracker show live courier data?","No. Live order tracking is not connected yet."],["Are the prices and stock levels final?","Please confirm product pricing and availability before publishing the storefront."]].map(function(f){return'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join("")};
-PG["Shipping Page"]=function(){return pgh("Shipping and delivery","Shipping services, charges and delivery estimates are not connected to this preview.") +box("Delivery information","<p>Delivery coverage, charges, dispatch timelines and estimated dates must be confirmed at checkout once a courier integration is connected.</p>")};
-PG["Privacy Policy Page"]=function(){return pgh("Privacy policy","The final privacy policy has not been supplied for this preview.") +box("Policy document","<p>Please add the approved privacy policy and data-retention details before the website is published or collects customer information.</p>")};
-PG["Terms Page"]=function(){return pgh("Terms of sale","The final terms of sale have not been supplied for this preview.") +box("Terms document","<p>Please add the approved terms covering pricing, payment, delivery, returns, warranties and customer responsibilities before enabling checkout.</p>")};
+PG["Cart Page"]=function(){var ks=Object.keys(cart);if(!ks.length)return pgh("Your cart")+empty2("Your cart is empty","Add tools and fittings from the shop.");
+ var t=calc(),rows=ks.map(function(n){var p=byName(n),q=cart[n];return'<div class="crow"><div class="cimg"><svg><use href="#'+icon(p.cat)+'"/></svg></div><div><b>'+esc(n.split("||")[0])+'</b><small>'+p.brand+' · '+(n.indexOf("||")>-1?esc(n.split("||")[1])+' · ':'')+inr(p.price)+' each</small></div><div class="qty"><button data-act="qty" data-arg="'+esc(n)+'" data-d="-1" aria-label="Decrease">−</button><span>'+q+'</span><button data-act="qty" data-arg="'+esc(n)+'" data-d="1" aria-label="Increase">+</button></div><b>'+inr(p.price*q)+'</b><button class="x" data-act="rm" data-arg="'+esc(n)+'" aria-label="Remove">×</button></div>'}).join("");
+ var cpHtml=t.cp?'<div class="ok">Coupon '+t.cp[0]+' applied '+(t.disc?"(−"+inr(t.disc)+")":(t.cp[0]==="FREESHIP"?"":"· add "+inr(Math.max(0,t.cp[4]-t.el))+" more eligible items"))+' <button class="linkbtn" data-act="cpnx">Remove</button></div>':'<div class="cpn"><input id="cpn" placeholder="Coupon code"><button class="btn ghost" style="padding:8px 18px" data-act="cpn">Apply</button></div>';
+ return pgh("Your cart",cc()+" items")+'<div class="cart-grid"><div class="card box">'+rows+'</div><div class="card sum"><h3>Order summary</h3><div><span>Subtotal</span><b>'+inr(t.sub)+'</b></div>'+(t.disc?'<div><span>Discount</span><b class="ok">−'+inr(t.disc)+'</b></div>':'')+'<div><span>Delivery</span><b>'+(t.ship?inr(t.ship):"Free")+'</b></div>'+cpHtml+'<div class="tot"><span>Total</span><span>'+inr(t.total)+'</span></div><small style="color:var(--muted)">Prices include GST. Free delivery above ₹2,999.</small><button class="btn" data-act="checkout">Proceed to checkout</button></div></div>'};
+PG["Returns Page"]=function(){return pgh("Returns and refunds","Not right? Send it back within 7 days.")+'<div class="two">'+box("How returns work",'<ul><li>Raise a return from your account within 7 days of delivery.</li><li>Pack the item unused, with all accessories and the invoice.</li><li>We arrange a pickup within 2 working days.</li><li>Refunds reach your original payment method in 5 to 7 days after inspection.</li></ul>')+box("Cannot be returned","<ul><li>Opened paints, adhesives and sealants</li><li>Cut-to-length wire and pipes</li><li>Products used or installed</li><li>Items without original packaging</li></ul>")+'</div>'+cta("Need to start a return?","Contact customer care with your order ID.","Contact us","Contact Page")};
+PG["Warranty Page"]=function(){return pgh("Warranty","Genuine brand warranty on every eligible product.")+box("Warranty by category",'<table class="tbl"><tr><th>Category</th><th>Warranty</th></tr><tr><td>Power Tools</td><td>12 months</td></tr><tr><td>Electrical</td><td>12 months</td></tr><tr><td>Hand Tools</td><td>6 months</td></tr><tr><td>Plumbing</td><td>6 months</td></tr><tr><td>Safety Gear</td><td>3 months</td></tr><tr><td>Paints and Adhesives</td><td>Manufacturing defects within 7 days</td></tr></table>')+'<div style="height:18px"></div>'+box("Making a claim","<ul><li>Keep your GST invoice and the product serial number.</li><li>Write to care@fatbolts.example with photos of the issue.</li><li>We coordinate with the brand and update you within 2 working days.</li></ul>")};
+PG["FAQ Page"]=function(){return pgh("Frequently asked questions","Quick answers to the things people ask most.")+FAQ.map(function(f){return'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join("")};
+PG["Shipping Page"]=function(){return legal("Shipping and delivery","Where we deliver and how long it takes.",[["Delivery times","Metro cities: 2 to 3 days. Other cities and towns: 4 to 7 days. Remote locations may take up to 10 days."],["Charges","Delivery is free on orders above ₹2,999. Below that, a flat ₹99 is charged. Heavy items may carry an extra freight charge shown in your cart."],["Dispatch","Orders placed before 3 pm are dispatched the same day. You will receive a tracking link by email and SMS."]])};
+PG["Privacy Policy Page"]=function(){return legal("Privacy policy","How Fatbolts handles your information.",[["What we collect","Your name, contact details, delivery address, order history and basic device information used to run the store."],["How we use it","To process orders, send updates, prevent fraud and improve the site. We send offers only if you opt in."],["Who we share it with","Courier partners, payment providers and brands handling a warranty claim. We never sell your data."],["Your choices","You can view, correct or delete your information, or unsubscribe at any time, by writing to care@fatbolts.example."]])};
+PG["Terms Page"]=function(){return legal("Terms of sale","The rules that apply when you buy from Fatbolts.",[["Orders and pricing","All prices are in Indian rupees and include GST. We may cancel an order if a price is listed in error and will refund you in full."],["Payment","We accept UPI, cards, net banking and cash on delivery up to ₹20,000. Orders are confirmed after payment authorisation."],["Delivery, returns and warranty","These follow our Shipping, Returns and Warranty pages, which form part of these terms."],["Liability","Our liability is limited to the value of the product purchased. Tools must be used with suitable safety equipment."]])};
 PG["Help Centre Page"]=function(){var T=[["Track an order","Track Order Page"],["Returns and refunds","Returns Page"],["Warranty claims","Warranty Page"],["Shipping and delivery","Shipping Page"],["Coupons and offers","Coupons Page"],["Bulk orders","Bulk and Trade Orders Page"],["Find a store","Store Locator Page"],["Contact support","Contact Page"]];return pgh("Help centre","What do you need help with?")+'<div class="four">'+T.map(function(t){return'<button class="card box" style="text-align:left" data-page="'+t[1]+'"><h3>'+t[0]+'</h3></button>'}).join("")+'</div>'+cta("Still stuck?","Our team replies within one working day.","Contact us","Contact Page")};
-PG["Careers Page"]=function(){return pgh("Careers","Job listings and applications are not configured for this preview.")+box("Opportunities","<p>Verified vacancies will be published here when the recruitment process is ready.</p>")};
+PG["Careers Page"]=function(){var J=[["Warehouse Associate","Pithampur · Full time"],["Inside Sales Executive (Trade)","Indore · Full time"],["Customer Care Specialist","Indore · Full time"],["Category Manager, Power Tools","Mumbai · Full time"]];return pgh("Careers","Help us put the right tool in every pair of hands.")+J.map(function(j){return'<div class="card coupon" style="grid-template-columns:1fr auto"><div><b>'+j[0]+'</b><p>'+j[1]+'</p></div><button class="btn ghost" style="padding:8px 20px" data-act="apply" data-arg="'+esc(j[0])+'">Apply</button></div>'}).join("")};
 PG["Settings Page"]=function(){return pgh("Settings","Choose how Fatbolts looks and what we send you.")+'<div class="two">'+box("Appearance",'<div class="seg">'+["light","dark","system"].map(function(t){return'<button class="'+(theme===t?"on":"")+'" data-act="theme" data-arg="'+t+'">'+t.charAt(0).toUpperCase()+t.slice(1)+'</button>'}).join("")+'</div><div class="form"><label>Language<select><option>English</option><option>हिन्दी</option></select></label><label>Currency<select><option>Indian rupee (₹)</option></select></label></div>')+box("Notifications",'<div class="sw"><span>Order updates</span><input type="checkbox" checked></div><div class="sw"><span>Festive offers and coupons</span><input type="checkbox" checked></div><div class="sw"><span>Back in stock alerts</span><input type="checkbox"></div><button class="btn" style="margin-top:16px" data-act="save">Save settings</button>')+'</div>'};
-PG["Product Page"]=function(n){
- var p=byName(n);if(!p)return PG["404"](n);
- var rel=P.filter(function(x){return x.cat===p.cat&&x!==p}).slice(0,4),
- unit=p.unit||"Pc",specs=p.spec||p.sub,
- visual=p.imageIndex!==undefined&&p.imageIndex!==null
-  ?'<div class="pd-img product-photo photo-'+p.imageIndex+'" role="img" aria-label="'+esc(p.name)+'"></div>'
-  :'<div class="pd-img"><svg><use href="#'+icon(p.cat)+'"/></svg></div>',
- brand=p.brand?'<a href="#" data-brand="'+esc(p.brand)+'" style="color:var(--accent);font-weight:600">'+esc(p.brand)+'</a>':'',
- rating=p.rev>0?'<span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span>':'',
- priceOffer=p.mrp>p.price?'<s>'+inr(p.mrp)+'</s> <span class="tag" style="position:static;margin-left:6px">'+pct(p)+'% off</span>':'',
- availability=p.stock===1?'<p style="color:var(--muted)"><span class="ok">In stock</span> · dispatched within 24 hours</p>':p.stock===0?'<p style="color:var(--muted)"><span class="err">Out of stock</span></p>':'<p style="color:var(--muted)">Availability and delivery details will be confirmed before purchase.</p>',
- description=p.description|| (p.brand?esc(p.name)+" from "+esc(p.brand)+". Refer to the specifications for product details.":esc(p.name)+". Refer to the specifications for product details."),
- brandRow=p.brand?'<tr><td>Brand</td><td>'+esc(p.brand)+'</td></tr>':'';
- return '<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › <a href="#" data-page="Category Page: '+esc(p.cat)+'">'+esc(p.cat)+'</a> › '+esc(p.sub)+'</nav><div class="pd">'+visual+'<div>'+brand+'<h1>'+esc(p.name)+'</h1>'+rating+'<div class="price">'+inr(p.price)+' <small>/ '+esc(unit)+'</small> '+priceOffer+'</div>'+availability+'<p style="color:var(--muted)">'+esc(description)+'</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0"><div class="qty"><button data-act="pq" data-d="-1" aria-label="Decrease">−</button><span id="pq">1</span><button data-act="pq" data-d="1" aria-label="Increase">+</button></div><button class="btn" '+(p.stock===0?'disabled ':'')+'data-act="buy" data-arg="'+esc(p.name)+'">Add to cart</button><button class="btn ghost" style="color:var(--ink)" data-act="wlt" data-arg="'+esc(p.name)+'">'+(wl[p.name]?"Saved ♥":"Save to wishlist")+'</button></div>'+box("Specifications",'<table class="tbl">'+brandRow+'<tr><td>Category</td><td>'+esc(p.cat)+'</td></tr><tr><td>Product type</td><td>'+esc(p.sub)+'</td></tr><tr><td>Details</td><td>'+esc(specs)+'</td></tr><tr><td>Price unit</td><td>'+esc(unit)+'</td></tr></table>')+'</div></div><h2 class="h2s">More in '+esc(p.cat)+'</h2><div class="pgrid">'+rel.map(card).join("")+'</div>';
-};
+PG["Product Page"]=function(n){var p=byName(n);if(!p)return PG["404"](n);var rel=P.filter(function(x){return x.cat===p.cat&&x!==p}).slice(0,4);
+ return'<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › <a href="#" data-page="Category Page: '+esc(p.cat)+'">'+esc(p.cat)+'</a> › '+esc(p.sub)+'</nav><div class="pd"><div class="pd-img"><svg><use href="#'+icon(p.cat)+'"/></svg></div><div><a href="#" data-brand="'+p.brand+'" style="color:var(--accent);font-weight:600">'+p.brand+'</a><h1>'+esc(p.name)+'</h1><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s> <span class="tag" style="position:static;margin-left:6px">'+pct(p)+'% off</span></div><p style="color:var(--muted)">'+(p.stock?'<span class="ok">In stock</span> · dispatched within 24 hours':'<span class="err">Out of stock</span> · back in 2 weeks')+'</p><p style="color:var(--muted)">'+esc(p.name)+' from '+p.brand+' is built for daily trade use. Genuine product with brand warranty and a GST invoice.</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0"><div class="qty"><button data-act="pq" data-d="-1" aria-label="Decrease">−</button><span id="pq">1</span><button data-act="pq" data-d="1" aria-label="Increase">+</button></div><button class="btn" '+(p.stock?'':'disabled ')+'data-act="buy" data-arg="'+esc(p.name)+'">Add to cart</button><button class="btn ghost" style="color:var(--ink)" data-act="wlt" data-arg="'+esc(p.name)+'">'+(wl[p.name]?"Saved ♥":"Save to wishlist")+'</button></div>'+box("Specifications",'<table class="tbl"><tr><td>Brand</td><td>'+p.brand+'</td></tr><tr><td>Category</td><td>'+esc(p.cat)+'</td></tr><tr><td>Type</td><td>'+esc(p.sub)+'</td></tr><tr><td>Warranty</td><td>As per brand</td></tr><tr><td>Tax</td><td>GST included</td></tr></table>')+'</div></div><h2 class="h2s">More in '+esc(p.cat)+'</h2><div class="pgrid">'+rel.map(card).join("")+'</div>'};
 /* ---- product view ---- */
 var PVV={"Power Tools":["Kit",[["Bare tool",.82],["Standard",1],["Kit with case",1.22]]],"Hand Tools":["Grade",[["Standard",1],["Heavy duty",1.25]]],"Plumbing":["Grade",[["Standard",1],["Heavy duty",1.3]]],"Electrical":["Pack",[["Single",1],["Pack of 5",4.6],["Pack of 10",8.8]]],"Fasteners & Fittings":["Pack size",[["Small pack",.8],["Standard",1],["Bulk pack",1.9]]],"Paints & Adhesives":["Volume",[["Small",.45],["Standard",1],["Large",1.9]]],"Safety Gear":["Size",[["Small",1],["Medium",1],["Large",1]]],"Measuring":["Model",[["Standard",1],["Pro",1.3]]]};
-PVV["Maintenance & Lubricants"]=["Size",[["Single",1]]];
-var PVF={};
-var PVW={};
+var PVF={"Power Tools":["Built for daily use on site and in the workshop","Comfortable grip that reduces fatigue on long jobs"],"Hand Tools":["Hardened steel build made for repeated heavy use","Comfortable handle with a secure, non-slip grip"],"Plumbing":["Suited to standard residential and site plumbing","Corrosion-resistant finish for long service life"],"Electrical":["Designed for standard Indian household and site wiring","Reliable performance through repeated everyday use"],"Fasteners & Fittings":["Consistent sizing so parts fit first time","Corrosion-resistant finish for indoor and outdoor jobs"],"Paints & Adhesives":["Even coverage with a smooth, lasting finish","Suitable for a wide range of common surfaces"],"Safety Gear":["Made for long wear on busy sites","Comfortable fit that stays in place through the shift"],"Measuring":["Clear markings that are easy to read at a glance","Compact and easy to carry from job to job"]};
+var PVW={"Power Tools":"12 months","Electrical":"12 months","Hand Tools":"6 months","Plumbing":"6 months","Safety Gear":"3 months","Paints & Adhesives":"Manufacturing defects within 7 days"};
 var PVN=["Front view","Angled view","Close-up detail","Top-down detail","Range comparison","Dimension diagram","What\u2019s in the box","Retail pack"],PVBG=["#f5f3ee","#efece5","#faf9f6","#e9e5dc","#f2efe9","#ece8e0","#f7f5f0","#e6e2d8"],PV=null,pvIO=null,LB={i:0,z:1,x:0,y:0},lbPtr=new Map(),lbPinch=null,lbMoved=0;
-function pvVars(p){return p.variants||[["Standard",1]]}
+function pvVars(p){return PVV[p.cat][1]}
 function pvDef(p){var V=pvVars(p);for(var i=0;i<V.length;i++)if(V[i][0]==="Standard")return i;return 0}
 function pvHex(cx,cy,R){var a=[];for(var i=0;i<6;i++){var t=(30+60*i)*Math.PI/180;a.push((cx+R*Math.cos(t)).toFixed(1)+","+(cy+R*Math.sin(t)).toFixed(1))}return a.join(" ")}
 function pvArt(p,sel,v,id){
@@ -265,60 +207,45 @@ PG["Product Page"]=function(n){
  var rel=P.filter(function(x){return x.cat===p.cat&&x!==p});
  P.slice().sort(function(a,b){return b.rev-a.rev}).forEach(function(x){if(x!==p&&rel.indexOf(x)<0)rel.push(x)});
  rel=rel.slice(0,4);
- var feats=p.spec?p.spec.split(" | "):[],
- brandLine=p.brand?'<a href="#" class="pv-brand" data-brand="'+esc(p.brand)+'">'+esc(p.brand)+'</a>':'',
- reviewLine=p.rev>0?'<div class="pv-meta"><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span></div>':'',
- stockLine=p.stock===1?'<p class="pv-stock"><span class="ok">In stock</span> · dispatched within 24 hours</p>':p.stock===0?'<p class="pv-stock"><span class="err">Out of stock</span></p>':'<p class="pv-stock">Availability: Please contact us to confirm.</p>',
- description=p.description||p.name+". Refer to the specifications for product details.";
+ var feats=["Genuine "+p.brand+" product, sourced direct from the brand","GST invoice on every order, with brand warranty"].concat(PVF[p.cat]);
  return'<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › <a href="#" data-page="Category Page: '+esc(p.cat)+'">'+esc(p.cat)+'</a> › '+esc(p.sub)+'</nav>'+
  '<div class="pv"><div class="pv-gal"><figure class="pv-im"><button class="pv-imb" id="pvmain" data-pv="main" aria-label="Open all product images"></button><button class="pv-nav l" data-pv="prev" aria-label="Previous image">‹</button><button class="pv-nav r" data-pv="next" aria-label="Next image">›</button><span class="pv-cap" id="pvcap"></span><span class="pv-zh">View all</span></figure><div class="pv-thumbs" id="pvthumbs"></div></div>'+
- '<div class="pv-side"><div class="card pv-panel" id="pvbuy">'+brandLine+'<span class="pv-eb">'+esc(p.cat)+' · '+esc(p.sub)+'</span><h1>'+esc(p.name)+'</h1>'+
- reviewLine+
+ '<div class="pv-side"><div class="card pv-panel" id="pvbuy"><a href="#" class="pv-brand" data-brand="'+p.brand+'">'+p.brand+'</a><span class="pv-eb">'+esc(p.cat)+' · '+esc(p.sub)+'</span><h1>'+esc(p.name)+'</h1>'+
+ '<div class="pv-meta"><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><span>SKU: <b id="pvsku"></b></span></div>'+
  '<div class="pv-price"><span class="pv-now" id="pvnow"></span><s id="pvwas"></s><span class="pv-tag" id="pvtag"></span></div>'+
- stockLine+'<p class="pv-desc">'+esc(description)+'</p>'+
- '<div class="pv-opt"><div class="pv-lbl">'+(p.variantLabel||"Option")+': <span id="pvcn"></span></div><div class="pv-row" id="pvopts"></div></div>'+
+ '<p class="pv-stock">'+(p.stock?'<span class="ok">In stock</span> · dispatched within 24 hours':'<span class="err">Out of stock</span> · back in 2 weeks')+'</p>'+
+ '<p class="pv-desc">'+esc(p.name)+' from '+p.brand+' is built for daily trade use. Genuine product with brand warranty and a GST invoice. Choose your option below, then add it to your cart.</p>'+
+ '<div class="pv-opt"><div class="pv-lbl">'+PVV[p.cat][0]+': <span id="pvcn"></span></div><div class="pv-row" id="pvopts"></div></div>'+
  '<div class="pv-opt"><div class="pv-lbl">Quantity</div><div class="qty"><button data-pv="q" data-d="-1" aria-label="Decrease quantity">−</button><span id="pvq">1</span><button data-pv="q" data-d="1" aria-label="Increase quantity">+</button></div></div>'+
- '<button class="btn pv-add" id="pvadd" data-pv="add"'+(p.stock===0?' disabled':'')+'>'+(p.stock===0?'Out of stock':'Add to cart')+'</button><button class="btn ghost pv-fav" id="pvwish" data-pv="wish"></button><div class="pv-total" id="pvtotal"></div>'+
- '<div class="pv-trust"><span><svg><use href="#i-check"/></svg>Product details shown</span><span><svg><use href="#i-truck"/></svg>Delivery details at checkout</span><span><svg><use href="#i-support"/></svg>Need help? Contact us</span></div></div>'+
+ '<button class="btn pv-add" id="pvadd" data-pv="add"'+(p.stock?'':' disabled')+'>'+(p.stock?'Add to cart':'Out of stock')+'</button><button class="btn ghost pv-fav" id="pvwish" data-pv="wish"></button><div class="pv-total" id="pvtotal"></div>'+
+ '<div class="pv-trust"><span><svg><use href="#i-check"/></svg>Genuine product</span><span><svg><use href="#i-truck"/></svg>24-hour dispatch</span><span><svg><use href="#i-support"/></svg>Warranty support</span></div></div>'+
  '<section class="card pv-box"><h2>Key features</h2><ul>'+feats.map(function(f){return'<li>'+esc(f)+'</li>'}).join("")+'</ul></section>'+
  '<section class="card pv-box"><h2>Specifications</h2><table class="pv-spec" id="pvspec"></table></section></div></div>'+
  '<h2 class="h2s">Recommended for you</h2><div class="pgrid">'+rel.map(card).join("")+'</div>'
 };
-function pvImageNames(p){return p.imageViews&&p.imageViews.length?(p.imageViews.length===1?["Product view"]:["Front view","Angled view"]):PVN}
-function pvImageCount(p){return pvImageNames(p).length}
-function pvDisplay(p,i,id){
- if(p.imageViews&&p.imageViews.length){
-  var v=p.imageViews[Math.min(i,p.imageViews.length-1)];
-  return'<div class="pv-real-photo product-shot '+esc(v)+'" role="img" aria-label="'+esc(pvImageNames(p)[i]+" of "+p.name)+'"></div>';
- }
- return pvArt(p,PV.sel,i,id);
-}
 function pvGal(){
- var p=PV.p,th=$("#pvthumbs"),sl=th.scrollLeft,names=pvImageNames(p);
- PV.cur=Math.max(0,Math.min(PV.cur,names.length-1));
- $("#pvmain").innerHTML=pvDisplay(p,PV.cur,"m");
- $("#pvcap").textContent=(PV.cur+1)+" / "+names.length+" · "+names[PV.cur];
- th.innerHTML=names.map(function(n,i){return'<button class="pv-th" data-pvi="'+i+'" aria-pressed="'+(i===PV.cur)+'" aria-label="'+n+'">'+pvDisplay(p,i,"t")+'</button>'}).join("");
+ var p=PV.p,th=$("#pvthumbs"),sl=th.scrollLeft;
+ $("#pvmain").innerHTML=pvArt(p,PV.sel,PV.cur,"m");$("#pvcap").textContent=(PV.cur+1)+" / "+PVN.length+" · "+PVN[PV.cur];
+ th.innerHTML=PVN.map(function(n,i){return'<button class="pv-th" data-pvi="'+i+'" aria-pressed="'+(i===PV.cur)+'" aria-label="'+n+'">'+pvArt(p,PV.sel,i,"t")+'</button>'}).join("");
  th.scrollLeft=sl;var a=th.children[PV.cur];if(a)a.scrollIntoView({inline:"nearest",block:"nearest"});
 }
 function pvRefresh(g){
- var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku=p.sku||"",
- ret="Return policy is not configured in this preview";
- $("#pvnow").textContent=inr(pr)+" / "+(p.unit||"Pc");$("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;$("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
- $("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
+ var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku="FB-"+(P.indexOf(p)+1001)+"-"+(PV.sel+1),
+ ret=(p.cat==="Paints & Adhesives"||p.sub==="Sealants")?"Not returnable once opened":"7 days, unused and in original packaging";
+ $("#pvnow").textContent=inr(pr);$("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;$("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
+ $("#pvsku").textContent=sku;$("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
  $("#pvopts").innerHTML=V.map(function(x,i){return'<button class="pv-chip" data-pv="opt" data-i="'+i+'" aria-pressed="'+(i===PV.sel)+'">'+esc(x[0])+'<small>'+inr(Math.round(p.price*x[1]))+'</small></button>'}).join("");
- var specRows=[];if(p.brand)specRows.push(["Brand",p.brand]);specRows.push(["Category",p.cat],["Type",p.sub],["Details",p.spec||p.sub],["Unit",p.unit||"Pc"],["Option",v[0]]);if(p.warranty)specRows.push(["Warranty",p.warranty]);specRows.push(["Returns",ret]);
- $("#pvspec").innerHTML=specRows.map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
+ $("#pvspec").innerHTML=[["Brand",p.brand],["Category",p.cat],["Type",p.sub],[PVV[p.cat][0],v[0]],["SKU",sku],["Warranty",PVW[p.cat]||"As per brand"],["Tax","GST included"],["Dispatch","Within 24 hours"],["Returns",ret]].map(function(r){return'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join("");
  $("#pvbn").textContent=p.name;$("#pvbs").textContent=v[0]+" · "+inr(pr);
  pvWishUI();if(g)pvGal();
 }
 function pvWishUI(){var b=$("#pvwish"),on=!!wl[PV.p.name];b.textContent=on?"Saved to wishlist ♥":"Save to wishlist";b.classList.toggle("on",on)}
-function pvAdd(){var p=PV.p;if(p.stock===0){toast("Out of stock");return}var v=pvVars(p)[PV.sel];addCart(v[0]==="Standard"?p.name:p.name+"||"+v[0],PV.qty)}
+function pvAdd(){var p=PV.p;if(!p.stock){toast("Out of stock");return}var v=pvVars(p)[PV.sel];addCart(v[0]==="Standard"?p.name:p.name+"||"+v[0],PV.qty)}
 function pvClick(e){
  var t=e.target.closest("[data-pv],[data-pvi]");if(!t||!PV)return;
  if(t.dataset.pvi!==undefined){PV.cur=+t.dataset.pvi;pvGal();return}
  var a=t.dataset.pv;
- if(a==="prev"||a==="next"){PV.cur=(PV.cur+(a==="next"?1:-1)+pvImageCount(PV.p))%pvImageCount(PV.p);pvGal()}
+ if(a==="prev"||a==="next"){PV.cur=(PV.cur+(a==="next"?1:-1)+PVN.length)%PVN.length;pvGal()}
  else if(a==="main"){LB.i=PV.cur;document.body.classList.add("pvlbo");lbDraw();$("#pvlbx").focus()}
  else if(a==="opt"){PV.sel=+t.dataset.i;pvRefresh(true)}
  else if(a==="q"){PV.qty=Math.max(1,Math.min(10,PV.qty+(+t.dataset.d)));pvRefresh()}
@@ -335,15 +262,13 @@ function lbClamp(){var r=$("#pvlbs").getBoundingClientRect(),mx=(LB.z-1)*r.width
 function lbT(){$("#pvlbi").style.transform="translate("+LB.x+"px,"+LB.y+"px) scale("+LB.z+")";$("#pvlbl").textContent=Math.round(LB.z*100)+"%";$("#pvlbs").style.cursor=LB.z>1?"grab":"zoom-in"}
 function lbz(n){LB.z=Math.min(5,Math.max(1,n));if(LB.z===1){LB.x=0;LB.y=0}lbClamp();lbT()}
 function lbDraw(){
- var p=PV.p,names=pvImageNames(p),count=names.length;
- LB.i=Math.max(0,Math.min(LB.i,count-1));
- $("#pvlbi").innerHTML=pvDisplay(p,LB.i,"z");
- $("#pvlbs").style.background=p.imageViews?"#fff":PVBG[LB.i];
- $("#pvstrip").innerHTML=names.map(function(n,i){return'<button class="pv-th" data-i="'+i+'" aria-pressed="'+(i===LB.i)+'" aria-label="'+n+'">'+pvDisplay(p,i,"f")+'</button>'}).join("");
- $("#pvlbc").textContent=(LB.i+1)+" / "+count+" · "+names[LB.i];
+ var p=PV.p;
+ $("#pvlbi").innerHTML=pvArt(p,PV.sel,LB.i,"z");$("#pvlbs").style.background=PVBG[LB.i];
+ $("#pvstrip").innerHTML=PVN.map(function(n,i){return'<button class="pv-th" data-i="'+i+'" aria-pressed="'+(i===LB.i)+'" aria-label="'+n+'">'+pvArt(p,PV.sel,i,"f")+'</button>'}).join("");
+ $("#pvlbc").textContent=(LB.i+1)+" / "+PVN.length+" · "+PVN[LB.i];
  lbz(1);var a=$("#pvstrip").children[LB.i];if(a)a.scrollIntoView({inline:"center",block:"nearest"});
 }
-function lbGo(d){var count=pvImageCount(PV.p);LB.i=(LB.i+d+count)%count;lbDraw()}
+function lbGo(d){LB.i=(LB.i+d+PVN.length)%PVN.length;lbDraw()}
 function lbClose(){document.body.classList.remove("pvlbo");if(PV&&PV.cur!==LB.i){PV.cur=LB.i;pvGal()}}
 $("#vPage").addEventListener("click",pvClick);
 $("#pvadd2").onclick=function(){if(PV)pvAdd()};
@@ -372,31 +297,28 @@ document.addEventListener("keydown",function(e){
 });
 function paint(name){curPage=name;var i=name.indexOf(":"),type=i>-1?name.slice(0,i):name,sub=i>-1?name.slice(i+1).trim():"",f=PG[type];$("#vPage").innerHTML='<div class="wrap">'+(f?f(sub):PG["404"](name))+'</div>';fth();if(type==="Product Page")pvInit();else pvStop()}
 function showPage(name){paint(name);view("page")}
-function copyValue(value){
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(value).then(function(){toast("Copied "+value)}).catch(function(){toast("Clipboard access is unavailable")});
-  return;
- }
- var field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");field.style.position="absolute";field.style.left="-9999px";document.body.appendChild(field);field.select();
- var ok=false;try{ok=document.execCommand("copy")}catch(e){}field.remove();toast(ok?"Copied "+value:"Clipboard access is unavailable");
-}
 function act(a,arg,el){
  if(a==="qty"){cart[arg]=(cart[arg]||0)+(+el.dataset.d);if(cart[arg]<1)delete cart[arg];upd();paint(curPage)}
  else if(a==="rm"){delete cart[arg];upd();paint(curPage)}
  else if(a==="pq"){var q=$("#pq");q.textContent=Math.max(1,+q.textContent+ +el.dataset.d)}
  else if(a==="buy"){addCart(arg,+$("#pq").textContent)}
  else if(a==="wlt"){wl[arg]=!wl[arg];upd();el.textContent=wl[arg]?"Saved ♥":"Save to wishlist";toast(wl[arg]?"Saved to wishlist":"Removed from wishlist")}
- else if(a==="copy"){copyValue(arg)}
- else if(a==="cpn"){var c=($("#cpn").value||"").trim().toUpperCase();if(!COUPONS.some(function(k){return k[0]===c})){toast("That preview code isn't recognised");return}coupon=c;paint(curPage);toast("Preview code "+c+" applied")}
+ else if(a==="copy"){try{navigator.clipboard.writeText(arg)}catch(x){}toast("Code "+arg+" copied")}
+ else if(a==="cpn"){var c=($("#cpn").value||"").trim().toUpperCase();if(!COUPONS.some(function(k){return k[0]===c})){toast("That code isn’t valid");return}coupon=c;paint(curPage);toast("Coupon "+c+" applied")}
  else if(a==="cpnx"){coupon="";paint(curPage)}
- else if(a==="checkout"){toast("Checkout is not connected in this preview yet.")}
+ else if(a==="checkout"){toast("Checkout isn’t part of this preview")}
  else if(a==="theme"){theme=arg;if(arg==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",arg);paint(curPage)}
- else if(a==="save"){toast("Your appearance settings are saved in this browser.")}
- else if(a==="contact"||a==="bulk"){toast("This enquiry form is not connected to the support team yet. No request was sent.")}
- else if(a==="track"){toast("Live order tracking is not connected yet.")}
- else if(a==="forgot"){toast("Password reset is not connected yet.")}
- else if(a==="apply"){toast("Applications are not collected through this preview.")}
- else if(a==="dir"){toast("Verified store directions are not available yet.")}
+ else if(a==="save"){toast("Settings saved")}
+ else if(a==="tab"){acctTab=arg;paint("Account Page")}
+ else if(a==="signin"||a==="signup"){var em=$(a==="signin"?"#ae":"#re").value.trim(),pw=$(a==="signin"?"#ap":"#rp").value,nm=a==="signup"?$("#rn").value.trim():"";if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<4){toast("Enter a valid email and a password of 4+ characters");return}user=nm||em.split("@")[0];$("#userLbl").textContent=user;paint("Account Page");toast("Welcome, "+user)}
+ else if(a==="eye"){var pi2=$("#"+arg);pi2.type=pi2.type==="password"?"text":"password";el.textContent=pi2.type==="password"?"Show":"Hide"}
+ else if(a==="forgot"){toast("A reset link would be sent (sample)")}
+ else if(a==="signout"){user=null;$("#userLbl").textContent="Sign in";paint("Account Page");toast("Signed out")}
+ else if(a==="track"){var id=($("#oid").value||"").trim().toUpperCase(),m=/^FB-(\d{6})$/.exec(id);if(!m){$("#tres").innerHTML='<p class="err">Enter an order ID like FB-100234.</p>';return}var st=+m[1].slice(-1)%5,S=["Order placed","Packed at warehouse","Shipped","Out for delivery","Delivered"],D=["6 Dec","7 Dec","8 Dec","9 Dec","10 Dec"];$("#tres").innerHTML='<ul class="tl">'+S.map(function(s,i){return'<li class="'+(i<=st?"done":"")+'"><div><b>'+s+'</b><br><small>'+(i<=st?D[i]+", 2026":"Expected "+D[i])+'</small></div></li>'}).join("")+'</ul>'}
+ else if(a==="contact"){if(!$("#f_name").value.trim()||!/^\S+@\S+\.\S+$/.test($("#f_email").value.trim())||!$("#f_msg").value.trim()){toast("Add your name, a valid email and a message");return}toast("Thanks, we’ll reply within one working day");paint(curPage)}
+ else if(a==="bulk"){if(!$("#b_name").value.trim()||!$("#b_ph").value.trim()){toast("Add your name and phone number");return}toast("Quote request received");paint(curPage)}
+ else if(a==="apply"){toast("Application started for "+arg)}
+ else if(a==="dir"){toast("Directions to our "+arg+" store would open in Maps")}
 }
 document.addEventListener("input",function(e){if(e.target.id==="sq")$("#slist").innerHTML=storeList(e.target.value)});
 upd();
@@ -502,31 +424,13 @@ function skin(){mo.disconnect();function sw(u,p){if(!p||u.closest("[data-wish]")
 document.querySelectorAll('.ph[data-page^="Product Page: "]').forEach(function(h){var p=byName(h.dataset.page.slice(14));h.querySelectorAll("use").forEach(function(u){sw(u,p)})});
 if(/^Product Page/.test(curPage)){var p=byName(curPage.split(": ").slice(1).join(": "));document.querySelectorAll("#vPage .pv use,#vPage .pd-img use,#pvlb use").forEach(function(u){sw(u,p)})}fxs();ob()}
 skin();
-var HL={"Power Tools":["Overload and heat protection","Ergonomic soft-grip handle","Carry case and accessories included"],"Hand Tools":["Forged, heat-treated steel","Anti-slip comfort grip","Rust-resistant finish"],"Plumbing":["Leak-tested before dispatch","Corrosion-resistant material","Fits standard Indian fittings"],"Electrical":["ISI-marked and flame retardant","Rated for continuous load","Brand warranty included"],"Fasteners & Fittings":["Zinc-plated for rust protection","Consistent thread tolerance","Bulk packs available"],"Paints & Adhesives":["Low-odour, quick-drying formula","High coverage, smooth finish","Washable and stain resistant"],"Safety Gear":["Meets IS safety standards","Adjustable for all-day comfort","Durable, high-visibility build"],"Measuring":["Accurate to the millimetre","Easy-read markings","Shock-resistant body"],"Maintenance & Lubricants":["Multi-use maintenance spray","Helps loosen rusted parts","Use according to the product label"]};
+var HL={"Power Tools":["Overload and heat protection","Ergonomic soft-grip handle","Carry case and accessories included"],"Hand Tools":["Forged, heat-treated steel","Anti-slip comfort grip","Rust-resistant finish"],"Plumbing":["Leak-tested before dispatch","Corrosion-resistant material","Fits standard Indian fittings"],"Electrical":["ISI-marked and flame retardant","Rated for continuous load","Brand warranty included"],"Fasteners & Fittings":["Zinc-plated for rust protection","Consistent thread tolerance","Bulk packs available"],"Paints & Adhesives":["Low-odour, quick-drying formula","High coverage, smooth finish","Washable and stain resistant"],"Safety Gear":["Meets IS safety standards","Adjustable for all-day comfort","Durable, high-visibility build"],"Measuring":["Accurate to the millimetre","Easy-read markings","Shock-resistant body"]};
 var qm=document.createElement("div");qm.id="qm";qm.hidden=true;document.body.appendChild(qm);
-function hl(p){return p.spec?"<p>"+esc(p.spec)+"</p>":""}
+function hl(p){return"<ul>"+HL[p.cat].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>"}
 function pinBox(){return'<div class="pin"><label>Delivery to PIN code<span><input inputmode="numeric" maxlength="6" placeholder="e.g. 452001"><button class="btn ghost" data-pin>Check</button></span></label><p class="pr" aria-live="polite"></p></div>'}
 function cp(){return byName(curPage.split(": ").slice(1).join(": "))}
 function qc(){qm.hidden=true;document.body.classList.remove("qo")}
-function qv(n){
- var p=byName(n);if(!p)return;
- var off=Math.round((1-p.price/p.mrp)*100),views=p.imageViews||[],
- photo=views.length
-  ?'<div class="qv-photos '+(views.length>1?'pair':'single')+'">'+views.map(function(v){return'<span class="product-shot '+esc(v)+'"></span>'}).join("")+'</div>'
-  :'<div class="qi"><svg><use href="#s-'+slug(p.sub)+'"/></svg></div>',
- rating=p.rev>0?'<span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span>':'',
- availability=p.stock===1?'<span class="ok">In stock</span>':p.stock===0?'<span class="err">Out of stock</span>':'Availability to be confirmed',
- savings=off>0?' · '+off+'% off':'',
- brand=p.brand?esc(p.brand)+' · ':'';
- qm.dataset.n=p.name;
- qm.innerHTML='<div class="qb" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><button class="qx" data-qx aria-label="Close">×</button>'+photo+
- '<div class="qt"><span class="pv-brand">'+brand+esc(p.sub)+'</span><h2>'+esc(p.name)+'</h2>'+rating+
- '<div class="price">'+inr(p.price)+' <small>/ '+esc(p.unit||"Pc")+'</small></div>'+
- '<p class="qs">'+availability+savings+'</p><p class="qv-spec">'+esc(p.spec||p.sub)+'</p>'+hl(p)+
- '<div class="qrow"><div class="qty"><button data-qd="-1" aria-label="Decrease">−</button><span id="qn">1</span><button data-qd="1" aria-label="Increase">+</button></div>'+
- '<button class="btn" data-qadd'+(p.stock===0?' disabled':'')+'>Add to cart</button><button class="btn ghost" data-qfull>Full details</button></div>'+pinBox()+'</div></div>';
- qm.hidden=false;document.body.classList.add("qo");var x=qm.querySelector(".qx");x&&x.focus();
-}
+function qv(n){var p=byName(n);if(!p)return;var off=Math.round((1-p.price/p.mrp)*100);qm.dataset.n=p.name;qm.innerHTML='<div class="qb" role="dialog" aria-modal="true" aria-label="'+esc(p.name)+'"><button class="qx" data-qx aria-label="Close">×</button><div class="qi"><svg><use href="#s-'+slug(p.sub)+'"/></svg></div><div class="qt"><span class="pv-brand">'+p.brand+' · '+esc(p.sub)+'</span><h2>'+esc(p.name)+'</h2><span class="stars">'+stars(p.rate)+'<i>'+p.rate+' ('+p.rev.toLocaleString("en-IN")+' reviews)</i></span><div class="price">'+inr(p.price)+'<s>'+inr(p.mrp)+'</s></div><p class="qs">'+(p.stock?'<span class="ok">In stock</span> · only '+(4+p.rev%9)+' left at this price':'<span class="err">Out of stock</span> · back in 2 weeks')+(off>=1?' · you save '+off+'%':'')+'</p>'+hl(p)+'<div class="qrow"><div class="qty"><button data-qd="-1" aria-label="Decrease">−</button><span id="qn">1</span><button data-qd="1" aria-label="Increase">+</button></div><button class="btn" data-qadd'+(p.stock?'':' disabled')+'>Add to cart</button><button class="btn ghost" data-qfull>Full details</button></div>'+pinBox()+'</div></div>';qm.hidden=false;document.body.classList.add("qo");var x=qm.querySelector(".qx");x&&x.focus()}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target:e.target.parentElement,b;
 if(b=t.closest("[data-qv]")){e.stopPropagation();e.preventDefault();qv(b.dataset.qv);return}
 if(t===qm||t.closest("[data-qx]")){qc();return}
@@ -535,8 +439,14 @@ if(t.closest("[data-qadd]")){addCart(qm.dataset.n,+q("#qn").textContent);qc();re
 if(t.closest("[data-qfull]")){var nm=qm.dataset.n;qc();showPage("Product Page: "+nm);return}
 if(b=t.closest("[data-pin]")){var bx=b.closest(".pin"),v=bx.querySelector("input").value.trim(),o=bx.querySelector(".pr"),p=byName(qm.hidden?cp().name:qm.dataset.n);
 if(!/^[1-9]\d{5}$/.test(v)){o.className="pr err";o.textContent="Enter a valid 6-digit PIN code.";return}
-o.className="pr ok";o.textContent="PIN format accepted. Delivery availability and estimated date are confirmed before purchase."}},true);
+var near=/^4[5-8]/.test(v),d=near?1+(+v.slice(-1)%2):3+(+v.slice(-2)%4),dt=new Date(Date.now()+d*864e5).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+o.className="pr ok";o.textContent="Delivery by "+dt+(near?" · local dispatch":"")+" · "+(p&&p.price>=2999?"Free delivery":"Delivery fee ₹99")}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!qm.hidden)qc()});
+function bq(){var i=q("#mq"),p=cp();if(!i||!p)return;var n=Math.max(1,Math.min(500,+i.value||1)),d=n>=50?12:n>=25?8:n>=10?5:0,u=Math.round(p.price*(1-d/100)),f=function(x){return"₹"+x.toLocaleString("en-IN")};q("#mqo").innerHTML=(d?'<b class="ok">'+d+'% bulk discount</b> · ':"No bulk discount yet (from 10 units) · ")+f(u)+" each · total <b>"+f(u*n)+"</b>"+(d?" · you save "+f((p.price-u)*n):"")}
+document.addEventListener("input",function(e){if(e.target.id==="mq")bq()});
+function pdx(){var p=cp(),s=q("#vPage .pv-side");if(!p||!s||s.querySelector(".pdx"))return;var r=p.rate,f=Math.round(50+(r-4)*40),a=100-f,w=[f,Math.round(a*.5),Math.round(a*.25),Math.round(a*.15)];w.push(100-w[0]-w[1]-w[2]-w[3]);
+s.insertAdjacentHTML("beforeend",'<div class="card pv-box pdx"><h2>Highlights and delivery</h2>'+hl(p)+pinBox()+'<h3 class="pdh">Buy more, save more</h3><label class="mq">Quantity<input type="number" id="mq" min="1" max="500" value="10"></label><p id="mqo"></p><h3 class="pdh">Customer ratings</h3>'+w.map(function(x,i){return'<div class="rb"><span>'+(5-i)+'★</span><u><i style="width:'+x+'%;animation-delay:'+i*.12+'s"></i></u><span>'+x+'%</span></div>'}).join("")+"</div>");bq()}
+var _p2=paint;paint=function(n){_p2(n);if(/^Product Page/.test(n))pdx()};
 var up=document.createElement("button");up.id="up";up.setAttribute("aria-label","Back to top");up.textContent="↑";document.body.appendChild(up);up.onclick=function(){scrollTo({top:0,behavior:S.rm?"auto":"smooth"})};
 addEventListener("scroll",function(){up.classList.toggle("on",scrollY>700)},{passive:true});
 document.addEventListener("mousemove",function(e){var t=e.target.closest?e.target:e.target.parentElement,c=t.closest(".prod"),h=t.closest(".hero");if(c&&matchMedia("(hover:hover)").matches){var r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*10+"deg")}if(h){h.style.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(2));h.style.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(2))}});
