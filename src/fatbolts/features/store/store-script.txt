@@ -1,4 +1,5 @@
 var $=function(s){return document.querySelector(s)},CAT="",SUB="",cart={},wl={},user=null,coupon="";
+try{cart=JSON.parse(localStorage.getItem("fatbolts-cart")||"{}");wl=JSON.parse(localStorage.getItem("fatbolts-wishlist")||"{}")}catch(e){cart={};wl={}}
 function inr(n){return"₹"+n.toLocaleString("en-IN")}
 function stars(r){var f=Math.round(r);return"★★★★★".slice(0,f)+"☆☆☆☆☆".slice(0,5-f)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -17,6 +18,8 @@ function showSub(i){
 document.querySelectorAll(".cm-p[data-i]").forEach(function(b){b.addEventListener("mouseenter",function(){showSub(b.dataset.i)});b.addEventListener("focus",function(){showSub(b.dataset.i)});b.addEventListener("click",function(){showSub(b.dataset.i)})});
 showSub(0);
 function setCat(c,s){CAT=c;SUB=s;$("#catLbl").textContent=s||c||"All categories";render()}
+// The sample catalogue does not contain verified live ratings or stock levels.
+P.forEach(function(p){p.rate=0;p.rev=0;p.stock=null});
 // render
 function card(p){
  var off=Math.round((1-p.price/p.mrp)*100),ic=icon(p.cat),unit=p.unit||"Pc",
@@ -142,7 +145,12 @@ function calc(){var sub=0,el=0,cp=coupon?COUPONS.filter(function(c){return c[0]=
  Object.keys(cart).forEach(function(n){var p=byName(n),l=p.price*cart[n];sub+=l;if(cp&&(!cp[2]||p.cat===cp[2]))el+=l});
  var disc=cp&&cp[3]&&el>=cp[4]?Math.round(el*cp[3]/100):0,ship=(!sub||sub-disc>=2999||(cp&&cp[0]==="FREESHIP"))?0:99;
  return{sub:sub,el:el,disc:disc,ship:ship,total:sub-disc+ship,cp:cp}}
-function upd(){$("#cartCount").textContent=cc();$("#cartAmt").textContent=inr(calc().sub);var w=Object.keys(wl).filter(function(k){return wl[k]}).length;$("#wlCount").textContent=w;$("#wlCount").hidden=!w}
+function upd(){
+ $("#cartCount").textContent=cc();$("#cartAmt").textContent=inr(calc().sub);
+ var w=Object.keys(wl).filter(function(k){return wl[k]}).length;
+ $("#wlCount").textContent=w;$("#wlCount").hidden=!w;
+ try{localStorage.setItem("fatbolts-cart",JSON.stringify(cart));localStorage.setItem("fatbolts-wishlist",JSON.stringify(wl))}catch(e){}
+}
 function addCart(n,q){cart[n]=(cart[n]||0)+(q||1);upd();bump();toast("Added to cart: "+n.split("||")[0]);if(curPage==="Cart Page")paint("Cart Page")}
 function pgm(t){var k=t.toLowerCase(),M=[["deal","Offers","i-tag"],["festive","Offers","i-tag"],["coupon","Offers","i-tag"],["bulk","Trade","i-nut"],["store","Visit us","i-pin"],["track","Orders","i-truck"],["ship","Help","i-truck"],["return","Help","i-check"],["warrant","Help","i-check"],["question","Help","i-support"],["help","Help","i-support"],["contact","Company","i-support"],["about","Company","i-hat"],["career","Company","i-wrench"],["privacy","Legal","i-check"],["terms","Legal","i-check"],["cart","Shopping","i-cart"],["wishlist","Shopping","i-heart"],["account","Account","i-user"],["setting","Account","i-user"]];for(var n=0;n<M.length;n++)if(k.indexOf(M[n][0])>-1)return[M[n][1],M[n][2]];return["Fatbolts","i-check"]}
 function pgh(t,s){var m=pgm(t),heroClass=t==="About Fatbolts"?"pg-hero about-hero":"pg-hero";return'<nav class="crumbs"><a href="#" data-page="Home Page">Home</a> › '+esc(t)+'</nav><div class="'+heroClass+'"><div class="pg-ic"><svg><use href="#'+m[1]+'"/></svg></div><div class="pg-tx"><span class="pg-eb">'+m[0]+'</span><h1>'+esc(t)+'</h1>'+(s?'<p>'+esc(s)+'</p>':'')+'</div></div>'}
