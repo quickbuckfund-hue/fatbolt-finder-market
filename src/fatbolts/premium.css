@@ -203,10 +203,10 @@ header.top{box-shadow:none;border-bottom:1px solid var(--line)}
 .product-views.single{grid-template-columns:1fr}
 .product-views.pair .product-shot+.product-shot{border-left:1px solid var(--line)}
 .product-shot{display:block;width:100%;height:100%;min-width:0;min-height:0;background-image:url('/images/fatbolts-featured-products.webp');background-repeat:no-repeat;background-color:#fff}
-.shot-wd-front{background-size:600% 200%;background-position:0 0}
-.shot-wd-angle{background-size:600% 200%;background-position:20% 0}
-.shot-padlock{background-size:300% 200%;background-position:50% 0}
-.shot-trowel{background-size:300% 200%;background-position:100% 0}
+.shot-wd-front{background-size:400% 200%;background-position:0 0}
+.shot-wd-angle{background-size:400% 200%;background-position:33.333% 0}
+.shot-padlock{background-size:400% 200%;background-position:66.667% 0}
+.shot-trowel{background-size:400% 200%;background-position:100% 0}
 .shot-brass-front{background-size:600% 200%;background-position:0 100%}
 .shot-brass-angle{background-size:600% 200%;background-position:20% 100%}
 .shot-hinge-front{background-size:600% 200%;background-position:40% 100%}
