@@ -302,7 +302,7 @@ function pvGal(){
  th.scrollLeft=sl;var a=th.children[PV.cur];if(a)a.scrollIntoView({inline:"nearest",block:"nearest"});
 }
 function pvRefresh(g){
- var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku="FB-"+(P.indexOf(p)+1001)+"-"+(PV.sel+1),
+ var p=PV.p,V=pvVars(p),v=V[PV.sel],pr=Math.round(p.price*v[1]),mr=Math.round(p.mrp*v[1]),off=Math.round((1-pr/mr)*100),sku=p.sku||"",
  ret="Return policy is not configured in this preview";
  $("#pvnow").textContent=inr(pr)+" / "+(p.unit||"Pc");$("#pvwas").textContent=inr(mr);$("#pvwas").hidden=off<1;$("#pvtag").textContent=off+"% off";$("#pvtag").hidden=off<1;
  if($("#pvsku"))$("#pvsku").textContent=sku;$("#pvcn").textContent=v[0];$("#pvq").textContent=PV.qty;$("#pvtotal").textContent="Total: "+inr(pr*PV.qty);
@@ -537,11 +537,6 @@ if(b=t.closest("[data-pin]")){var bx=b.closest(".pin"),v=bx.querySelector("input
 if(!/^[1-9]\d{5}$/.test(v)){o.className="pr err";o.textContent="Enter a valid 6-digit PIN code.";return}
 o.className="pr ok";o.textContent="PIN format accepted. Delivery availability and estimated date are confirmed before purchase."}},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!qm.hidden)qc()});
-function bq(){var i=q("#mq"),p=cp();if(!i||!p)return;var n=Math.max(1,Math.min(500,+i.value||1)),d=n>=50?12:n>=25?8:n>=10?5:0,u=Math.round(p.price*(1-d/100)),f=function(x){return"₹"+x.toLocaleString("en-IN")};q("#mqo").innerHTML=(d?'<b class="ok">'+d+'% bulk discount</b> · ':"No bulk discount yet (from 10 units) · ")+f(u)+" each · total <b>"+f(u*n)+"</b>"+(d?" · you save "+f((p.price-u)*n):"")}
-document.addEventListener("input",function(e){if(e.target.id==="mq")bq()});
-function pdx(){var p=cp(),s=q("#vPage .pv-side");if(!p||!s||s.querySelector(".pdx"))return;var r=p.rate,f=Math.round(50+(r-4)*40),a=100-f,w=[f,Math.round(a*.5),Math.round(a*.25),Math.round(a*.15)];w.push(100-w[0]-w[1]-w[2]-w[3]);
-s.insertAdjacentHTML("beforeend",'<div class="card pv-box pdx"><h2>Highlights and delivery</h2>'+hl(p)+pinBox()+'<h3 class="pdh">Buy more, save more</h3><label class="mq">Quantity<input type="number" id="mq" min="1" max="500" value="10"></label><p id="mqo"></p><h3 class="pdh">Customer ratings</h3>'+w.map(function(x,i){return'<div class="rb"><span>'+(5-i)+'★</span><u><i style="width:'+x+'%;animation-delay:'+i*.12+'s"></i></u><span>'+x+'%</span></div>'}).join("")+"</div>");bq()}
-var _p2=paint;paint=function(n){_p2(n);if(/^Product Page/.test(n))pdx()};
 var up=document.createElement("button");up.id="up";up.setAttribute("aria-label","Back to top");up.textContent="↑";document.body.appendChild(up);up.onclick=function(){scrollTo({top:0,behavior:S.rm?"auto":"smooth"})};
 addEventListener("scroll",function(){up.classList.toggle("on",scrollY>700)},{passive:true});
 document.addEventListener("mousemove",function(e){var t=e.target.closest?e.target:e.target.parentElement,c=t.closest(".prod"),h=t.closest(".hero");if(c&&matchMedia("(hover:hover)").matches){var r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*10+"deg")}if(h){h.style.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(2));h.style.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(2))}});
