@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import bodyHtml from "../fatbolts/body.html?raw";
 import fatboltsCss from "../fatbolts/fatbolts.css?url";
 import squareEdgesCss from "../fatbolts/square-edges.css?url";
+import premiumCss from "../fatbolts/premium.css?url";
 import catalogScript from "../fatbolts/data/catalog.txt?raw";
 import storeScript from "../fatbolts/features/store/store-script.txt?raw";
 
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "stylesheet", href: fatboltsCss },
       { rel: "stylesheet", href: squareEdgesCss },
+      { rel: "stylesheet", href: premiumCss },
     ],
   }),
   component: Index,
