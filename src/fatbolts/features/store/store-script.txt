@@ -5,7 +5,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function icon(c){return CATS.filter(function(x){return x[0]===c})[0][1]}
 var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},2000)}
 // static builds
-$("#cats").innerHTML=CATS.map(function(c,i){return'<button class="card cat" style="--i:'+i+'" data-pick="'+esc(c[0])+'" data-sub=""><svg><use href="#'+c[1]+'"/></svg><span>'+esc(c[0])+'</span><small>'+esc(c[2].slice(0,3).join(", "))+(c[2].length>3?" +"+(c[2].length-3)+" more":"")+'</small></button>'}).join("");
+$("#cats").innerHTML=CATS.map(function(c,i){return'<button class="card cat" style="--i:'+i+'" data-pick="'+esc(c[0])+'" data-sub=""><svg><use href="#'+c[1]+'"/></svg><span>'+esc(c[0])+'</span></button>'}).join("");
 $("#brandRow").innerHTML=BRANDS.map(function(b,i){$("#fBrand").insertAdjacentHTML("beforeend","<option>"+b+"</option>");return'<button data-brand="'+b+'" style="--i:'+i+'">'+b.toUpperCase()+'</button>'}).join("");
 // category mega menu
 $("#cm").innerHTML='<ul class="cm-l"><li><button class="cm-p" data-pick="" data-sub=""><svg><use href="#i-nut"/></svg>All categories</button></li>'+CATS.map(function(c,i){return'<li><button class="cm-p" data-i="'+i+'"><svg><use href="#'+c[1]+'"/></svg>'+esc(c[0])+'<i>›</i></button></li>'}).join("")+'</ul><div class="cm-r" id="cmr"></div>';
@@ -235,7 +235,7 @@ function pvVars(p){return p.variants||PVV[p.cat]&&PVV[p.cat][1]||[["Standard",1]
 function pvDef(p){var V=pvVars(p);for(var i=0;i<V.length;i++)if(V[i][0]==="Standard")return i;return 0}
 function pvHex(cx,cy,R){var a=[];for(var i=0;i<6;i++){var t=(30+60*i)*Math.PI/180;a.push((cx+R*Math.cos(t)).toFixed(1)+","+(cy+R*Math.sin(t)).toFixed(1))}return a.join(" ")}
 function pvArt(p,sel,v,id){
- var ic="#"+icon(p.cat),N="#202a33",O="#c66a36",G="#626c74",V=pvVars(p),
+ var ic="#"+icon(p.cat),N="#0d2147",O="#ff6a13",G="#5a6781",V=pvVars(p),
  T=function(x,y,s,w,f,t,a){return'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||"middle")+'" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="'+s+'" font-weight="'+w+'" fill="'+f+'">'+esc(t)+'</text>'},
  U=function(x,y,w,c){return'<use href="'+ic+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" style="color:'+(c||N)+'"/>'},
  L=function(x1,y1,x2,y2){return'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'},b="";
@@ -409,7 +409,7 @@ var K="fb_set",D={theme:"light",pl:"auto",size:"2",hc:false,cmp:false,lang:"en",
 try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 if(!S.v){S.v=2;if(S.theme==="system")S.theme="light"}
 var mqp=matchMedia("(max-width:600px)");function lay(){R.classList.toggle("pl-h",S.pl==="h"||(S.pl!=="v"&&mqp.matches))}mqp.addEventListener("change",lay);
-var ACC={orange:"#c66a36",blue:"#4da3ff",green:"#3ddc84",red:"#ff5a4a",purple:"#b18cff"},CUR={INR:[1,"en-IN"],USD:[.012,"en-US"],EUR:[.011,"de-DE"],GBP:[.0095,"en-GB"],AED:[.044,"en-AE"]},
+var ACC={orange:"#ff6a13",blue:"#4da3ff",green:"#3ddc84",red:"#ff5a4a",purple:"#b18cff"},CUR={INR:[1,"en-IN"],USD:[.012,"en-US"],EUR:[.011,"de-DE"],GBP:[.0095,"en-GB"],AED:[.044,"en-AE"]},
 HI={"Home":"होम","Shop":"दुकान","Deals":"ऑफ़र","Bulk & trade":"थोक व्यापार","About":"हमारे बारे में","Contact":"संपर्क","Store location":"स्टोर स्थान","Track order":"ऑर्डर ट्रैक करें","Menu":"मेनू","Sign in":"साइन इन","Wishlist":"विशलिस्ट","Cart":"कार्ट","Hello":"नमस्ते","My":"मेरी","Search":"खोजें","Filters":"फ़िल्टर","All categories":"सभी श्रेणियाँ","Shop now":"अभी खरीदें","Browse categories":"श्रेणियाँ देखें","Shop by category":"श्रेणी के अनुसार खरीदें","Best sellers":"सबसे ज़्यादा बिकने वाले","View all products":"सभी उत्पाद देखें","Add to cart":"कार्ट में डालें","Brands we stock":"हमारे ब्रांड","Read our story":"हमारी कहानी पढ़ें","Genuine products":"असली उत्पाद","Bulk pricing":"थोक मूल्य","Fast delivery":"तेज़ डिलीवरी","Warranty support":"वारंटी सहायता","Built tough.":"मज़बूत बने।","Fastened right.":"सही कसे।","Get trade offers first":"पहले ट्रेड ऑफ़र पाएँ","Join":"जुड़ें","Help":"सहायता","Company":"कंपनी","Follow us on":"हमें फ़ॉलो करें","Free delivery above ₹2,999":"₹2,999 से ऊपर मुफ़्त डिलीवरी","Easy 7-day returns":"7 दिन में आसान रिटर्न","GST invoice on every order":"हर ऑर्डर पर GST बिल","Settings":"सेटिंग्स","Offers":"ऑफ़र","Discover":"खोजें","My account":"मेरा खाता","Returns":"रिटर्न","Warranty":"वारंटी","Shipping":"शिपिंग","FAQs":"सामान्य प्रश्न","Careers":"करियर","Contact us":"संपर्क करें","About us":"हमारे बारे में","Hardware you can lean on.":"हार्डवेयर जिस पर भरोसा करें।","Brands":"ब्रांड","Coupons":"कूपन","Cart":"कार्ट"};
 var key="home",AC,W=new WeakMap(),dirty=false,mo,tm,px=innerWidth/2,py=innerHeight/2;
 function sel(k,l,o){return'<label>'+l+'<select data-set="'+k+'">'+o.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select></label>'}
